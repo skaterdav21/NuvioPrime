@@ -19,7 +19,7 @@ US ❖ LOCALS|US ★ CBS 2 LOS ANGELES (KCBS)
 UK ❖ GENERAL|UK ★ BBC ONE FHD
 UK ❖ GENERAL|UK ★ DISCOVERY CHANNEL
 EOF
-(cd www && python3 -m http.server 8000 >/dev/null 2>&1 &)
+python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'kill $server' EXIT # left running, it holds the job open
 
 fresh
 for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
