@@ -104,14 +104,28 @@ jobs:
       - name: Set up the Android build
         uses: ./.github/actions/android-setup
 
+      - name: More swap
+        run: |
+          sudo swapoff -a || true
+          sudo rm -f /swapfile
+          sudo fallocate -l 8G /swapfile && sudo chmod 600 /swapfile && sudo mkswap /swapfile && sudo swapon /swapfile
+          free -h
+
       - name: Build APKs
         run: |
           chmod +x gradlew
           set -o pipefail
-          ./gradlew :app:assembleFullRelease --continue \
-            -PlivetvVersionCode=$(( ($(date +%s) - 1767225600) / 60 )) \
-            -PlivetvVersionName=$VERSION_NAME \
-            -Dorg.gradle.jvmargs="-Xmx11g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/build.log"
+          code=$(( ($(date +%s) - 1767225600) / 60 ))
+          # Two runs, as Nuvio Launcher does it, so the compiler's memory is given back before R8 shrinks the app:
+          # together they need more than the machine has.
+          build() {
+            ./gradlew --console=plain "$@" --no-daemon --build-cache \
+              -Dorg.gradle.jvmargs="-Xmx11g -XX:MaxMetaspaceSize=1024m -Dfile.encoding=UTF-8" \
+              -Pkotlin.compiler.execution.strategy=in-process \
+              -PlivetvVersionCode=$code -PlivetvVersionName=$VERSION_NAME 2>&1 | tee "$RUNNER_TEMP/build.log"
+          }
+          build --max-workers=2 :app:transformFullReleaseClassesWithAsm :app:mergeFullReleaseJavaResource :app:lintVitalFullRelease
+          build --max-workers=1 :app:assembleFullRelease
 
       # A failed build's errors go to the ci-logs-prime branch (readable without signing in), so
       # they can be fixed without copying logs by hand.
