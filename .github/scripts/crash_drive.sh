@@ -78,9 +78,19 @@ if [ "$MODE" = tv ]; then
   adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 12
   # Signed in on the portrait screen (taps map wrongly on an overridden size); now switch to a TV-shaped screen.
   adb shell settings put system accelerometer_rotation 0
+  # Until the device says it is a television, the app takes it for a phone held sideways (MobileMode.isPhoneDevice).
+  adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
+  adb shell cmd overlay fabricate --target android --name tvmode android:integer/config_defaultUiModeType 0x10 0x4 >> steps.txt 2>&1
+  adb shell cmd overlay enable --user 0 com.android.shell:tvmode >> steps.txt 2>&1
+  adb shell stop; sleep 3; adb shell setprop sys.boot_completed 0; adb shell start
+  for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
+  sleep 20; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+  echo "television: $(adb shell dumpsys uimode | grep -oE 'mDefaultUiModeType=[0-9]+|mCurUiMode=0x[0-9a-f]+' | tr '\n' ' ')" >> steps.txt
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
   sleep 3
+  adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1
+  sleep 10
   echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
   sleep 10
   dump 3b-tv
