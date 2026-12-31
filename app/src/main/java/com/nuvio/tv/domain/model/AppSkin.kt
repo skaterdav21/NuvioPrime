@@ -14,7 +14,11 @@ enum class AppSkin : ThemeChoice {
     /** Nuvio Prime: after Notflix Launcher. */
     NOTFLIX,
     /** Nuvio Prime: after Nuvio Legacy. */
-    LEGACY;
+    LEGACY,
+    /** Nuvio Prime: after Eclipse TV. */
+    ECLIPSE,
+    /** Nuvio Prime: after NuvioTV Cinema. */
+    CINEMA;
 
     override val key get() = name
 

@@ -25,6 +25,7 @@ import androidx.compose.ui.input.key.KeyEventType
 import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onKeyEvent
 import androidx.compose.ui.input.key.type
+import androidx.compose.ui.focus.FocusDirection
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.foundation.focusGroup
 import androidx.compose.foundation.layout.Row
@@ -156,6 +157,7 @@ fun HomeTopBarHeader(
     )
     Row(
         modifier = modifier
+            .onSizeChanged { com.nuvio.tv.HomeTopMenu.buttonsPx.intValue = it.width } // The menu across the top ends before it
             .padding(end = com.nuvio.tv.mobile.mobileHomeRowPadding(BAR_END), top = 28.dp) // Phone edge
             .graphicsLayer {
                 alpha = barAlpha
@@ -166,6 +168,8 @@ fun HomeTopBarHeader(
             .onKeyEvent { event -> // after the buttons' own keys (Now Playing's Down switches cards)
                 event.type == KeyEventType.KeyDown && event.key == Key.DirectionDown && HomeTopBarFocus.leaveDownward()
             }
+            // Up from the page goes to the menu when it is across the top (TopMenuBar); these are past its last entry.
+            .focusProperties { onEnter = { if (requestedFocusDirection == FocusDirection.Up && com.nuvio.tv.HomeTopMenu.openFromPage()) cancelFocusChange() } }
             .focusGroup(), // entered from the hero: focus goes to the bar's first button
         verticalAlignment = Alignment.CenterVertically
     ) {

@@ -22,10 +22,10 @@
     <string name="prime_look">App Look</string>
     <string name="prime_look_sub">Make the whole app look like another Nuvio: colors, highlights, menu, Home and posters. Every feature stays, and changes you make to a look come back with it.</string>
     <string name="prime_look_prime_desc">Nuvio Launcher\'s own look, with one big title as Home opens</string>
-    <string name="prime_look_notflix_desc">Black and red, square corners, white outlines and larger posters that open into trailers</string>
+    <string name="prime_look_notflix_desc">Black and red, the menu across the top, wide pictures, square corners and white outlines</string>
     <string name="prime_look_one">Nuvio One</string>
     <string name="prime_look_one_desc">Classic Nuvio: rows from the start, with the highlighted title\'s picture above them</string>
-    <string name="prime_look_legacy_desc">Nearly black pages, full-screen artwork, a floating menu and solid white highlights</string>
+    <string name="prime_look_legacy_desc">Nearly black pages, rows from the start over full-screen artwork, a floating menu and solid white highlights</string>
     <string name="theme_notflix">Notflix</string>
     <string name="theme_notflix_desc">Black panels with square corners and a white outline</string>
     <string name="theme_legacy">Nuvio Legacy</string>
@@ -55,4 +55,13 @@
     <string name="guide_fill_none">No channels here have a public guide. Add a playlist first, or wait for it to load.</string>
     <string name="guide_fill_save">Update Guide</string>
     <string name="guide_fill_latin">Latin America</string>
+    <string name="theme_eclipse">Eclipse</string>
+    <string name="theme_eclipse_desc">Blue-black glass with a teal light on the highlight</string>
+    <string name="prime_look_eclipse_desc">Teal on blue-black, the menu across the top, and wide pictures over full-screen artwork</string>
+    <string name="theme_cinema">Cinema</string>
+    <string name="theme_cinema_desc">Soft charcoal, big round corners and white highlights</string>
+    <string name="prime_look_cinema_desc">Soft charcoal, one big title as Home opens, large round posters and a floating menu</string>
+    <string name="layout_top_menu">Menu Across the Top</string>
+    <string name="layout_top_menu_sub">Shows the menu in a row at the top of Home instead of down the side. Up from the top of a page, or Back, opens it anywhere.</string>
+    <string name="sharing_f_profile_layout_settings_top_menu_enabled">@string/layout_top_menu</string>
 </resources>

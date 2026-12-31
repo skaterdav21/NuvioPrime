@@ -251,7 +251,7 @@ private data class MainUiPrefs(
     val experienceModeLoaded: Boolean = false,
     val addonSetupSkipped: Boolean = false,
     val sidebarCollapsed: Boolean = false,
-    val modernSidebarEnabled: Boolean = false,
+    val modernSidebarEnabled: Boolean = false, val topMenu: Boolean = false,
     val modernSidebarBlurPref: Boolean = false,
     val discoverLocation: DiscoverLocation? = null,
     val hideCalendar: Boolean = false,
@@ -636,14 +636,14 @@ open class MainActivity : ComponentActivity() {
                     layoutPreferenceDataStore.modernSidebarBlurEnabled.unlessPerformanceMode(),
                     combine(
                         layoutPreferenceDataStore.discoverLocation,
-                        layoutPreferenceDataStore.hideCalendar,
-                        ::Pair
+                        layoutPreferenceDataStore.hideCalendar, layoutPreferenceDataStore.topMenuEnabled,
+                        ::Triple
                     ),
-                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, modernSidebarBlurPref, (discoverLocation, hideCalendar) ->
+                ) { hasChosenLayout, sidebarCollapsed, modernSidebarEnabled, modernSidebarBlurPref, (discoverLocation, hideCalendar, topMenu) ->
                     MainUiPrefs(
                         hasChosenLayout = hasChosenLayout,
                         sidebarCollapsed = sidebarCollapsed,
-                        modernSidebarEnabled = modernSidebarEnabled,
+                        modernSidebarEnabled = modernSidebarEnabled, topMenu = topMenu,
                         modernSidebarBlurPref = modernSidebarBlurPref,
                         discoverLocation = discoverLocation,
                         hideCalendar = hideCalendar,
@@ -680,7 +680,7 @@ open class MainActivity : ComponentActivity() {
                     themePrefs.copy(
                         hasChosenLayout = layoutPrefs.hasChosenLayout,
                         sidebarCollapsed = layoutPrefs.sidebarCollapsed,
-                        modernSidebarEnabled = layoutPrefs.modernSidebarEnabled,
+                        modernSidebarEnabled = layoutPrefs.modernSidebarEnabled, topMenu = layoutPrefs.topMenu,
                         modernSidebarBlurPref = layoutPrefs.modernSidebarBlurPref,
                         discoverLocation = layoutPrefs.discoverLocation,
                         hideCalendar = layoutPrefs.hideCalendar,
@@ -1471,7 +1471,7 @@ open class MainActivity : ComponentActivity() {
                                         rootRoutes = rootRoutes,
                                         drawerItems = drawerItems,
                                         selectedDrawerRoute = selectedDrawerRoute,
-                                        selectedDrawerItem = selectedDrawerItem,
+                                        selectedDrawerItem = selectedDrawerItem, topMenu = mainUiPrefs.topMenu && !com.nuvio.tv.mobile.rememberIsPhoneDevice(),
                                         sidebarCollapsed = sidebarCollapsed,
                                         modernSidebarBlurEnabled = modernSidebarBlurEnabled,
                                         hideBuiltInHeaders = hideBuiltInHeadersForFloatingPill,

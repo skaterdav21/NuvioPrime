@@ -34,6 +34,7 @@ internal object SharingCatalog {
         SharingField("profile:layout_settings","modern_landscape_posters_enabled","Landscape posters (Modern layout)",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","modern_sidebar_blur_enabled","Modern sidebar blur",SharingCategory.APPEARANCE,"Cards & presentation",true,true,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","modern_sidebar_enabled","Modern sidebar",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
+        SharingField("profile:layout_settings","top_menu_enabled","Menu across the top",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","b",false),
         SharingField("profile:layout_settings","poster_card_corner_radius_dp","Poster corner roundness",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","i",false),
         SharingField("profile:layout_settings","poster_card_height_dp","Poster height",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","i",false),
         SharingField("profile:layout_settings","poster_card_width_dp","Poster width",SharingCategory.APPEARANCE,"Cards & presentation",true,false,null,emptyList(),false,"layout_settings","i",false),

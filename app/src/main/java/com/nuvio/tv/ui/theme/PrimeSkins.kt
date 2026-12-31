@@ -71,4 +71,70 @@ internal object PrimeSkins {
             parts = SkinParts(rowCorner = 12.dp, fieldCorner = 12.dp, dialogCorner = 28.dp)
         )
     }
+
+    /** After Eclipse TV (PrimitiveTokens, EclipseColors): blue-black glass, a teal light on whatever is highlighted. */
+    val ECLIPSE = run {
+        val panel = fixed(0xF1091016)
+        val card = fixed(0xFF101B24)
+        val raised = fixed(0xFF192937)
+        val line = fixed(0xFF293C4B)
+        val highlight = SkinTone.Mix(raised, SkinTone.Accent, 0.24f)
+        val ink = fixed(0xFF04110F)
+        SkinSpec(
+            palette = SkinPaletteSpec(
+                ring = SkinTone.Accent, highlight = highlight, background = fixed(0xFF020203), panel = panel, card = card, raised = raised,
+                field = fixed(0xFF111C26), playerOverlay = fixed(0xD9091016)
+            ),
+            border = line,
+            textSecondary = fixed(0xFFC2CECE),
+            textTertiary = fixed(0xFF9AA9AB),
+            inset = fixed(0xFF0B141B),
+            softRows = true,
+            panel = SkinPanelSpec(
+                fill = SkinPaint(panel), fillOverFrost = SkinPaint(fixed(0xC4091016)), fillResting = SkinPaint(fixed(0xE0091016)),
+                fillInPage = SkinPaint(fixed(0xFF0B141B)), rim = SkinPaint(line), frost = true
+            ),
+            drawerCorner = 20.dp,
+            navFocus = SkinNavSpec(fill = SkinTone.Accent, content = ink),
+            navSelected = SkinNavSpec(fill = highlight, content = SkinTone.Accent),
+            overlayButton = fixed(0xB3091016),
+            controlFocusRing = SkinTone.Accent,
+            pages = SkinPagesSpec(card = card, raised = raised, focus = highlight, line = line, track = fixed(0xFF293C4B)),
+            parts = SkinParts(rowCorner = 14.dp, fieldCorner = 14.dp, dialogCorner = 24.dp)
+        )
+    }
+
+    /** After NuvioTV Cinema (inspired by a TV streaming box's own app): soft charcoal pages, big round corners, white highlights that lift. */
+    val CINEMA = run {
+        val card = fixed(0xFF333336)
+        val raised = fixed(0xFF48484B)
+        val line = fixed(0x26FFFFFF)
+        val white = fixed(0xFFFFFFFF)
+        val highlight = fixed(0xFF636366)
+        SkinSpec(
+            palette = SkinPaletteSpec(
+                ring = white, highlight = highlight, background = fixed(0xFF1E1E20), panel = fixed(0xF02C2C2E), card = card, raised = raised,
+                field = fixed(0xFF2A2A2C), playerOverlay = fixed(0xCC1C1C1E)
+            ),
+            border = line,
+            textSecondary = fixed(0xFFD1D1D6),
+            textTertiary = fixed(0xFFAEAEB2),
+            inset = fixed(0xFF28282A),
+            softRows = true,
+            panel = SkinPanelSpec(
+                fill = SkinPaint(fixed(0xF02C2C2E)), fillOverFrost = SkinPaint(fixed(0xB02C2C2E)), fillResting = SkinPaint(fixed(0xD93A3A3C)),
+                fillInPage = SkinPaint(fixed(0xFF28282A)), rim = SkinPaint(line), frost = true
+            ),
+            drawerScrim = 0.35f,
+            drawerCorner = 32.dp,
+            navFocus = SkinNavSpec(fill = white, content = fixed(0xFF1C1C1E)),
+            navSelected = SkinNavSpec(fill = fixed(0x33FFFFFF), content = white),
+            sideMenuPill = true,
+            navIcon = white,
+            overlayButton = fixed(0xB33A3A3C),
+            controlFocusRing = white,
+            pages = SkinPagesSpec(card = card, raised = raised, focus = highlight, line = line, track = fixed(0xFF545458)),
+            parts = SkinParts(rowCorner = 18.dp, fieldCorner = 18.dp, dialogCorner = 32.dp)
+        )
+    }
 }

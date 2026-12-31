@@ -54,6 +54,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernSidebarOpenScroll.kt`: ModernSidebarOpenScroll()
 - `NuTubeLabel.kt`: NUTUBE_LABEL, sidebarLabelText(), sidebarLabelInline()
 - `StartupSplashOverlay.kt`: StartupSplashOverlay()
+- `TopMenuBar.kt`: HomeTopMenu, TopMenuBar(), focusHomeButtons()
 
 ## tv/alerts
 

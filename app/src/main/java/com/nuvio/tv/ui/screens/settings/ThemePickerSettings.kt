@@ -83,6 +83,8 @@ private fun AppSkin.localizedName(): String = when (this) {
     AppSkin.MATERIAL -> stringResource(R.string.theme_material)
     AppSkin.NOTFLIX -> stringResource(R.string.theme_notflix)
     AppSkin.LEGACY -> stringResource(R.string.theme_legacy)
+    AppSkin.ECLIPSE -> stringResource(R.string.theme_eclipse)
+    AppSkin.CINEMA -> stringResource(R.string.theme_cinema)
 }
 
 @Composable
@@ -92,36 +94,42 @@ private fun AppSkin.localizedDescription(): String = when (this) {
     AppSkin.MATERIAL -> stringResource(R.string.theme_material_desc)
     AppSkin.NOTFLIX -> stringResource(R.string.theme_notflix_desc)
     AppSkin.LEGACY -> stringResource(R.string.theme_legacy_desc)
+    AppSkin.ECLIPSE -> stringResource(R.string.theme_eclipse_desc)
+    AppSkin.CINEMA -> stringResource(R.string.theme_cinema_desc)
 }
 
 /** The whole app after one of the forks, in one choice ([PrimeLook]). */
 @Composable
 internal fun PrimeLookRow(selected: PrimeLook, onSelect: (PrimeLook) -> Unit) {
     val title = stringResource(R.string.prime_look)
-    val focusRequesters = remember { PrimeLook.entries.associateWith { FocusRequester() } }
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .padding(NuvioTheme.spacing.xs)
-            .settingsSearchTarget(title, enabled = true)
-            .settingsOptionRow(focusRequesters.getValue(selected)),
-        horizontalArrangement = Arrangement.spacedBy(10.dp)
-    ) {
-        PrimeLook.entries.forEach { look ->
-            val (name, about) = when (look) {
-                PrimeLook.PRIME -> R.string.app_name to R.string.prime_look_prime_desc
-                PrimeLook.NOTFLIX -> R.string.theme_notflix to R.string.prime_look_notflix_desc
-                PrimeLook.NUVIO_ONE -> R.string.prime_look_one to R.string.prime_look_one_desc
-                PrimeLook.LEGACY -> R.string.theme_legacy to R.string.prime_look_legacy_desc
+    PrimeLook.entries.chunked(THEMES_PER_ROW).forEachIndexed { index, looks ->
+        val focusRequesters = remember { looks.associateWith { FocusRequester() } }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .padding(NuvioTheme.spacing.xs)
+                .settingsSearchTarget(title, enabled = index == 0)
+                .settingsOptionRow(focusRequesters[selected] ?: focusRequesters.values.first()),
+            horizontalArrangement = Arrangement.spacedBy(10.dp)
+        ) {
+            looks.forEach { look ->
+                val (name, about) = when (look) {
+                    PrimeLook.PRIME -> R.string.app_name to R.string.prime_look_prime_desc
+                    PrimeLook.NOTFLIX -> R.string.theme_notflix to R.string.prime_look_notflix_desc
+                    PrimeLook.NUVIO_ONE -> R.string.prime_look_one to R.string.prime_look_one_desc
+                    PrimeLook.LEGACY -> R.string.theme_legacy to R.string.prime_look_legacy_desc
+                    PrimeLook.ECLIPSE -> R.string.theme_eclipse to R.string.prime_look_eclipse_desc
+                    PrimeLook.CINEMA -> R.string.theme_cinema to R.string.prime_look_cinema_desc
+                }
+                SettingsOptionCard(
+                    title = stringResource(name),
+                    description = stringResource(about),
+                    isSelected = look == selected,
+                    onClick = { onSelect(look) },
+                    modifier = Modifier.weight(1f).fillMaxHeight().focusRequester(focusRequesters.getValue(look))
+                )
             }
-            SettingsOptionCard(
-                title = stringResource(name),
-                description = stringResource(about),
-                isSelected = look == selected,
-                onClick = { onSelect(look) },
-                modifier = Modifier.weight(1f).fillMaxHeight().focusRequester(focusRequesters.getValue(look))
-            )
         }
     }
 }

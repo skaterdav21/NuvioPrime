@@ -116,6 +116,7 @@ internal object SharingStrings {
         "profile:layout_settings/modern_landscape_posters_enabled" to R.string.sharing_f_profile_layout_settings_modern_landscape_posters_enabled,
         "profile:layout_settings/modern_sidebar_blur_enabled" to R.string.sharing_f_profile_layout_settings_modern_sidebar_blur_enabled,
         "profile:layout_settings/modern_sidebar_enabled" to R.string.sharing_f_profile_layout_settings_modern_sidebar_enabled,
+        "profile:layout_settings/top_menu_enabled" to R.string.sharing_f_profile_layout_settings_top_menu_enabled,
         "profile:layout_settings/poster_card_corner_radius_dp" to R.string.sharing_f_profile_layout_settings_poster_card_corner_radius_dp,
         "profile:layout_settings/poster_card_height_dp" to R.string.sharing_f_profile_layout_settings_poster_card_height_dp,
         "profile:layout_settings/poster_card_width_dp" to R.string.sharing_f_profile_layout_settings_poster_card_width_dp,

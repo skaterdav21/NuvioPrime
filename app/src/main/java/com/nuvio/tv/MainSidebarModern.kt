@@ -119,6 +119,8 @@ internal fun ModernSidebarScaffold(
     onNavigate: (String) -> Unit,
     onExitApp: () -> Unit,
     launcherMode: () -> Boolean = { false },
+    /** The entries in a row across the top in place of the side panel ([TopMenuBar]). */
+    topMenu: Boolean = false,
     onToggleLiveTvGroup: () -> Unit = {},
     onSidebarExpandedChange: (Boolean) -> Unit = {}
 ) {
@@ -157,6 +159,14 @@ internal fun ModernSidebarScaffold(
     val keepFloatingPillExpanded = false
     val keepSidebarFocusDuringCollapse =
         isSidebarExpanded || sidebarCollapsePending || pendingContentFocusTransfer
+
+    // Across the top: always there on Home, while the page stands at its top.
+    val onHome = topMenu && showSidebar && currentRoute == Screen.Home.route
+    val topMenuRests = onHome && com.nuvio.tv.ui.screens.home.HomeTopBarFocus.attached && !com.nuvio.tv.ui.screens.home.HomeTopBarScroll.contentScrolled
+    androidx.compose.runtime.DisposableEffect(onHome) {
+        HomeTopMenu.open = if (onHome) ({ isSidebarExpanded = true; sidebarCollapsePending = false; pendingSidebarFocusRequest = true }) else null
+        onDispose { HomeTopMenu.open = null }
+    }
 
     LaunchedEffect(showSidebar) {
         if (!showSidebar) {
@@ -430,10 +440,12 @@ internal fun ModernSidebarScaffold(
                             }
                         }
                         val openKey = if (isRtl) Key.DirectionRight else Key.DirectionLeft
-                        if (keyEvent.key == openKey) {
+                        // Up from the top of a page reaches the menu across the top; holding Up only runs up the page.
+                        val upToMenu = topMenu && keyEvent.key == Key.DirectionUp && keyEvent.nativeKeyEvent.repeatCount == 0
+                        if (keyEvent.key == openKey || upToMenu) {
                             if (currentRoute == Screen.Music.route) {
                                 false // Music uses Left for its own rail; Back opens the menu there
-                            } else if (focusManager.moveFocus(if (isRtl) FocusDirection.Right else FocusDirection.Left)) {
+                            } else if (focusManager.moveFocus(if (upToMenu) FocusDirection.Up else if (isRtl) FocusDirection.Right else FocusDirection.Left)) {
                                 true
                             } else {
                                 isSidebarExpanded = true
@@ -473,8 +485,49 @@ internal fun ModernSidebarScaffold(
                 RoundedCornerShape(sidebarTokens.panelRadius)
             }
             val showExpandedPanel = isSidebarExpanded || sidebarShowExpandedPanel
+            val onItemClick: (String) -> Unit = click@{ targetRoute ->
+                // An app shortcut opens the app; the menu closes behind it.
+                drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
+                    pendingSidebarFocusRequest = false
+                    isSidebarExpanded = false
+                    sidebarCollapsePending = false
+                    com.nuvio.tv.launcher.LauncherMenuActions.open(it)
+                    return@click
+                }
+                // Live TV opens its list; its "‹ Live TV" row goes back.
+                if (targetRoute == LIVE_TV_GROUP_ROUTE) {
+                    if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
+                    onToggleLiveTvGroup()
+                    return@click
+                }
+                keyboardController?.hide()
+                onNavigate(targetRoute)
+                navigateToDrawerRoute(
+                    navController = navController,
+                    currentRoute = currentRoute,
+                    targetRoute = targetRoute
+                )
+                pendingSidebarFocusRequest = false
+                isSidebarExpanded = false
+                sidebarCollapsePending = false
+                pendingContentFocusTransfer = currentRoute == targetRoute
+            }
 
-            if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) Box(
+            if (topMenu) {
+                if (showSidebar && (topMenuRests || showExpandedPanel)) TopMenuBar(
+                    items = drawerItems,
+                    selectedRoute = selectedDrawerRoute,
+                    open = isSidebarExpanded,
+                    resting = topMenuRests,
+                    focusEnabled = keepSidebarFocusDuringCollapse,
+                    progress = sidebarExpandProgressState,
+                    requesters = drawerItemFocusRequesters,
+                    onFocusChanged = { sidebarHasFocus = it },
+                    onItemClick = onItemClick,
+                    onLeave = { pendingContentFocusTransfer = true; sidebarCollapsePending = true },
+                    onLeaveToButtons = { sidebarCollapsePending = true; focusHomeButtons() }
+                )
+            } else if (showSidebar && (sidebarVisible || sidebarShowExpandedPanel)) Box(
                 modifier = Modifier
                     .align(Alignment.TopStart)
                     .width(openSidebarWidth)
@@ -566,39 +619,13 @@ internal fun ModernSidebarScaffold(
                         panelShape = panelShape,
                         drawerItemFocusRequesters = drawerItemFocusRequesters,
                         onDrawerItemFocused = { focusedDrawerIndexState.intValue = it },
-                        onDrawerItemClick = click@{ targetRoute ->
-                            // An app shortcut opens the app; the menu closes behind it.
-                            drawerItems.firstOrNull { it.route == targetRoute }?.appPackage?.let {
-                                pendingSidebarFocusRequest = false
-                                isSidebarExpanded = false
-                                sidebarCollapsePending = false
-                                com.nuvio.tv.launcher.LauncherMenuActions.open(it)
-                                return@click
-                            }
-                            // Live TV opens its list; its "‹ Live TV" row goes back.
-                            if (targetRoute == LIVE_TV_GROUP_ROUTE) {
-                                if (drawerItems.none { it.isGroup && it.groupOpen }) pendingLiveTvListFocus = true
-                                onToggleLiveTvGroup()
-                                return@click
-                            }
-                            keyboardController?.hide()
-                            onNavigate(targetRoute)
-                            navigateToDrawerRoute(
-                                navController = navController,
-                                currentRoute = currentRoute,
-                                targetRoute = targetRoute
-                            )
-                            pendingSidebarFocusRequest = false
-                            isSidebarExpanded = false
-                            sidebarCollapsePending = false
-                            pendingContentFocusTransfer = currentRoute == targetRoute
-                        }
+                        onDrawerItemClick = onItemClick
                     )
                 }
             }
 
             if (
-                !sidebarCollapsed &&
+                !sidebarCollapsed && !topMenuRests &&
                 sidebarShowCollapsedPill &&
                 (selectedDrawerRoute != Screen.Search.route || com.nuvio.tv.mobile.rememberMenuPillAlways())
             ) {

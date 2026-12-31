@@ -149,11 +149,13 @@ if [ "$MODE" = tv ]; then
   open_menu_item 7 17-music
   open_menu_item 8 18-settings
   # Every look: Home as it opens, a row down, and Settings.
-  for look in NOTFLIX NUVIO_ONE LEGACY PRIME; do
+  for look in NOTFLIX ECLIPSE CINEMA NUVIO_ONE LEGACY PRIME; do
     echo "== look: $(adb shell content call --uri "content://$PKG.phonesettings" --method look --arg $look)" >> steps.txt
     fresh; dump "30-$look-home"
     key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_RIGHT 4; dump "30-$look-row"
-    open_menu_item 8 "30-$look-settings"
+    # The menu: opened with Back, two entries along (across the top or down the side), then its page.
+    fresh; key KEYCODE_BACK 2; key KEYCODE_DPAD_DOWN 0.8; [ "$look" = NOTFLIX ] || [ "$look" = ECLIPSE ] && { key KEYCODE_BACK 2; key KEYCODE_DPAD_RIGHT 0.8; key KEYCODE_DPAD_RIGHT 0.8; }
+    dump "30-$look-menu"; key KEYCODE_DPAD_CENTER 6; dump "30-$look-page"
   done
   # A full backup made and put back with its PIN, through the pages a person uses.
   open_menu_item 8 40-settings

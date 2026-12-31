@@ -206,6 +206,8 @@ object NuvioSkins {
         AppSkin.MATERIAL -> MATERIAL
         AppSkin.NOTFLIX -> PrimeSkins.NOTFLIX
         AppSkin.LEGACY -> PrimeSkins.LEGACY
+        AppSkin.ECLIPSE -> PrimeSkins.ECLIPSE
+        AppSkin.CINEMA -> PrimeSkins.CINEMA
     }
 
     fun of(id: AppSkin, palette: ThemeColorPalette): NuvioSkin = resolve(id, spec(id), palette)

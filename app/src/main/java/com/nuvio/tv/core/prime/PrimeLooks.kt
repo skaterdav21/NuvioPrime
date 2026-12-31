@@ -11,7 +11,7 @@ import org.json.JSONObject
 
 /** A look for the whole app after one of the forks: its theme, colour, menu, Home and posters together. */
 enum class PrimeLook {
-    PRIME, NOTFLIX, NUVIO_ONE, LEGACY;
+    PRIME, NOTFLIX, NUVIO_ONE, LEGACY, ECLIPSE, CINEMA;
 
     companion object {
         fun of(name: String?): PrimeLook = entries.firstOrNull { it.name == name } ?: PRIME
@@ -27,7 +27,7 @@ internal object PrimeLooks {
 
     val THEME_KEYS = setOf("selected_theme", "custom_theme_colors", "selected_font", "amoled_mode", "amoled_surfaces_mode", "launcher_skin", "settings_skin")
     val LAYOUT_KEYS = setOf(
-        "selected_layout", "modern_sidebar_enabled", "glass_sidepanel_enabled", "sidebar_collapsed_by_default", "hero_section_enabled",
+        "selected_layout", "modern_sidebar_enabled", "top_menu_enabled", "catalog_type_suffix_enabled", "always_show_landscape_clearlogo", "glass_sidepanel_enabled", "sidebar_collapsed_by_default", "hero_section_enabled",
         "modern_hero_landing", "modern_hero_full_screen_backdrop", "modern_landscape_posters_enabled", "modern_poster_labels_enabled",
         "poster_card_width_dp", "poster_card_height_dp", "poster_card_corner_radius_dp", "focused_poster_backdrop_expand_enabled",
         "focused_poster_backdrop_expand_delay_seconds", "focused_poster_backdrop_trailer_enabled"
@@ -41,7 +41,8 @@ internal object PrimeLooks {
     fun values(look: PrimeLook): Pair<Map<String, Any>, Map<String, Any>> = when (look) {
         PrimeLook.PRIME -> emptyMap<String, Any>() to emptyMap()
         PrimeLook.NOTFLIX -> theme(AppSkin.NOTFLIX, AppTheme.CUSTOM) + ("custom_theme_colors" to CustomThemeColors.solid(0xE50914).encode()) to mapOf(
-            "selected_layout" to HomeLayout.MODERN.name, "sidebar_collapsed_by_default" to true, "modern_hero_landing" to true,
+            "selected_layout" to HomeLayout.MODERN.name, "modern_sidebar_enabled" to true, "top_menu_enabled" to true, "sidebar_collapsed_by_default" to true,
+            "modern_hero_landing" to true, "modern_landscape_posters_enabled" to true, "always_show_landscape_clearlogo" to true, "catalog_type_suffix_enabled" to false,
             "poster_card_width_dp" to 140, "poster_card_height_dp" to 210, "poster_card_corner_radius_dp" to 4,
             "focused_poster_backdrop_expand_enabled" to true, "focused_poster_backdrop_expand_delay_seconds" to 1,
             "focused_poster_backdrop_trailer_enabled" to true
@@ -50,8 +51,18 @@ internal object PrimeLooks {
             "selected_layout" to HomeLayout.MODERN.name, "modern_hero_landing" to false
         )
         PrimeLook.LEGACY -> theme(AppSkin.LEGACY, AppTheme.WHITE) to mapOf(
-            "selected_layout" to HomeLayout.MODERN.name, "modern_sidebar_enabled" to true, "modern_hero_landing" to true,
+            "selected_layout" to HomeLayout.MODERN.name, "modern_sidebar_enabled" to true, "modern_hero_landing" to false,
             "modern_hero_full_screen_backdrop" to true, "poster_card_corner_radius_dp" to 12
+        )
+        PrimeLook.ECLIPSE -> theme(AppSkin.ECLIPSE, AppTheme.CUSTOM) + ("custom_theme_colors" to CustomThemeColors.solid(0x5CE6CF).encode()) to mapOf(
+            "selected_layout" to HomeLayout.MODERN.name, "modern_sidebar_enabled" to true, "top_menu_enabled" to true, "sidebar_collapsed_by_default" to true,
+            "modern_hero_landing" to false, "modern_hero_full_screen_backdrop" to true, "modern_landscape_posters_enabled" to true,
+            "always_show_landscape_clearlogo" to true, "poster_card_corner_radius_dp" to 12
+        )
+        PrimeLook.CINEMA -> theme(AppSkin.CINEMA, AppTheme.WHITE) to mapOf(
+            "selected_layout" to HomeLayout.MODERN.name, "modern_sidebar_enabled" to true, "modern_hero_landing" to true,
+            "poster_card_width_dp" to 140, "poster_card_height_dp" to 210, "poster_card_corner_radius_dp" to 16,
+            "focused_poster_backdrop_expand_enabled" to false, "catalog_type_suffix_enabled" to false
         )
     }
 

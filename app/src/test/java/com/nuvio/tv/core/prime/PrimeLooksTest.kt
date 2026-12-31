@@ -42,12 +42,19 @@ class PrimeLooksTest {
         assertTrue(layout.focusedPosterBackdropTrailerEnabled.first())
         assertEquals(1, layout.focusedPosterBackdropExpandDelaySeconds.first())
         assertTrue(layout.sidebarCollapsedByDefault.first())
+        assertTrue(layout.topMenuEnabled.first() && layout.modernSidebarEnabled.first())
+        assertTrue(layout.modernLandscapePostersEnabled.first())
 
         theme.setLook(PrimeLook.LEGACY)
         assertEquals(AppSkin.LEGACY to AppSkin.LEGACY, theme.skins.first())
         assertTrue(layout.modernSidebarEnabled.first())
         assertTrue(layout.modernHeroFullScreenBackdropEnabled.first())
         assertFalse(layout.focusedPosterBackdropTrailerEnabled.first())
+        assertFalse(layout.topMenuEnabled.first())
+
+        theme.setLook(PrimeLook.ECLIPSE)
+        assertEquals(AppSkin.ECLIPSE to AppSkin.ECLIPSE, theme.skins.first())
+        assertTrue(layout.topMenuEnabled.first())
 
         theme.setLook(PrimeLook.NUVIO_ONE)
         assertEquals(AppSkin.CLASSIC to AppSkin.CLASSIC, theme.skins.first())

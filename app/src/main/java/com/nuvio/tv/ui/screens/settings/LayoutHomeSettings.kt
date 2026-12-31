@@ -279,6 +279,12 @@ internal fun LayoutSidebarSection(
         onToggle = { onEvent(LayoutSettingsEvent.SetModernSidebarEnabled(!uiState.modernSidebarEnabled)) }
     )
     if (uiState.modernSidebarEnabled || touch) {
+        if (!touch) SettingsToggleRow(
+            title = stringResource(R.string.layout_top_menu),
+            subtitle = stringResource(R.string.layout_top_menu_sub),
+            checked = uiState.topMenuEnabled,
+            onToggle = { onEvent(LayoutSettingsEvent.SetTopMenuEnabled(!uiState.topMenuEnabled)) }
+        )
         if (!touch && android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.S) {
             SettingsToggleRow(
                 title = stringResource(R.string.layout_modern_sidebar_blur),
