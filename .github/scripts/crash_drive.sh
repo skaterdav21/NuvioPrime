@@ -68,7 +68,7 @@ tap_text '^Continue$' ui-2-after-signin.xml && { sleep 15; dump 2-after-signin; 
 tap_text 'Profile|Who.s watching|Main|Default|Guest|Kids' ui-2-after-signin.xml || adb shell input keyevent KEYCODE_DPAD_CENTER
 sleep 25
 dump 3-after-profile
-if [ "$MODE" = tv ]; then
+if [ "$MODE" != phone ]; then
   # Compile with the app's baseline profile, as a box does after its first idle maintenance,
   # so frame and launch numbers reflect what people get rather than a cold JIT.
   adb shell am broadcast -a androidx.profileinstaller.action.INSTALL_PROFILE -n "$PKG/androidx.profileinstaller.ProfileInstallReceiver" >/dev/null 2>&1
@@ -109,6 +109,7 @@ if [ "$MODE" = tv ]; then
   dump 4-home
   # Safe Mode counts a kill in the first 90 seconds as a crash, so its count goes with each one.
   fresh() { adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
+  if [ "$MODE" = guide ]; then source "$(dirname "$0")/guide_drive.sh"; exit 0; fi
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse

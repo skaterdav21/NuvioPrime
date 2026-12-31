@@ -17,6 +17,9 @@ on:
       gpu:
         description: Emulator graphics mode
         default: swangle_indirect
+      mode:
+        description: tv = every page, guide = Fill Missing Guide
+        default: tv
 
 permissions:
   contents: write
@@ -32,7 +35,7 @@ jobs:
           - target: google_apis
             api: 34
             arch: x86_64
-            mode: tv
+            mode: ${{ inputs.mode || 'tv' }}
     steps:
       - uses: actions/checkout@v4
         with:
