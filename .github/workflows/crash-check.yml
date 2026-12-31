@@ -83,6 +83,8 @@ jobs:
             cat steps.txt
             echo "== App crashes"
             grep -n -B2 -A70 "Process: com.nuvio" logcat.txt | head -300 || true
+            echo "== What was opened and closed"
+            grep -E "ActivityTaskManager: (START|Displayed)|ActivityManager: (Killing|Force stopping|Process .* has died|Start proc .*nuvio)|TaskPersister|RoleManager|PrimeRestart" logcat.txt | grep -vE "gms|vending" | tail -60 | cut -c1-260 || true
             echo "== App errors"
             grep -E " [EF] " logcat.txt | grep -iE "nuvio|compose|hilt" | tail -60 || true
           } > /tmp/$out
