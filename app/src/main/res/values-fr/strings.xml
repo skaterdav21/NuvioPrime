@@ -430,7 +430,7 @@
     <string name="about_licenses_attributions">Licences et attributions</string>
     <string name="about_licenses_attributions_subtitle">Sources de données, remerciements et licences Android</string>
     <string name="licenses_attributions_title">Licences et attributions</string>
-    <string name="licenses_attributions_subtitle">Fournisseurs de données, crédits des services et licences de lecture Android utilisés par Nuvio Launcher</string>
+    <string name="licenses_attributions_subtitle">Fournisseurs de données, crédits des services et licences de lecture Android utilisés par Nuvio Prime</string>
     <string name="licenses_attributions_section_app">LICENCE DE L’APPLICATION</string>
     <string name="licenses_attributions_section_data">DONNÉES ET SERVICES</string>
     <string name="licenses_attributions_section_playback">LICENCES DE LECTURE ANDROID</string>
@@ -2386,7 +2386,7 @@
     <string name="cd_emoji_option">Émoji %1$s</string>
     <string name="cd_trailer_controls">Commandes de la bande-annonce</string>
     <string name="cd_seek_bar">Barre de progression</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">Code QR d’activation Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2722,7 +2722,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Sans CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Sans REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Utiliser le lecteur intégré de Nuvio Launcher.</string>
+    <string name="playback_player_internal_desc">Utiliser le lecteur intégré de Nuvio Prime.</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeders · %2$d pairs</string>
     <string name="player_torrent_buffered_status">%1$s en mémoire tampon · %2$s · %3$s</string>

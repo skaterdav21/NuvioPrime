@@ -21,6 +21,7 @@ internal object DeviceMatchScore {
     /** Links don't say whether they're a film or an episode, so the bitrate check uses a film's length. */
     private const val RUNTIME_SECONDS = 120 * 60
     private const val HEAVY_4K_MBPS = 40.0
+    private val UPSCALED = Regex("(?<![A-Za-z0-9])(ai[ ._-]?)?(upscaled?|ai[ ._-]?enhanced)(?![A-Za-z0-9])", RegexOption.IGNORE_CASE)
 
     /** The most lines this box plays comfortably: 4K only when its decoders take a 4K picture. */
     fun maxComfortableLines(): Int = if (PlaybackDeviceSupport.decodes4k) 2160 else 1080
@@ -112,6 +113,9 @@ internal object DeviceMatchScore {
             DebridStreamQuality.UNKNOWN -> 2.0
             DebridStreamQuality.CAM, DebridStreamQuality.TS, DebridStreamQuality.TC, DebridStreamQuality.SCR -> -100.0
         }
+
+        // An upscale says 4K but holds less picture than a real 1080p file (from Nuvio Alpha's source choice).
+        if (UPSCALED.containsMatchIn(listOfNotNull(stream.name, stream.title, stream.description, stream.behaviorHints?.filename).joinToString("\n"))) score -= 45.0
 
         val audio = facts.audioTags.filter { it != DebridStreamAudioTag.UNKNOWN }
         score += when {

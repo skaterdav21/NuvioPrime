@@ -342,7 +342,7 @@
     <string name="about_licenses_attributions">Ліцензії та зазначення авторства</string>
     <string name="about_licenses_attributions_subtitle">Джерела даних, подяки та ліцензії Android</string>
     <string name="licenses_attributions_title">Ліцензії та зазначення авторства</string>
-    <string name="licenses_attributions_subtitle">Постачальники даних, кредити сервісів та ліцензії відтворення Android, що використовуються Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Постачальники даних, кредити сервісів та ліцензії відтворення Android, що використовуються Nuvio Prime.</string>
     <string name="licenses_attributions_section_app">ЛІЦЕНЗІЯ ЗАСТОСУНКУ</string>
     <string name="licenses_attributions_section_data">ДАНІ ТА СЕРВІСИ</string>
     <string name="licenses_attributions_section_playback">ЛІЦЕНЗІЇ ВІДТВОРЕННЯ ANDROID</string>
@@ -1696,7 +1696,7 @@
     <string name="cd_remove">Видалити</string>
     <string name="cd_preview">Попередній перегляд</string>
     <string name="cd_test">Тест</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">Логотип Trakt</string>
     <string name="cd_trakt_qr">QR-код активації Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2016,7 +2016,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">Без REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Використовувати вбудований плеєр Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Використовувати вбудований плеєр Nuvio Prime</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d сідів · %2$d пірів</string>

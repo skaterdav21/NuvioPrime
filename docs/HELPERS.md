@@ -121,7 +121,7 @@ to change a line, change the KDoc.
   - `LaunchAnimationPlayer`: Draws the whole launch splash (background, Lottie wordmark, loading spinner and fade-out) on its own thread and surface, so it stays smooth while the main th...
 - `LauncherLogo.kt`
   - `LAUNCHER_LOGO_WIDTH_FRACTION`: Width of the logo as a share of the start-up animation's width (for a box cropped like the animation).
-  - `LauncherLogo()`: The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
+  - `LauncherLogo()`: The Nuvio Prime logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width.
   - `launcherLogoPng()`: [LauncherLogo] in the chosen icon colour as a PNG, for the pages a phone opens.
 - `LauncherSetupState.kt`
   - `LauncherSetupState`
@@ -279,6 +279,8 @@ to change a line, change the KDoc.
   - `PlaybackAvailabilityViewModel`
   - `PlaybackAvailabilityProvider()`
   - `canStream()`
+- `PosterBadges.kt`
+  - `PosterBadges()`: What a poster says in its top left corner: a new episode of a show you follow, and its IMDb rating (Settings > Layout).
 - `PosterCardDefaults.kt`
   - `LocalLandscapePosterMode`
   - `LocalAlwaysBackdropWithLogo`

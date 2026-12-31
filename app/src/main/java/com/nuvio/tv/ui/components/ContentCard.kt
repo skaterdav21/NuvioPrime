@@ -616,6 +616,7 @@ fun ContentCard(
                     )
                 }
 
+                PosterBadges(item)
                 if (isWatched) {
                     WatchedMarker(
                         modifier = Modifier

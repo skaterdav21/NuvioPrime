@@ -142,11 +142,11 @@
     <string name="preflight_ready_title">"Готово за старт"</string>
     <string name="preflight_ready_body">"Сканирайте кода с телефона си и той ще свърши останалото."</string>
     <string name="preflight_ready_body_fire">"Сканирайте кода с телефона си. Когато телевизорът покаже заявка за свързване, а после разрешение за отстраняване на грешки, всеки път натиснете Надолу, после OK."</string>
-    <string name="setup_home_note">"Изберете Nuvio Launcher, после „Задаване по подразбиране“."</string>
+    <string name="setup_home_note">"Изберете Nuvio Prime, после „Задаване по подразбиране“."</string>
     <string name="setup_home_body">"Android ще ви помоли да изберете приложение за начален екран."</string>
     <string name="setup_home_title">"Направете Nuvio приложение за начален екран"</string>
     <string name="setup_notifications_body">"Позволява на Nuvio да показва известията на телевизора под звънеца в Начало."</string>
-    <string name="setup_notifications_hint">Включете Nuvio Launcher и натиснете „Назад“.</string>
+    <string name="setup_notifications_hint">Включете Nuvio Prime и натиснете „Назад“.</string>
     <string name="setup_notifications_title">"Показване на известията на телевизора"</string>
     <string name="setup_override_blocked">"Android блокира този превключвател за приложения, които не са от Play Store, а този телевизор няма меню, за да го разреши."</string>
     <string name="setup_override_body">"Google TV първо отваря собствения си начален екран. Поемането на бутона „Начало“ позволява на Nuvio да го замени."</string>
@@ -403,7 +403,7 @@
     </plurals>
     <string name="button_mapper_previous">"Предишен"</string>
     <string name="setup_compile_why">Защо виждам това?</string>
-    <string name="setup_compile_why_body">След ново инсталиране или актуализация приложенията извън Google Play Store се нуждаят от стъпка „оптимизация“. Nuvio Launcher я отлага до първото приспиване на устройството, за да започнете веднага след инсталирането.\n\nОптимизацията прави приложението по-бързо, плавно и надеждно. Това става само веднъж след всяка актуализация.</string>
+    <string name="setup_compile_why_body">След ново инсталиране или актуализация приложенията извън Google Play Store се нуждаят от стъпка „оптимизация“. Nuvio Prime я отлага до първото приспиване на устройството, за да започнете веднага след инсталирането.\n\nОптимизацията прави приложението по-бързо, плавно и надеждно. Това става само веднъж след всяка актуализация.</string>
     <string name="preflight_checking">Проверка на %1$s…</string>
     <string name="preflight_is_on">%1$s е включено</string>
     <string name="preflight_is_off">%1$s още не е включено</string>
@@ -535,7 +535,7 @@
     <string name="launcher_settings_ambient_info_weather">"Само времето"</string>
     <string name="launcher_settings_ambient_info_none">"Скриване и на двете"</string>
 <string name="setup_scan_heading">Сканирайте, за да започнете</string>
-<string name="setup_scan_body">Ще ви впишем в Nuvio и ще направим Nuvio Launcher начален екран на устройството ви.</string>
+<string name="setup_scan_body">Ще ви впишем в Nuvio и ще направим Nuvio Prime начален екран на устройството ви.</string>
 <string name="setup_failed_retry">Натиснете „Опитай отново“ на телефона си или изберете ? за помощ.</string>
 <string name="setup_phone_late">Телефонът не се свързва? Изберете ? за помощ.</string>
 <string name="setup_help_title">Нужна ви е помощ?</string>
@@ -554,7 +554,7 @@
     <string name="side_menu_line_above_nutube">Линия над nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"Тънката линия над nuTube в страничното меню."</string>
     <string name="side_menu_logo">Лого</string>
-    <string name="side_menu_logo_desc">"Логото на Nuvio Launcher най-горе в страничното меню, в цвета, избран за иконата на приложението."</string>
+    <string name="side_menu_logo_desc">"Логото на Nuvio Prime най-горе в страничното меню, в цвета, избран за иконата на приложението."</string>
     <string name="launcher_settings_interface_size">Размер на интерфейса</string>
     <string name="launcher_settings_interface_size_desc">Колко голямо е всичко в Начало. По-малкият размер побира повече на екрана. Вашите размери на плочките на приложенията и плакатите пак важат.</string>
     <string name="launcher_settings_text_size">Размер на текста</string>

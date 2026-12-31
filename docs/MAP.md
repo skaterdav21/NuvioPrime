@@ -289,6 +289,10 @@ shared helpers: `docs/HELPERS.md`.
 
 - `DtsStreamType.java`
 
+## tv/core/prime
+
+- `PrimeHome.kt`: PrimeHome
+
 ## tv/core/profile
 
 - `ActiveProfile.kt`: ActiveProfile
@@ -301,8 +305,14 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/server
 
+- `PhoneSettingsProvider.kt`: PhoneSettingsProvider, PhoneSettings
 - `ThemeUploadServer.kt`: ThemeUploadServer
 - `ThemeWebPage.kt`: ThemeWebPage
+
+## tv/core/subtitles
+
+- `SubtitleTranslation.kt`: SubtitleTranslation
+- `SubtitleTranslationText.kt`: subtitleTranslationSchema, subtitleLineKey(), hasWords(), subtitleTranslationPrompt(), readSubtitleTranslation()
 
 ## tv/core/tmdb
 
@@ -385,7 +395,7 @@ shared helpers: `docs/HELPERS.md`.
 
 - `AppSkin.kt`: ThemeChoice, AppSkin
 - `Discover.kt`: DiscoverFeature, DiscoverRating, DiscoverTitle, DiscoverRatingEntry, limitImported(), DISCOVER_IMPORTED_SEEDS, DISCOVER_IMPORTED_TASTE_TITLES, DISCOVER_IMPORTED_WEIGHT, DiscoverSettings, DiscoverProfile, +6
-- `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, pickDiscoverMixEpisode(), DiscoverMixNameWords, suggestDiscoverMixName(), +9
+- `DiscoverMix.kt`: DiscoverMixes, DiscoverMixShow, DiscoverMix, DiscoverMixEpisodes, movieMixEpisodes(), keptTo(), DiscoverMixPick, nextInOrder(), pickDiscoverMixEpisode(), DiscoverMixNameWords, +10
 - `DiscoverPicks.kt`: DISCOVER_POOL_SIZE, DISCOVER_MAX_SEEDS, DISCOVER_MAX_NEGATIVE_SEEDS, DISCOVER_MIN_SEEDS, DISCOVER_REFRESH_MS, DISCOVER_MIN_REBUILD_GAP_MS, DISCOVER_POOL_VERSION, DiscoverPick, DiscoverBecause, DiscoverPool, +11
 - `EpisodeOrder.kt`: EpisodeOrder, OTHER_ORDER, listSeason, listEpisode, listSeason(), EpisodeOrders, withEveryEpisode()
 - `ListedTitles.kt`: ListedTitles, listedTitles()
@@ -722,6 +732,7 @@ shared helpers: `docs/HELPERS.md`.
 - `NuvioTile.kt`: nuvioTileLift(), nuvioTileRing(), nuvioPosterRing(), nuvioPosterLift(), nuvioCardGlow(), nuvioTileLook(), NuvioTile(), NuvioRowCard(), outsideOutline()
 - `OpenLink.kt`: openLink(), OpenLinkButton(), openLinkLabel(), shownLink()
 - `PageCards.kt`: CardPage, OwnCards, PageCardChoices, PageCardStyle, LocalPageCards, WithPageCards(), pageCardWidth(), pageCorner(), pageCardShape(), pageCardScale()
+- `PosterBadges.kt`: PosterBadges()
 - `PromoTile.kt`: PromoTile(), PromoChoice(), PROMO_PANEL, PROMO_EDGE, PROMO_TEXT
 - `ScrollEdgeFade.kt`: ROW_FADE, rowEdgeFade(), pageRowFade(), textEndFade(), listTopFade(), listEdgeFade(), scrollArrowRoom(), clearOfFades(), distanceToStart(), distanceToEnd()
 - `SelectedTabFocus.kt`: LocalSelectedTab, TabLine(), selectedTabFocus()
@@ -895,6 +906,7 @@ shared helpers: `docs/HELPERS.md`.
 - `ModernHomeRowItems.kt`: ModernContinueWatchingRowItem(), ModernCatalogRowItem()
 - `NotificationsDrawer.kt`: NotificationsDrawer(), NotificationAccessDialog(), NotificationsDrawerContent()
 - `PhoneHero.kt`: PhoneHeroTitle, PHONE_HERO_TITLES, phoneHeroTitles(), heroPreviewWith(), PhoneHero(), rememberPhoneCatalogsLate(), pickPhoneHeroRow()
+- `PrimeHomeRows.kt`: withoutDuplicateTitles(), freshShows(), observePrimeHome()
 - `SetupCompileCover.kt`: SetupCompileCover()
 
 ## tv/ui/screens/library
@@ -950,6 +962,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PlayerRuntimeControllerStreamInfo.kt`: buildStreamInfoData(), formatTorrentSpeed()
 - `PlayerRuntimeControllerSubtitleAutoSelect.kt`: tryAutoSelectPreferredSubtitleFromAvailableTracks(), applySubtitlePreferences()
 - `PlayerRuntimeControllerSubtitleMatching.kt`: subtitleLanguageTargets(), findBestInternalSubtitleTrackIndex(), selectedAudioMatchesResolvedPreferredAudio(), selectedAudioTrackForSubtitleMatching(), selectedAudioLanguageTarget(), addonSubtitleIsForced(), addonSubtitleMatchesLanguage(), addonSubtitleMatchesSelectedAudioLanguage(), findBrazilianPortugueseInGenericPtTracks(), breakPortugueseSubtitleTie(), +4
+- `PlayerRuntimeControllerSubtitleTranslation.kt`: PlayerSubtitleTranslation, watchSubtitleTranslation(), libassAllowed(), subtitleTranslationExtractors(), onTracksForTranslation(), translateSidecarAhead(), translatedSidecar(), subtitleToTranslate(), pickSubtitleToTranslate()
 - `PlayerRuntimeControllerTrackRestore.kt`: normalizeTrackMatchValue(), maybeRestorePendingAudioSelectionAfterSubtitleRefresh(), findMatchingTrackIndex(), findMatchingTrackIndexForEngineSwitchToMpv(), describeTrackInfoForRestoreLog(), describeTrackCandidatesForRestoreLog(), describeRememberedTrackForSwitchTrace(), describeRememberedSubtitleForSwitchTrace(), hasSparseMpvSubtitleMetadataForEngineSwitch()
 - `PlayerRuntimeControllerVideoFormat.kt`: onVideoInputFormatForHdr(), isHdrVideoFormat(), hevcSpsColorTransfer(), hasDolbyVisionConvertibleVideoTrack(), startFrameRateProbe()
 - `PlayerRuntimeControllerVideoZoom.kt`: changeVideoZoom(), loadRememberedVideoZoom()
@@ -972,6 +985,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SubtitleSelectionRails.kt`: RailFadeIn(), SubtitleLanguageRail(), SubtitleOptionsRail(), RailColumn()
 - `SubtitleSelectionStyleRail.kt`: SubtitleStyleRail()
 - `SubtitleSlots.kt`: SecondSubtitleRail, secondSubtitleRail(), SubtitleSlotsOverlay(), SecondStyleFocusKey, secondSubtitleStyleIndex(), secondSubtitleFocusRequesters(), SecondSubtitleChipColors, secondSubtitleColorLabel(), secondSubtitleCandidates(), secondSubtitleOptions()
+- `SubtitleTranslationOutput.kt`: SubtitleLines, SubtitleRedraw, TranslatingTextOutput, SubtitleTextTap
 - `TvLinkPlayerHook.kt`: TvLinkPlayerHook()
 - `VideoZoomDialog.kt`: VideoZoomDialog()
 - `YouTubePageScrollUi.kt`: YouTubePageScrollUi
@@ -1075,6 +1089,7 @@ shared helpers: `docs/HELPERS.md`.
 - `PageSettingsPanels.kt`: LocalAllSettings, SettingsPanelPage, pageSettingsButton(), settingsPanel(), AllSettingsRow(), PageSettingsPanel(), PanelSwitch(), NuTubePanel(), RecordEarlyPicker(), RecordLatePicker(), +2
 - `PerformanceModeRow.kt`: PerformanceModeRow()
 - `PictureBrowserDialog.kt`: imagePermission(), hasImagePermission(), PictureBrowserDialog()
+- `PrimeSettingsItems.kt`: PrimeHomeSettingsItems(), SubtitleTranslationSettingsItem()
 - `ProfileIdleSettingsSection.kt`: ProfilePickerStandbyRow(), ProfilePickerAfterRow()
 - `SecondSubtitleSettingsItems.kt`: SecondSubtitleSettingsItems()
 - `SettingsDetailHeader.kt`: SettingsDetailHeader()
@@ -1368,7 +1383,12 @@ shared helpers: `docs/HELPERS.md`.
 
 ## app/src/test/java/com/nuvio/tv/core/server
 
+- `PhoneSettingsTest.kt`: PhoneSettingsTest
 - `ThemeUploadServerTest.kt`: ThemeUploadServerTest
+
+## app/src/test/java/com/nuvio/tv/core/subtitles
+
+- `SubtitleTranslationTextTest.kt`: SubtitleTranslationTextTest
 
 ## app/src/test/java/com/nuvio/tv/core/sync
 
@@ -1619,6 +1639,7 @@ shared helpers: `docs/HELPERS.md`.
 - `HomeTopBarOrderTest.kt`: HomeTopBarTestApp, HomeTopBarOrderTest
 - `NotificationsDrawerTest.kt`: NotificationsDrawerTest
 - `PhoneHeroRowTest.kt`: PhoneHeroRowTest
+- `PrimeHomeRowsTest.kt`: PrimeHomeRowsTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/player
 

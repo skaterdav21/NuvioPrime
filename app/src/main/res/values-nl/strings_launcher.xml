@@ -148,11 +148,11 @@
     <string name="preflight_ready_title">"Klaar voor de start"</string>
     <string name="preflight_ready_body">"Scan de code met je telefoon, die doet de rest."</string>
     <string name="preflight_ready_body_fire">"Scan de code met je telefoon. Als de tv een verbindingsverzoek en daarna Foutopsporing toestaan toont, druk dan telkens op Omlaag en dan op OK."</string>
-    <string name="setup_home_note">"Kies Nuvio Launcher en dan Als standaard instellen."</string>
+    <string name="setup_home_note">"Kies Nuvio Prime en dan Als standaard instellen."</string>
     <string name="setup_home_body">"Android vraagt je een Home-app te kiezen."</string>
     <string name="setup_home_title">"Maak van Nuvio je Home-app"</string>
     <string name="setup_notifications_body">"Hiermee kan Nuvio de meldingen van je tv tonen onder de bel op Home."</string>
-    <string name="setup_notifications_hint">Zet Nuvio Launcher aan en druk op Terug.</string>
+    <string name="setup_notifications_hint">Zet Nuvio Prime aan en druk op Terug.</string>
     <string name="setup_notifications_title">"De meldingen van je tv tonen"</string>
     <string name="setup_override_blocked">"Android blokkeert deze schakelaar voor apps die niet uit de Play Store komen, en deze tv heeft geen menu om dat toe te staan."</string>
     <string name="setup_override_body">"Google TV opent eerst zijn eigen startscherm. Met de overname van de Home-knop kan Nuvio dat overnemen."</string>
@@ -403,7 +403,7 @@
     </plurals>
     <string name="launcher_home_sports_live">"Live"</string>
     <string name="setup_compile_why">Waarom zie ik dit?</string>
-    <string name="setup_compile_why_body">Na een nieuwe installatie of update hebben apps die niet via de Google Play Store zijn geïnstalleerd een ‘optimalisatiestap’ nodig. Nuvio Launcher stelt die uit tot je je streamingapparaat voor het eerst in stand-by zet, zodat je na het installeren direct aan de slag kunt.\n\nDoor optimalisatie werkt de app efficiënter, soepeler en betrouwbaarder. Dit gebeurt maar één keer na elke update.</string>
+    <string name="setup_compile_why_body">Na een nieuwe installatie of update hebben apps die niet via de Google Play Store zijn geïnstalleerd een ‘optimalisatiestap’ nodig. Nuvio Prime stelt die uit tot je je streamingapparaat voor het eerst in stand-by zet, zodat je na het installeren direct aan de slag kunt.\n\nDoor optimalisatie werkt de app efficiënter, soepeler en betrouwbaarder. Dit gebeurt maar één keer na elke update.</string>
     <string name="preflight_checking">%1$s controleren…</string>
     <string name="preflight_is_on">%1$s is ingeschakeld</string>
     <string name="preflight_is_off">%1$s is nog niet ingeschakeld</string>
@@ -535,7 +535,7 @@
     <string name="launcher_settings_ambient_info_weather">"Alleen weer tonen"</string>
     <string name="launcher_settings_ambient_info_none">"Beide verbergen"</string>
 <string name="setup_scan_heading">Scan om te beginnen</string>
-<string name="setup_scan_body">We melden je aan bij Nuvio en maken van Nuvio Launcher het startscherm van je apparaat.</string>
+<string name="setup_scan_body">We melden je aan bij Nuvio en maken van Nuvio Prime het startscherm van je apparaat.</string>
 <string name="setup_failed_retry">Druk op Opnieuw proberen op je telefoon, of kies ? voor hulp.</string>
 <string name="setup_phone_late">Maakt de telefoon geen verbinding? Kies ? voor hulp.</string>
 <string name="setup_help_title">Hulp nodig?</string>
@@ -554,7 +554,7 @@
     <string name="side_menu_line_above_nutube">Lijn boven nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"De dunne lijn boven nuTube in het zijmenu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Het logo van Nuvio Launcher boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen."</string>
+    <string name="side_menu_logo_desc">"Het logo van Nuvio Prime boven aan het zijmenu, in de kleur die voor het app-pictogram is gekozen."</string>
     <string name="launcher_settings_interface_size">Interfacegrootte</string>
     <string name="launcher_settings_interface_size_desc">Hoe groot alles op Home is. Kleiner past meer op het scherm. Je formaten voor app-tegels en posters blijven gelden.</string>
     <string name="launcher_settings_text_size">Tekstgrootte</string>

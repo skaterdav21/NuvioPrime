@@ -8,7 +8,7 @@
     <string name="tv_link_playing_on">%1$s で再生中</string>
     <string name="tv_link_connected_to">%1$s に接続中</string>
     <string name="tv_link_denied">%1$s はこのスマホを許可しませんでした。</string>
-    <string name="tv_link_not_open">%1$s で Nuvio Launcher を開いてから、もう一度お試しください。</string>
+    <string name="tv_link_not_open">%1$s で Nuvio Prime を開いてから、もう一度お試しください。</string>
     <string name="tv_link_no_answer">%1$s が応答しません。</string>
     <string name="tv_link_other_app">テレビで別のアプリが開いています。ホームで Nuvio に戻ります。</string>
     <string name="tv_link_up">上</string>

@@ -154,6 +154,7 @@ class NuvioApplication : Application(), SingletonImageLoader.Factory {
         com.nuvio.tv.mobile.PhoneOwnMenu.init(this)
         MemoryBudget.init(this)
         PerformanceMode.init(this)
+        com.nuvio.tv.core.prime.PrimeHome.init(this)
         com.nuvio.tv.livetv.sports.SportsStrings.init(this)
         com.nuvio.tv.data.local.BadStreamLinks.init(this)
         com.nuvio.tv.core.player.StreamThroughputStore.init(this)

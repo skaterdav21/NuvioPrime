@@ -143,11 +143,11 @@
     <string name="preflight_ready_title">"準備完了"</string>
     <string name="preflight_ready_body">"スマホでコードをスキャンすれば、残りはスマホが行います。"</string>
     <string name="preflight_ready_body_fire">"スマホでコードをスキャンしてください。テレビに接続の要求、続いてデバッグの許可が表示されたら、それぞれ下、OKの順に押します。"</string>
-    <string name="setup_home_note">"Nuvio Launcherを選び、「デフォルトに設定」を選んでください。"</string>
+    <string name="setup_home_note">"Nuvio Primeを選び、「デフォルトに設定」を選んでください。"</string>
     <string name="setup_home_body">"Androidがホームアプリの選択を求めます。"</string>
     <string name="setup_home_title">"Nuvioをホームアプリにする"</string>
     <string name="setup_notifications_body">"テレビの通知を、ホーム画面のベルの下に表示できるようにします。"</string>
-    <string name="setup_notifications_hint">Nuvio Launcherをオンにして、戻るを押してください。</string>
+    <string name="setup_notifications_hint">Nuvio Primeをオンにして、戻るを押してください。</string>
     <string name="setup_notifications_title">"テレビの通知を表示"</string>
     <string name="setup_override_blocked">"AndroidはPlay ストア以外のアプリにこのスイッチを許可せず、このテレビには許可するメニューがありません。"</string>
     <string name="setup_override_body">"Google TVは自分のホーム画面を先に開きます。Homeボタンを引き継ぐと、Nuvioが代わりに開きます。"</string>
@@ -400,7 +400,7 @@
     </plurals>
     <string name="button_mapper_previous">"前へ"</string>
     <string name="setup_compile_why">これが表示される理由</string>
-    <string name="setup_compile_why_body">新規インストールや更新の後、Google Playストア以外から入れたアプリには「最適化」が必要です。Nuvio Launcherは、初めてデバイスをスタンバイにするまでこの処理を後回しにするため、インストール直後から使えます。\n\n最適化するとアプリがより効率よく、なめらかで安定して動きます。更新のたびに一度だけ行われます。</string>
+    <string name="setup_compile_why_body">新規インストールや更新の後、Google Playストア以外から入れたアプリには「最適化」が必要です。Nuvio Primeは、初めてデバイスをスタンバイにするまでこの処理を後回しにするため、インストール直後から使えます。\n\n最適化するとアプリがより効率よく、なめらかで安定して動きます。更新のたびに一度だけ行われます。</string>
     <string name="preflight_checking">%1$sを確認中…</string>
     <string name="preflight_is_on">%1$sは有効です</string>
     <string name="preflight_is_off">%1$sはまだ有効ではありません</string>
@@ -532,7 +532,7 @@
     <string name="launcher_settings_ambient_info_weather">"天気のみ表示"</string>
     <string name="launcher_settings_ambient_info_none">"両方を非表示"</string>
 <string name="setup_scan_heading">スキャンして開始</string>
-<string name="setup_scan_body">Nuvio にサインインし、Nuvio Launcher をデバイスのホーム画面に設定します。</string>
+<string name="setup_scan_body">Nuvio にサインインし、Nuvio Prime をデバイスのホーム画面に設定します。</string>
 <string name="setup_failed_retry">スマートフォンで「再試行」を押すか、? を選んでヘルプを表示してください。</string>
 <string name="setup_phone_late">スマートフォンがつながりませんか？ ? を選ぶとヘルプが表示されます。</string>
 <string name="setup_help_title">お困りですか？</string>
@@ -551,7 +551,7 @@
     <string name="side_menu_line_above_nutube">nuTubeの上の区切り線</string>
     <string name="side_menu_line_above_nutube_desc">"サイドメニューのnuTubeの上にある細い線です。"</string>
     <string name="side_menu_logo">ロゴ</string>
-    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Launcherロゴです。"</string>
+    <string name="side_menu_logo_desc">"サイドメニュー上部のNuvio Primeロゴです。"</string>
     <string name="launcher_settings_interface_size">表示サイズ</string>
     <string name="launcher_settings_interface_size_desc">ホーム画面全体の大きさです。小さくするほど多く表示できます。アプリタイルとポスターのサイズ設定も引き続き反映されます。</string>
     <string name="launcher_settings_text_size">文字サイズ</string>

@@ -145,11 +145,11 @@
     <string name="preflight_ready_title">"Sẵn sàng cất cánh"</string>
     <string name="preflight_ready_body">"Quét mã bằng điện thoại, phần còn lại điện thoại sẽ lo."</string>
     <string name="preflight_ready_body_fire">"Quét mã bằng điện thoại. Khi TV hiện yêu cầu kết nối rồi cho phép gỡ lỗi, nhấn Xuống rồi OK ở mỗi lần."</string>
-    <string name="setup_home_note">"Chọn Nuvio Launcher, rồi Đặt làm mặc định."</string>
+    <string name="setup_home_note">"Chọn Nuvio Prime, rồi Đặt làm mặc định."</string>
     <string name="setup_home_body">"Android sẽ yêu cầu bạn chọn ứng dụng màn hình chính."</string>
     <string name="setup_home_title">"Đặt Nuvio làm ứng dụng màn hình chính"</string>
     <string name="setup_notifications_body">"Cho phép Nuvio hiện thông báo của TV dưới biểu tượng chuông trên Trang chủ."</string>
-    <string name="setup_notifications_hint">Bật Nuvio Launcher, rồi nhấn Quay lại.</string>
+    <string name="setup_notifications_hint">Bật Nuvio Prime, rồi nhấn Quay lại.</string>
     <string name="setup_notifications_title">"Hiện thông báo của TV"</string>
     <string name="setup_override_blocked">"Android chặn công tắc này với ứng dụng không cài từ Play Store, và TV này không có menu để cho phép."</string>
     <string name="setup_override_body">"Google TV mở màn hình chính của riêng nó trước. Ghi đè nút Home cho phép Nuvio thay thế."</string>
@@ -400,7 +400,7 @@
     </plurals>
     <string name="button_mapper_previous">"Trước"</string>
     <string name="setup_compile_why">Vì sao tôi thấy mục này?</string>
-    <string name="setup_compile_why_body">Sau khi cài mới hoặc cập nhật, ứng dụng không cài từ Google Play Store cần một bước “tối ưu hóa”. Nuvio Launcher hoãn bước này đến lần đầu bạn đưa thiết bị vào chế độ chờ, để bạn dùng được ngay sau khi cài.\n\nTối ưu hóa giúp ứng dụng chạy hiệu quả, mượt và ổn định hơn. Việc này chỉ diễn ra một lần sau mỗi bản cập nhật.</string>
+    <string name="setup_compile_why_body">Sau khi cài mới hoặc cập nhật, ứng dụng không cài từ Google Play Store cần một bước “tối ưu hóa”. Nuvio Prime hoãn bước này đến lần đầu bạn đưa thiết bị vào chế độ chờ, để bạn dùng được ngay sau khi cài.\n\nTối ưu hóa giúp ứng dụng chạy hiệu quả, mượt và ổn định hơn. Việc này chỉ diễn ra một lần sau mỗi bản cập nhật.</string>
     <string name="preflight_checking">Đang kiểm tra %1$s…</string>
     <string name="preflight_is_on">%1$s đã bật</string>
     <string name="preflight_is_off">%1$s chưa bật</string>
@@ -532,7 +532,7 @@
     <string name="launcher_settings_ambient_info_weather">"Chỉ hiện thời tiết"</string>
     <string name="launcher_settings_ambient_info_none">"Ẩn cả hai"</string>
 <string name="setup_scan_heading">Quét để bắt đầu</string>
-<string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Launcher làm màn hình chính của thiết bị.</string>
+<string name="setup_scan_body">Chúng tôi sẽ đăng nhập Nuvio cho bạn và đặt Nuvio Prime làm màn hình chính của thiết bị.</string>
 <string name="setup_failed_retry">Nhấn Thử lại trên điện thoại hoặc chọn ? để được trợ giúp.</string>
 <string name="setup_phone_late">Điện thoại không kết nối? Chọn ? để được trợ giúp.</string>
 <string name="setup_help_title">Cần trợ giúp?</string>
@@ -551,7 +551,7 @@
     <string name="side_menu_line_above_nutube">Đường kẻ trên nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"Đường kẻ mảnh phía trên nuTube trong menu bên."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Logo Nuvio Launcher ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
+    <string name="side_menu_logo_desc">"Logo Nuvio Prime ở đầu menu bên, theo màu đã chọn cho biểu tượng ứng dụng."</string>
     <string name="launcher_settings_interface_size">Kích thước giao diện</string>
     <string name="launcher_settings_interface_size_desc">Độ lớn của mọi thứ trên Trang chủ. Nhỏ hơn thì màn hình chứa được nhiều hơn. Kích thước ô ứng dụng và áp phích bạn chọn vẫn được áp dụng.</string>
     <string name="launcher_settings_text_size">Cỡ chữ</string>

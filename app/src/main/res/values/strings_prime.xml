@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Nuvio Prime's own features. -->
+<resources>
+    <string name="prime_hide_duplicates">Hide Duplicate Titles</string>
+    <string name="prime_hide_duplicates_sub">Show each movie or show once on Home, in the first row that has it.</string>
+    <string name="prime_ratings">Ratings on Posters</string>
+    <string name="prime_ratings_sub">Show the IMDb rating in the corner of each poster, when the add-on gives one.</string>
+    <string name="prime_new_episodes">New Episode Badges</string>
+    <string name="prime_new_episodes_sub">Mark the shows you follow on Home for three days after a new episode comes out.</string>
+    <!-- %1$s is a rating such as 7.8 -->
+    <string name="prime_poster_rating">★ %1$s</string>
+    <string name="prime_mix_in_order">In order</string>
+    <string name="prime_translate_subtitles">Translate Subtitles with AI</string>
+    <string name="prime_translate_subtitles_sub">Subtitles in another language are shown in your preferred one, using your AI key from Discover and its daily limit. Only the words are sent to that AI service. Works with ExoPlayer and text subtitles; styled ones are shown as plain text.</string>
+    <string name="prime_translate_subtitles_needs_key">Needs an AI key: add one in Settings › Discover. A free Gemini key works.</string>
+    <string name="prime_translate_subtitles_needs_language">Pick a preferred subtitle language above first.</string>
+    <string name="subtitle_translation_problem_key">Subtitle translation stopped: your AI key was refused. Check it in Settings › Discover.</string>
+    <string name="subtitle_translation_problem_credit">Subtitle translation stopped: your AI key has no credit left.</string>
+    <string name="subtitle_translation_problem_limit">Subtitle translation stopped: today\'s AI limit is used up. You can raise it in Settings › Discover.</string>
+    <string name="subtitle_translation_problem_service">The AI service isn\'t answering. Subtitles stay in their own language for now.</string>
+</resources>

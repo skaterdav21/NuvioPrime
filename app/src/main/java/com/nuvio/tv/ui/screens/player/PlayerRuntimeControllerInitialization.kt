@@ -763,7 +763,7 @@ internal fun PlayerRuntimeController.initializePlayer(
             if (!afrPreflightGate.isCurrent(afrPreflightToken)) return@launch
 
             // ── Libass Setup (From 0.5.7-beta/Left) ──
-            requestedUseLibassByUser = playerSettings.useLibass
+            requestedUseLibassByUser = libassAllowed(playerSettings.useLibass)
             val useLibass = when {
                 !requestedUseLibassByUser -> false
                 libassPipelineOverrideForCurrentStream != null -> libassPipelineOverrideForCurrentStream == true
@@ -1055,6 +1055,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                     val pv = exoPlayerView
                     if (pv != null) pv.videoBoundsFraction(videoAspectRatio) else null
                 },
+                translation = subtitleTranslation,
                 gainAudioProcessor = gainAudioProcessor,
                 nightModeAudioProcessor = nightModeAudioProcessor,
                 downmixEnabled = effectiveDownmixEnabled,
@@ -1129,6 +1130,7 @@ internal fun PlayerRuntimeController.initializePlayer(
                         inspectDolbyVisionRpu = DoviBridge.isInspectionAvailable(),
                         statsGeneration = dvStatsGeneration
                     ).let { if (isStalker) it else autoSyncExtractorsFactory(it, url, headers) } // AutoSync hook
+                    .let { subtitleTranslationExtractors(it) }
             configureBdavAutoSync() // AutoSync hook for Blu-ray clips
 
             setLoadingStatus(
@@ -1654,6 +1656,7 @@ internal fun PlayerRuntimeController.initializePlayer(
 
                     override fun onTracksChanged(tracks: Tracks) {
                         updateAvailableTracks(tracks)
+                        onTracksForTranslation(tracks)
                     }
 
                     override fun onVideoSizeChanged(videoSize: androidx.media3.common.VideoSize) {

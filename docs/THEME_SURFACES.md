@@ -688,7 +688,7 @@ What a whole page is painted with (`NuvioTheme.colors.Page`, `muiScreenBackgroun
 
 ## Read directly
 
-Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
+Other values of the theme (`NuvioTheme.skin`). 179 in 84 files.
 
 - `./`
   - `MainActivity.kt`
@@ -723,6 +723,7 @@ Other values of the theme (`NuvioTheme.skin`). 178 in 83 files.
   - `NuvioRowParts.kt` ×3
   - `NuvioTabs.kt` ×6
   - `NuvioTile.kt` ×7
+  - `PosterBadges.kt`
 - `ui/navigation/`
   - `PageBesideMenu.kt`
 - `ui/screens/collection/`

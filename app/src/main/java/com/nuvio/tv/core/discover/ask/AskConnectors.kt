@@ -36,12 +36,16 @@ sealed interface AskReply {
 internal object AskConnectors {
     private val json = Json { ignoreUnknownKeys = true; isLenient = true }
 
-    fun answerRequest(config: AskConfig, prompt: AskPrompt, model: String = config.baseModel): AskHttpRequest =
-        when (config.provider.format) {
-            AskFormat.OPENAI -> openAiRequest(config, prompt, model)
-            AskFormat.CLAUDE -> claudeRequest(config, prompt, model)
-            AskFormat.GEMINI -> geminiRequest(config, prompt, model)
-        }
+    fun answerRequest(
+        config: AskConfig,
+        prompt: AskPrompt,
+        model: String = config.baseModel,
+        schema: JsonObject = askAnswerSchema
+    ): AskHttpRequest = when (config.provider.format) {
+        AskFormat.OPENAI -> openAiRequest(config, prompt, model, schema)
+        AskFormat.CLAUDE -> claudeRequest(config, prompt, model, schema)
+        AskFormat.GEMINI -> geminiRequest(config, prompt, model, schema)
+    }
 
     /**
      * Listing models costs nothing on any service and shows both that the key works and that the model exists.
@@ -57,7 +61,7 @@ internal object AskConnectors {
         AskFormat.GEMINI -> mapOf("x-goog-api-key" to config.key)
     }
 
-    private fun openAiRequest(config: AskConfig, prompt: AskPrompt, model: String): AskHttpRequest {
+    private fun openAiRequest(config: AskConfig, prompt: AskPrompt, model: String, schema: JsonObject): AskHttpRequest {
         val provider = config.provider
         val body = buildJsonObject {
             put("model", model)
@@ -79,7 +83,7 @@ internal object AskConnectors {
                     putJsonObject("json_schema") {
                         put("name", "titles")
                         put("strict", true)
-                        put("schema", askAnswerSchema)
+                        put("schema", schema)
                     }
                 }
                 AskProvider.GROQ -> putJsonObject("response_format") { put("type", "json_object") }
@@ -93,7 +97,7 @@ internal object AskConnectors {
         )
     }
 
-    private fun claudeRequest(config: AskConfig, prompt: AskPrompt, model: String): AskHttpRequest {
+    private fun claudeRequest(config: AskConfig, prompt: AskPrompt, model: String, schema: JsonObject): AskHttpRequest {
         val body = buildJsonObject {
             put("model", model)
             put("max_tokens", ASK_MAX_OUTPUT_TOKENS)
@@ -105,7 +109,7 @@ internal object AskConnectors {
                 config.provider.effort?.let { put("effort", it) }
                 putJsonObject("format") {
                     put("type", "json_schema")
-                    put("schema", askAnswerSchema)
+                    put("schema", schema)
                 }
             }
         }
@@ -116,7 +120,7 @@ internal object AskConnectors {
         )
     }
 
-    private fun geminiRequest(config: AskConfig, prompt: AskPrompt, model: String): AskHttpRequest {
+    private fun geminiRequest(config: AskConfig, prompt: AskPrompt, model: String, schema: JsonObject): AskHttpRequest {
         val body = buildJsonObject {
             putJsonObject("systemInstruction") {
                 putJsonArray("parts") { addJsonObject { put("text", prompt.system) } }
@@ -130,7 +134,7 @@ internal object AskConnectors {
             putJsonObject("generationConfig") {
                 put("maxOutputTokens", ASK_MAX_OUTPUT_TOKENS)
                 put("responseMimeType", "application/json")
-                put("responseJsonSchema", askAnswerSchema)
+                put("responseJsonSchema", schema)
                 config.provider.questionThinking?.takeIf { model == config.provider.questionModel }?.let {
                     putJsonObject("thinkingConfig") { put("thinkingLevel", it) }
                 }

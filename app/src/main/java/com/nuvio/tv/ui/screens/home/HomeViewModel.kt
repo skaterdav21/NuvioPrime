@@ -503,6 +503,7 @@ class HomeViewModel @Inject constructor(
             observeLibraryState()
             observeTmdbSettings()
             observeMdbListSettings()
+            observePrimeHome()
             observeBlurUnwatchedEpisodes()
             observeProgressSourceChanges()
             observeCollections()

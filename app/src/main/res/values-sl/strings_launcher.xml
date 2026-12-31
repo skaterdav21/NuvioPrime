@@ -143,11 +143,11 @@
     <string name="preflight_ready_title">"Pripravljeno za vzlet"</string>
     <string name="preflight_ready_body">"Skenirajte kodo s telefonom, ta pa bo uredil vse drugo."</string>
     <string name="preflight_ready_body_fire">"Skenirajte kodo s telefonom. Ko televizor prikaže zahtevo za povezavo in nato dovoljenje za odpravljanje napak, vsakič pritisnite dol in nato OK."</string>
-    <string name="setup_home_note">"Izberite Nuvio Launcher, nato Nastavi kot privzeto."</string>
+    <string name="setup_home_note">"Izberite Nuvio Prime, nato Nastavi kot privzeto."</string>
     <string name="setup_home_body">"Android vas bo prosil, da izberete aplikacijo za začetni zaslon."</string>
     <string name="setup_home_title">"Naj bo Nuvio vaša aplikacija za začetni zaslon"</string>
     <string name="setup_notifications_body">"Nuvio lahko prikaže obvestila televizorja pod zvoncem na strani Domov."</string>
-    <string name="setup_notifications_hint">Vklopite Nuvio Launcher in pritisnite Nazaj.</string>
+    <string name="setup_notifications_hint">Vklopite Nuvio Prime in pritisnite Nazaj.</string>
     <string name="setup_notifications_title">"Prikaži obvestila televizorja"</string>
     <string name="setup_override_blocked">"Android blokira to stikalo za aplikacije, ki niso nameščene iz Trgovine Play, ta televizor pa nima menija, da bi to dovolil."</string>
     <string name="setup_override_body">"Google TV najprej odpre svoj začetni zaslon. S prevzemom gumba Domov ga lahko nadomesti Nuvio."</string>
@@ -409,7 +409,7 @@
     <string name="button_mapper_previous">"Prejšnji"</string>
     <string name="button_mapper_global_status_active_value">"Aktivno"</string>
     <string name="setup_compile_why">Zakaj to vidim?</string>
-    <string name="setup_compile_why_body">Po novi namestitvi ali posodobitvi aplikacije, ki niso iz Trgovine Play, potrebujejo korak »optimizacije«. Nuvio Launcher ga odloži do prvega preklopa naprave v pripravljenost, da lahko začnete takoj po namestitvi.\n\nOptimizacija omogoča učinkovitejše, bolj tekoče in zanesljivejše delovanje. Zgodi se le enkrat po vsaki posodobitvi.</string>
+    <string name="setup_compile_why_body">Po novi namestitvi ali posodobitvi aplikacije, ki niso iz Trgovine Play, potrebujejo korak »optimizacije«. Nuvio Prime ga odloži do prvega preklopa naprave v pripravljenost, da lahko začnete takoj po namestitvi.\n\nOptimizacija omogoča učinkovitejše, bolj tekoče in zanesljivejše delovanje. Zgodi se le enkrat po vsaki posodobitvi.</string>
     <string name="preflight_checking">Preverjanje: %1$s…</string>
     <string name="preflight_is_on">%1$s je vklopljeno</string>
     <string name="preflight_is_off">%1$s še ni vklopljeno</string>
@@ -541,7 +541,7 @@
     <string name="launcher_settings_ambient_info_weather">"Prikaži samo vreme"</string>
     <string name="launcher_settings_ambient_info_none">"Skrij oboje"</string>
 <string name="setup_scan_heading">Optično preberite za začetek</string>
-<string name="setup_scan_body">Prijavili vas bomo v Nuvio in Nuvio Launcher nastavili za začetni zaslon naprave.</string>
+<string name="setup_scan_body">Prijavili vas bomo v Nuvio in Nuvio Prime nastavili za začetni zaslon naprave.</string>
 <string name="setup_failed_retry">V telefonu pritisnite Poskusi znova ali izberite ? za pomoč.</string>
 <string name="setup_phone_late">Telefon se ne poveže? Izberite ? za pomoč.</string>
 <string name="setup_help_title">Potrebujete pomoč?</string>
@@ -560,7 +560,7 @@
     <string name="side_menu_line_above_nutube">Ločnica nad nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"Tanka črta nad nuTube v stranskem meniju."</string>
     <string name="side_menu_logo">Logotip</string>
-    <string name="side_menu_logo_desc">"Logotip Nuvio Launcher na vrhu stranskega menija v barvi, izbrani za ikono aplikacije."</string>
+    <string name="side_menu_logo_desc">"Logotip Nuvio Prime na vrhu stranskega menija v barvi, izbrani za ikono aplikacije."</string>
     <string name="launcher_settings_interface_size">Velikost vmesnika</string>
     <string name="launcher_settings_interface_size_desc">Kako veliko je vse na strani Domov. Manjše pomeni več na zaslonu. Velikosti ploščic aplikacij in plakatov še vedno veljajo.</string>
     <string name="launcher_settings_text_size">Velikost besedila</string>

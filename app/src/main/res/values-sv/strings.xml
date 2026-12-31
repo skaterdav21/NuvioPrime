@@ -225,7 +225,7 @@
     <string name="about_licenses_attributions">Licenser och erkännanden</string>
     <string name="about_licenses_attributions_subtitle">Datakällor, tack och Android-licenser</string>
     <string name="licenses_attributions_title">Licenser och erkännanden</string>
-    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Nuvio Launcher använder.</string>
+    <string name="licenses_attributions_subtitle">Dataleverantörer, tjänster och licenser för uppspelning på Android som Nuvio Prime använder.</string>
     <string name="licenses_attributions_section_app">APPENS LICENS</string>
     <string name="licenses_attributions_section_data">DATA OCH TJÄNSTER</string>
     <string name="licenses_attributions_section_playback">LICENSER FÖR UPPSPELNING PÅ ANDROID</string>
@@ -2818,7 +2818,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Trailerkontroller</string>
     <string name="cd_seek_bar">Spolningsreglage</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">Trakt-logotyp</string>
     <string name="cd_trakt_qr">QR-kod för aktivering av Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -3158,7 +3158,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Utan CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Utan REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Använd Nuvio Launchers inbyggda spelare</string>
+    <string name="playback_player_internal_desc">Använd Nuvio Primes inbyggda spelare</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">Fullständiga källor: %1$d · Noder: %2$d</string>
     <string name="player_torrent_buffered_status">%1$s buffrat · %2$s · %3$s</string>

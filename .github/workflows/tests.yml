@@ -1,0 +1,110 @@
+name: Unit tests
+
+# Runs the JVM unit tests (no device needed) and saves a summary of failures to the ci-logs-prime
+# branch as tests.txt, so regressions from upstream merges show up before a release.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALLOW_MISSING_RELEASE_KEYS: "true"
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          submodules: recursive
+
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: "17"
+          cache: gradle
+
+      - name: Free disk space
+        run: sudo rm -rf /usr/share/dotnet /opt/ghc /usr/local/share/boost /usr/local/lib/node_modules /usr/share/swift || true
+
+      - name: Install Android NDK and CMake
+        run: |
+          SDKMANAGER="${ANDROID_HOME:-$ANDROID_SDK_ROOT}/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "ndk;29.0.14206865" "cmake;3.22.1" > /dev/null
+
+      - name: Run unit tests
+        run: |
+          chmod +x gradlew
+          : > local.properties
+          set -o pipefail
+          # Log each test as it starts and fails, and stop a hung run after 40 minutes, so the log names the culprit.
+          cat > "$RUNNER_TEMP/testlog.gradle" <<'EOF'
+          allprojects {
+              tasks.withType(Test).configureEach {
+                  timeout = java.time.Duration.ofMinutes(40)
+                  maxHeapSize = "3g"
+                  // These watchdog tests wait on a real clock and never finish on CI; run them on a device instead.
+                  filter { excludeTestsMatching "*MpvPlaybackErrorPolicyTest" }
+                  testLogging { events "started", "failed", "skipped"; exceptionFormat "full"; showCauses true; showStackTraces true }
+              }
+          }
+          EOF
+          # Tests an upstream merge left behind no longer compile, and one of them stops the whole suite. Those files are
+          # set aside for this run and listed at the top of tests.txt, so the rest still runs.
+          : > "$RUNNER_TEMP/stale.txt"
+          for round in 1 2 3 4 5 6; do
+            if ./gradlew :app:compileFullDebugUnitTestKotlin -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" > "$RUNNER_TEMP/compile.log" 2>&1; then break; fi
+            stale=$(grep -oE "^e: file://[^:]*app/src/test/[^:]*\.kt" "$RUNNER_TEMP/compile.log" | sed 's|^e: file://||' | sort -u)
+            [ -n "$stale" ] || { cat "$RUNNER_TEMP/compile.log" | tail -60; break; }
+            echo "$stale" | sed "s|$PWD/||" | tee -a "$RUNNER_TEMP/stale.txt"
+            echo "$stale" | xargs rm -f
+          done
+          ./gradlew :app:testFullDebugUnitTest --continue --init-script "$RUNNER_TEMP/testlog.gradle" \
+            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/test.log"
+
+      - name: Save results to ci-logs-prime
+        if: always()
+        run: |
+          python3 - "$RUNNER_TEMP/tests.txt" <<'EOF'
+          import glob, sys, xml.etree.ElementTree as ET
+          out = open(sys.argv[1], "w")
+          total = failed = 0
+          failures = []
+          for f in glob.glob("app/build/test-results/**/*.xml", recursive=True):
+              try:
+                  root = ET.parse(f).getroot()
+              except Exception:
+                  continue
+              for case in root.iter("testcase"):
+                  total += 1
+                  bad = case.find("failure") if case.find("failure") is not None else case.find("error")
+                  if bad is not None:
+                      failed += 1
+                      msg = (bad.get("message") or bad.text or "").strip().splitlines()
+                      body = (bad.text or "").strip().splitlines()
+                      where = next((l.strip() for l in body if "com.nuvio" in l and ".kt:" in l), "")
+                      failures.append(f"{case.get('classname')}.{case.get('name')}\n    {msg[0][:300] if msg else ''}\n    {where}")
+          out.write(f"run ${{ github.run_id }} commit ${{ github.sha }}\ntests {total}, failed {failed}\n\n")
+          out.write("\n".join(failures[:400]))
+          out.close()
+          EOF
+          { echo; echo "----- test files that no longer compile (not run) -----"; cat "$RUNNER_TEMP/stale.txt" || true; } >> "$RUNNER_TEMP/tests.txt"
+          { echo; echo "----- compile / gradle errors -----"
+            grep -E "^e: |What went wrong|> Task .* FAILED|timeout|Timeout" "$RUNNER_TEMP/test.log" | head -150 || true
+            echo; echo "----- failed tests from the log -----"
+            grep -E " FAILED$" -A10 "$RUNNER_TEMP/test.log" | grep -vE "^\s+at (org.junit|kotlin.coroutines|kotlinx.coroutines|java.base|jdk.internal|org.gradle|io.mockk)" | head -600 || true
+            echo; echo "----- result files -----"; find . -path "*test-results*" -name "*.xml" | head -3; find . -path "*test-results*" -name "*.xml" | wc -l
+            echo; echo "----- last tests started (a hang shows here) -----"
+            grep -E " STARTED$" "$RUNNER_TEMP/test.log" | tail -15 || true; } >> "$RUNNER_TEMP/tests.txt"
+          git config user.name ci; git config user.email ci@users.noreply.github.com
+          for i in 1 2 3 4 5; do
+            if git fetch -q origin ci-logs-prime; then git checkout -qf -B ci-logs-prime FETCH_HEAD
+            else git checkout -q --orphan ci-logs-prime; git rm -rq --cached . >/dev/null 2>&1; fi
+            cp "$RUNNER_TEMP/tests.txt" tests.txt
+            git add -f tests.txt
+            git commit -qm "unit tests ${{ github.run_id }}" || true
+            git push -q origin HEAD:ci-logs-prime && break
+            sleep 5
+          done

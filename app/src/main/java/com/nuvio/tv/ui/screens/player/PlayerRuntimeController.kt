@@ -544,6 +544,8 @@ class PlayerRuntimeController(
     internal var lastSecondLayout: Long = Long.MIN_VALUE
     internal var secondAutoTriedFor: Int? = null // SecondSubtitleAuto.kt
     init { watchSecondSubtitleAuto() }
+    internal val subtitleTranslation by lazy(LazyThreadSafetyMode.PUBLICATION) { PlayerSubtitleTranslation(this) }
+    init { watchSubtitleTranslation() }
     /** Cancels previous TEXT-track bounce jobs when subtitle delay is adjusted repeatedly. */
     internal var subtitleTimingRefreshJob: Job? = null
     internal var nextEpisodeAutoPlayJob: Job? = null

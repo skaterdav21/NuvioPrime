@@ -407,7 +407,7 @@
     <string name="about_licenses_attributions">التراخيص والإسناد</string>
     <string name="about_licenses_attributions_subtitle">مصادر البيانات وشكر المساهمين وتراخيص Android</string>
     <string name="licenses_attributions_title">التراخيص والإسناد</string>
-    <string name="licenses_attributions_subtitle">مزودو البيانات وإسناد الخدمات وتراخيص تشغيل Android التي يستخدمها Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">مزودو البيانات وإسناد الخدمات وتراخيص تشغيل Android التي يستخدمها Nuvio Prime.</string>
     <string name="licenses_attributions_section_app">ترخيص التطبيق</string>
     <string name="licenses_attributions_section_data">البيانات والخدمات</string>
     <string name="licenses_attributions_section_playback">تراخيص تشغيل Android</string>
@@ -2188,7 +2188,7 @@
     <string name="cd_emoji_option">إيموجي %1$s</string>
     <string name="cd_trailer_controls">عناصر تحكم الإعلان</string>
     <string name="cd_seek_bar">شريط التقدم</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">شعار Trakt</string>
     <string name="cd_trakt_qr">رمز QR لتفعيل Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2521,7 +2521,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">بدون REMUX/HDR</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">استخدام مشغل Nuvio Launcher المدمج</string>
+    <string name="playback_player_internal_desc">استخدام مشغل Nuvio Prime المدمج</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d بذور · %2$d أقران</string>

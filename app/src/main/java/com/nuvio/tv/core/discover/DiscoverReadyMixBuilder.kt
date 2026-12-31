@@ -248,7 +248,7 @@ class DiscoverReadyMixBuilder @Inject constructor(
             emptyBuilds.remember(emptyKey)
             return@withLock kept
         }
-        val mix = kept?.let { built.copy(unwatchedOnly = it.unwatchedOnly, keepPlaying = it.keepPlaying) } ?: built
+        val mix = kept?.let { built.copy(unwatchedOnly = it.unwatchedOnly, keepPlaying = it.keepPlaying, inOrder = it.inOrder) } ?: built
         store.putReady(mix)
         mix.fittingLimit(limit).also { if (it.shows.isEmpty()) emptyBuilds.remember(emptyKey) }
     }

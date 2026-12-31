@@ -68,6 +68,9 @@ internal object LauncherSettingsSync {
         Store("nuvio_radio_collections"),
         Store("nuvio_radio_scrobble"),
         Store("launcher_radio_pins"),
+        // Nuvio Prime's own: Home's clean-up and badges, and AI subtitle translation.
+        Store("prime_home"),
+        Store("prime_subtitles"),
         Store("nuvio_music_gemini_settings", local = setOf("last_generated_at", "fingerprint")),
     )
     /** The files that travel, by their first profile's name. */

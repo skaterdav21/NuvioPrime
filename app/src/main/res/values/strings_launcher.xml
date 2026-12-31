@@ -189,7 +189,7 @@
 <string name="setup_compile_title">Getting things set up for you…</string>
 <string name="setup_compile_body">This should only take a minute.</string>
 <string name="setup_compile_why">Why Am I Seeing This?</string>
-<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Launcher postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
+<string name="setup_compile_why_body">After a new installation or update, apps that are not installed through the Google Play Store need an “optimization” step. Nuvio Prime postpones this step until the first time you put your streaming device into standby mode, so that you can jump right in after installing.\n\nOptimization lets the app run more efficiently and gives you a smoother, more reliable experience. This only happens once after every update.</string>
 <string name="preflight_item_dev">Developer Options</string>
 <string name="preflight_place_fire">Settings → My Fire TV</string>
 <string name="preflight_place_google">Settings → System</string>
@@ -224,7 +224,7 @@
 <string name="setup_slogan_first" translatable="false">Everything Nuvio.</string>
 <string name="setup_slogan_second" translatable="false">Right at Home.</string>
 <string name="setup_scan_heading">Scan to Get Started</string>
-<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Launcher your device\'s home screen.</string>
+<string name="setup_scan_body">We\'ll get you signed in to Nuvio and make Nuvio Prime your device\'s home screen.</string>
 <string name="mobile_welcome_title">Sign In to Nuvio</string>
 <string name="mobile_welcome_body">Bring your add-ons, library and watch progress to this device.</string>
 <string name="mobile_link_private">You sign in on Nuvio\'s own page. This app never sees your password.</string>
@@ -237,14 +237,14 @@
 <string name="setup_help_remote">Just use your remote</string>
 <string name="setup_check_tv">Check TV Settings</string>
     
-    <string name="setup_home_note">Pick Nuvio Launcher, then Set as default.</string>
+    <string name="setup_home_note">Pick Nuvio Prime, then Set as default.</string>
 <string name="setup_home_body">Android will ask you to choose a Home app.</string>
     
 <string name="setup_home_title">Make Nuvio Your Home App</string>
     
 <string name="setup_notifications_body">Lets Nuvio show your TV\'s notifications under the bell on the Home screen.</string>
     
-<string name="setup_notifications_hint">Switch on Nuvio Launcher, then press Back.</string>
+<string name="setup_notifications_hint">Switch on Nuvio Prime, then press Back.</string>
     
 <string name="setup_notifications_title">Show Your TV\'s Notifications</string>
     
@@ -699,7 +699,7 @@
     <string name="side_menu_line_above_nutube">Line Above nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"The thin line above nuTube in the side menu."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"The Nuvio Launcher logo at the top of the side menu, in the color picked for the app icon."</string>
+    <string name="side_menu_logo_desc">"The Nuvio Prime logo at the top of the side menu, in the color picked for the app icon."</string>
     <string name="launcher_settings_interface_size">Interface Size</string>
     <string name="launcher_settings_interface_size_desc">How big everything on Home is. Smaller fits more on screen. Your app tile and poster sizes still count.</string>
     <string name="launcher_settings_text_size">Text Size</string>

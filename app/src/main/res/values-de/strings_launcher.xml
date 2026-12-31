@@ -140,11 +140,11 @@
     <string name="preflight_ready_title">"Startklar"</string>
     <string name="preflight_ready_body">"Scanne den Code mit dem Handy, den Rest erledigt es."</string>
     <string name="preflight_ready_body_fire">"Scanne den Code mit dem Handy. Wenn der Fernseher eine Verbindungsanfrage und dann Debugging zulassen zeigt, drücke jeweils Runter, dann OK."</string>
-    <string name="setup_home_note">"Wähle Nuvio Launcher und dann Als Standard festlegen."</string>
+    <string name="setup_home_note">"Wähle Nuvio Prime und dann Als Standard festlegen."</string>
     <string name="setup_home_body">"Android bittet dich, eine Home-App zu wählen."</string>
     <string name="setup_home_title">"Mach Nuvio zu deiner Home-App"</string>
     <string name="setup_notifications_body">"Damit kann Nuvio die Benachrichtigungen deines Fernsehers unter der Glocke auf der Startseite zeigen."</string>
-    <string name="setup_notifications_hint">Schalte Nuvio Launcher ein und drücke Zurück.</string>
+    <string name="setup_notifications_hint">Schalte Nuvio Prime ein und drücke Zurück.</string>
     <string name="setup_notifications_title">"Benachrichtigungen des Fernsehers anzeigen"</string>
     <string name="setup_override_blocked">"Android sperrt diesen Schalter für Apps, die nicht aus dem Play Store stammen, und dieser Fernseher hat kein Menü, um ihn zu erlauben."</string>
     <string name="setup_override_body">"Google TV öffnet zuerst seinen eigenen Startbildschirm. Mit der Übernahme der Home-Taste kann Nuvio das übernehmen."</string>
@@ -403,7 +403,7 @@
     <string name="button_mapper_previous">"Zurück"</string>
     <string name="button_mapper_global_status_active_value">"Aktiv"</string>
     <string name="setup_compile_why">Warum sehe ich das?</string>
-    <string name="setup_compile_why_body">Nach einer Neuinstallation oder einem Update brauchen Apps, die nicht aus dem Google Play Store stammen, einen „Optimierungsschritt“. Nuvio Launcher verschiebt ihn, bis du dein Streaminggerät zum ersten Mal in den Standby versetzt, damit du direkt nach der Installation loslegen kannst.\n\nDurch die Optimierung läuft die App effizienter, flüssiger und zuverlässiger. Das passiert nur einmal nach jedem Update.</string>
+    <string name="setup_compile_why_body">Nach einer Neuinstallation oder einem Update brauchen Apps, die nicht aus dem Google Play Store stammen, einen „Optimierungsschritt“. Nuvio Prime verschiebt ihn, bis du dein Streaminggerät zum ersten Mal in den Standby versetzt, damit du direkt nach der Installation loslegen kannst.\n\nDurch die Optimierung läuft die App effizienter, flüssiger und zuverlässiger. Das passiert nur einmal nach jedem Update.</string>
     <string name="preflight_checking">%1$s wird geprüft…</string>
     <string name="preflight_is_on">%1$s ist aktiviert</string>
     <string name="preflight_is_off">%1$s ist noch nicht aktiviert</string>
@@ -535,7 +535,7 @@
     <string name="launcher_settings_ambient_info_weather">"Nur Wetter anzeigen"</string>
     <string name="launcher_settings_ambient_info_none">"Beides ausblenden"</string>
 <string name="setup_scan_heading">Scannen und loslegen</string>
-<string name="setup_scan_body">Wir melden dich bei Nuvio an und machen Nuvio Launcher zum Startbildschirm deines Geräts.</string>
+<string name="setup_scan_body">Wir melden dich bei Nuvio an und machen Nuvio Prime zum Startbildschirm deines Geräts.</string>
 <string name="setup_failed_retry">Drücke auf dem Handy auf „Erneut versuchen“ oder wähle ? für Hilfe.</string>
 <string name="setup_phone_late">Handy verbindet sich nicht? Wähle ? für Hilfe.</string>
 <string name="setup_help_title">Brauchst du Hilfe?</string>

@@ -141,11 +141,11 @@
     <string name="preflight_ready_title">"Pasiruošta startui"</string>
     <string name="preflight_ready_body">"Nuskaitykite kodą telefonu, o visa kita jis atliks pats."</string>
     <string name="preflight_ready_body_fire">"Nuskaitykite kodą telefonu. Kai TV parodys prisijungimo užklausą, o paskui leidimą derinti, kaskart paspauskite žemyn, tada OK."</string>
-    <string name="setup_home_note">"Pasirinkite Nuvio Launcher, tada „Nustatyti kaip numatytąją“."</string>
+    <string name="setup_home_note">"Pasirinkite Nuvio Prime, tada „Nustatyti kaip numatytąją“."</string>
     <string name="setup_home_body">"Android paprašys pasirinkti pradžios programą."</string>
     <string name="setup_home_title">"Padarykite Nuvio pradžios programa"</string>
     <string name="setup_notifications_body">"Leidžia Nuvio rodyti TV pranešimus po varpeliu Pagrindiniame ekrane."</string>
-    <string name="setup_notifications_hint">Įjunkite Nuvio Launcher ir paspauskite „Atgal“.</string>
+    <string name="setup_notifications_hint">Įjunkite Nuvio Prime ir paspauskite „Atgal“.</string>
     <string name="setup_notifications_title">"Rodyti TV pranešimus"</string>
     <string name="setup_override_blocked">"Android blokuoja šį jungiklį programoms, įdiegtoms ne iš Play Store, o šis TV neturi meniu, kuriame tai būtų galima leisti."</string>
     <string name="setup_override_body">"Google TV pirmiausia atidaro savo pradžios ekraną. Pradžios mygtuko perėmimas leidžia Nuvio jį pakeisti."</string>
@@ -409,7 +409,7 @@
     </plurals>
     <string name="button_mapper_previous">"Ankstesnis"</string>
     <string name="setup_compile_why">Kodėl tai matau?</string>
-    <string name="setup_compile_why_body">Po naujo diegimo ar atnaujinimo programoms ne iš „Google Play“ reikia „optimizavimo“ žingsnio. „Nuvio Launcher“ jį atideda iki pirmo įrenginio užmigdymo, kad galėtumėte iškart pradėti.\n\nOptimizavimas leidžia programai veikti efektyviau, sklandžiau ir patikimiau. Tai įvyksta tik kartą po kiekvieno atnaujinimo.</string>
+    <string name="setup_compile_why_body">Po naujo diegimo ar atnaujinimo programoms ne iš „Google Play“ reikia „optimizavimo“ žingsnio. „Nuvio Prime“ jį atideda iki pirmo įrenginio užmigdymo, kad galėtumėte iškart pradėti.\n\nOptimizavimas leidžia programai veikti efektyviau, sklandžiau ir patikimiau. Tai įvyksta tik kartą po kiekvieno atnaujinimo.</string>
     <string name="preflight_checking">Tikrinama: %1$s…</string>
     <string name="preflight_is_on">%1$s įjungta</string>
     <string name="preflight_is_off">%1$s dar neįjungta</string>
@@ -541,7 +541,7 @@
     <string name="launcher_settings_ambient_info_weather">"Rodyti tik orus"</string>
     <string name="launcher_settings_ambient_info_none">"Slėpti abu"</string>
 <string name="setup_scan_heading">Nuskaitykite ir pradėkite</string>
-<string name="setup_scan_body">Prijungsime jus prie „Nuvio“ ir nustatysime „Nuvio Launcher“ kaip įrenginio pradžios ekraną.</string>
+<string name="setup_scan_body">Prijungsime jus prie „Nuvio“ ir nustatysime „Nuvio Prime“ kaip įrenginio pradžios ekraną.</string>
 <string name="setup_failed_retry">Telefone paspauskite „Bandyti dar kartą“ arba pasirinkite ?, jei reikia pagalbos.</string>
 <string name="setup_phone_late">Telefonas neprisijungia? Pasirinkite ?, jei reikia pagalbos.</string>
 <string name="setup_help_title">Reikia pagalbos?</string>
@@ -560,7 +560,7 @@
     <string name="side_menu_line_above_nutube">Linija virš nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"Plona linija virš nuTube šoniniame meniu."</string>
     <string name="side_menu_logo">Logotipas</string>
-    <string name="side_menu_logo_desc">"Nuvio Launcher logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
+    <string name="side_menu_logo_desc">"Nuvio Prime logotipas šoninio meniu viršuje, programos piktogramai pasirinkta spalva."</string>
     <string name="launcher_settings_interface_size">Sąsajos dydis</string>
     <string name="launcher_settings_interface_size_desc">Kokio dydžio viskas pradžios ekrane. Mažesnis leidžia sutalpinti daugiau. Programų plytelių ir plakatų dydžiai vis tiek galioja.</string>
     <string name="launcher_settings_text_size">Teksto dydis</string>

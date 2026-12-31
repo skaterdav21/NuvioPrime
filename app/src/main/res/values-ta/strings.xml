@@ -334,7 +334,7 @@
     <string name="about_licenses_attributions">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
     <string name="about_licenses_attributions_subtitle">தரவு மூலங்கள், நன்றிகள் மற்றும் ஆண்ட்ராய்டு உரிமங்கள்</string>
     <string name="licenses_attributions_title">உரிமங்கள் &amp; நன்றிக்குறிப்புகள்</string>
-    <string name="licenses_attributions_subtitle">Nuvio Launcher பயன்படுத்தும் தரவு வழங்குநர்கள், சேவை நன்றிகள் மற்றும் ஆண்ட்ராய்டு இயக்க உரிமங்கள்.</string>
+    <string name="licenses_attributions_subtitle">Nuvio Prime பயன்படுத்தும் தரவு வழங்குநர்கள், சேவை நன்றிகள் மற்றும் ஆண்ட்ராய்டு இயக்க உரிமங்கள்.</string>
     <string name="licenses_attributions_section_app">செயலி உரிமம்</string>
     <string name="licenses_attributions_section_data">தரவு &amp; சேவைகள்</string>
     <string name="licenses_attributions_section_playback">ஆண்ட்ராய்டு இயக்க உரிமங்கள்</string>
@@ -1514,7 +1514,7 @@
     <string name="cd_remove">அகற்று</string>
     <string name="cd_preview">முன்னோட்டம்</string>
     <string name="cd_test">சோதனை</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">ட்ராக்ட் லோகோ</string>
     <string name="cd_trakt_qr">ட்ராக்ட் செயல்படுத்தும் க்யூஆர்</string>
     <string name="cd_imdb">ஐஎம்டிபி</string>
@@ -1835,7 +1835,7 @@
     <string name="autoplay_regex_preset_no_remux_hdr">REMUX/HDR இல்லை</string>
 
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Nuvio Launcher-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
+    <string name="playback_player_internal_desc">Nuvio Prime-இன் உள்ளமைந்த பிளேயரை பயன்படுத்து</string>
 
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d விதைகள் · %2$d இணைகள்</string>

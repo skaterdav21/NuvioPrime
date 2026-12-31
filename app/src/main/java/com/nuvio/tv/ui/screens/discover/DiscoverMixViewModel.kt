@@ -284,6 +284,7 @@ class DiscoverMixViewModel @Inject constructor(
             val next = pickDiscoverMixEpisode(
                 shows = shows,
                 unwatchedOnly = saved.unwatchedOnly,
+                inOrder = saved.inOrder,
                 played = taken + noLinks,
                 lastPlayed = last?.key,
                 current = last?.key,
@@ -318,6 +319,7 @@ class DiscoverMixViewModel @Inject constructor(
             val next = _state.value.coming.firstOrNull { it.key != current.key && it.key !in played } ?: pickDiscoverMixEpisode(
                 shows = saved.shows,
                 unwatchedOnly = saved.unwatchedOnly,
+                inOrder = saved.inOrder,
                 played = played + current.key + noLinks,
                 lastPlayed = current.key,
                 current = current.key,
@@ -352,6 +354,15 @@ class DiscoverMixViewModel @Inject constructor(
             byShow.clear()
             _state.update { it.copy(coming = emptyList(), showEpisodes = emptyList()) }
             pickNext(with = mix.value?.copy(unwatchedOnly = on))
+        }
+    }
+
+    fun setInOrder(on: Boolean) {
+        viewModelScope.launch {
+            store.update(mixId) { it.copy(inOrder = on) }
+            stopCountdown()
+            _state.update { it.copy(coming = emptyList()) }
+            pickNext(with = mix.value?.copy(inOrder = on))
         }
     }
 
@@ -419,6 +430,7 @@ class DiscoverMixViewModel @Inject constructor(
             val pick = queued ?: pickDiscoverMixEpisode(
                 shows = saved.shows,
                 unwatchedOnly = saved.unwatchedOnly,
+                inOrder = saved.inOrder,
                 played = played + noLinks,
                 lastPlayed = lastPlayed,
                 current = current,

@@ -238,7 +238,7 @@ internal fun PlayerRuntimeController.tryAutoSelectPreferredSubtitleFromAvailable
         Log.d(PlayerRuntimeController.TAG, "AUTO_SUB pick addon lang=${addonMatch.lang} id=${addonMatch.id}")
         selectAddonSubtitle(addonMatch)
         maybeRunAutomaticSubtitleSync(addonMatch) // AutoSync hook
-    } else {
+    } else if (!pickSubtitleToTranslate()) {
         Log.d(PlayerRuntimeController.TAG, "AUTO_SUB no addon match for targets=$targets")
     }
 }

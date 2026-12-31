@@ -35,7 +35,7 @@ private const val LOGO_H = 352f
 /** Width of the logo as a share of the start-up animation's width (for a box cropped like the animation). */
 const val LAUNCHER_LOGO_WIDTH_FRACTION = LOGO_W / CANVAS
 
-/** The Nuvio Launcher logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width. */
+/** The Nuvio Prime logo: the start-up animation's last frame, in [option]'s colours, sized by its height or width. */
 @Composable
 fun LauncherLogo(
     modifier: Modifier = Modifier,

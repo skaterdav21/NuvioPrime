@@ -56,6 +56,17 @@ class DiscoverMixTest {
     }
 
     @Test
+    fun `a mix in order goes on after the last episode watched and then the ones played`() = runTest {
+        val offer = DiscoverMixEpisodes(meta("a", 6), watched = setOf(1 to 1, 1 to 3))
+        suspend fun next(played: Set<DiscoverMixEpisodeKey>, unwatched: Boolean = true) =
+            (pickDiscoverMixEpisode(listOf(show("a")), unwatchedOnly = unwatched, inOrder = true, played = played) { offer } as? DiscoverMixPick.Episode)?.video?.episode
+        assertEquals(4, next(emptySet()))
+        assertEquals(5, next(setOf("a" to "a:1:4")))
+        assertEquals("the one skipped comes last", 2, next(setOf("a" to "a:1:4", "a" to "a:1:5", "a" to "a:1:6")))
+        assertEquals("watched ones count again", 1, next(emptySet(), unwatched = false))
+    }
+
+    @Test
     fun `only the shows the pick needs are looked up`() = runTest {
         val looked = mutableListOf<String>()
         pickDiscoverMixEpisode(listOf(show("a"), show("b"), show("c")), unwatchedOnly = true) {

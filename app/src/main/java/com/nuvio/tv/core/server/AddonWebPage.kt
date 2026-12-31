@@ -1135,7 +1135,7 @@ ${LiveRowsWebPage.css()}
 <body>
 <div class="page">
   <div class="header">
-    <img src="/logo.png" alt="Nuvio Launcher" class="header-logo">
+    <img src="/logo.png" alt="Nuvio Prime" class="header-logo">
     <p>$pageSubtitle</p>
   </div>
 

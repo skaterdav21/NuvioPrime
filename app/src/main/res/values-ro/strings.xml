@@ -424,7 +424,7 @@
     <string name="about_licenses_attributions">Licențe &amp; Atribuiri</string>
     <string name="about_licenses_attributions_subtitle">Surse de date, mulțumiri și licențe Android</string>
     <string name="licenses_attributions_title">Licențe &amp; Atribuiri</string>
-    <string name="licenses_attributions_subtitle">Furnizori de date, credite pentru servicii și licențe de redare Android folosite de Nuvio Launcher.</string>
+    <string name="licenses_attributions_subtitle">Furnizori de date, credite pentru servicii și licențe de redare Android folosite de Nuvio Prime.</string>
     <string name="licenses_attributions_section_app">LICENȚĂ APLICAȚIE</string>
     <string name="licenses_attributions_section_data">DATE &amp; SERVICII</string>
     <string name="licenses_attributions_section_playback">LICENȚE DE REDARE ANDROID</string>
@@ -2323,7 +2323,7 @@
     <string name="cd_emoji_option">Emoji %1$s</string>
     <string name="cd_trailer_controls">Controale trailer</string>
     <string name="cd_seek_bar">Bară de derulare</string>
-    <string name="cd_nuvio_logo">Nuvio Launcher</string>
+    <string name="cd_nuvio_logo">Nuvio Prime</string>
     <string name="cd_trakt_logo">Logo Trakt</string>
     <string name="cd_trakt_qr">QR activare Trakt</string>
     <string name="cd_imdb">IMDb</string>
@@ -2659,7 +2659,7 @@
     <string name="autoplay_regex_preset_no_cam_ts">Fără CAM/TS</string>
     <string name="autoplay_regex_preset_no_remux_hdr">Fără REMUX/HDR</string>
     <!-- Playback settings sections -->
-    <string name="playback_player_internal_desc">Folosește playerul integrat al Nuvio Launcher</string>
+    <string name="playback_player_internal_desc">Folosește playerul integrat al Nuvio Prime</string>
     <!-- Player runtime: torrent overlay + tracks -->
     <string name="player_torrent_peer_info">%1$d seeds · %2$d peers</string>
     <string name="player_torrent_buffered_status">%1$s în buffer · %2$s · %3$s</string>

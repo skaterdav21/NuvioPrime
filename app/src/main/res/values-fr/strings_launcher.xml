@@ -146,11 +146,11 @@
     <string name="preflight_ready_title">"Prêt au lancement"</string>
     <string name="preflight_ready_body">"Scannez le code avec votre téléphone, il fait le reste."</string>
     <string name="preflight_ready_body_fire">"Scannez le code avec votre téléphone. Quand la TV affiche une demande de connexion puis Autoriser le débogage, appuyez sur Bas, puis OK à chaque fois."</string>
-    <string name="setup_home_note">"Choisissez Nuvio Launcher, puis Définir par défaut."</string>
+    <string name="setup_home_note">"Choisissez Nuvio Prime, puis Définir par défaut."</string>
     <string name="setup_home_body">"Android vous demandera de choisir une appli d\'accueil."</string>
     <string name="setup_home_title">"Faites de Nuvio votre appli d\'accueil"</string>
     <string name="setup_notifications_body">"Permet à Nuvio d\'afficher les notifications de votre TV sous la cloche de l\'accueil."</string>
-    <string name="setup_notifications_hint">Activez Nuvio Launcher, puis appuyez sur Retour.</string>
+    <string name="setup_notifications_hint">Activez Nuvio Prime, puis appuyez sur Retour.</string>
     <string name="setup_notifications_title">"Afficher les notifications de votre TV"</string>
     <string name="setup_override_blocked">"Android bloque cette option pour les applis qui ne viennent pas du Play Store, et cette TV n\'a pas de menu pour l\'autoriser."</string>
     <string name="setup_override_body">"Google TV ouvre d\'abord son propre écran d\'accueil. Le remplacement du bouton Accueil permet à Nuvio de prendre le relais."</string>
@@ -406,7 +406,7 @@
     </plurals>
     <string name="launcher_settings_row_orientation_portrait">"Portrait"</string>
     <string name="setup_compile_why">Pourquoi vois-je ceci ?</string>
-    <string name="setup_compile_why_body">Après une nouvelle installation ou une mise à jour, les applications non installées via le Google Play Store ont besoin d\'une étape d\'« optimisation ». Nuvio Launcher la reporte jusqu\'à la première mise en veille de votre appareil, pour que vous puissiez commencer tout de suite après l\'installation.\n\nL\'optimisation permet à l\'application de fonctionner plus efficacement, de façon plus fluide et plus fiable. Cela n\'arrive qu\'une fois après chaque mise à jour.</string>
+    <string name="setup_compile_why_body">Après une nouvelle installation ou une mise à jour, les applications non installées via le Google Play Store ont besoin d\'une étape d\'« optimisation ». Nuvio Prime la reporte jusqu\'à la première mise en veille de votre appareil, pour que vous puissiez commencer tout de suite après l\'installation.\n\nL\'optimisation permet à l\'application de fonctionner plus efficacement, de façon plus fluide et plus fiable. Cela n\'arrive qu\'une fois après chaque mise à jour.</string>
     <string name="preflight_checking">Vérification : %1$s…</string>
     <string name="preflight_is_on">%1$s est activé</string>
     <string name="preflight_is_off">%1$s n\'est pas encore activé</string>
@@ -538,7 +538,7 @@
     <string name="launcher_settings_ambient_info_weather">"Afficher seulement la météo"</string>
     <string name="launcher_settings_ambient_info_none">"Masquer les deux"</string>
 <string name="setup_scan_heading">Scannez pour commencer</string>
-<string name="setup_scan_body">Nous allons vous connecter à Nuvio et faire de Nuvio Launcher l’écran d’accueil de votre appareil.</string>
+<string name="setup_scan_body">Nous allons vous connecter à Nuvio et faire de Nuvio Prime l’écran d’accueil de votre appareil.</string>
 <string name="setup_failed_retry">Appuyez sur Réessayer sur votre téléphone, ou choisissez ? pour obtenir de l’aide.</string>
 <string name="setup_phone_late">Le téléphone ne se connecte pas ? Choisissez ? pour obtenir de l’aide.</string>
 <string name="setup_help_title">Besoin d’aide ?</string>
@@ -557,7 +557,7 @@
     <string name="side_menu_line_above_nutube">Ligne au-dessus de nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"La fine ligne au-dessus de nuTube dans le menu latéral."</string>
     <string name="side_menu_logo">Logo</string>
-    <string name="side_menu_logo_desc">"Le logo Nuvio Launcher en haut du menu latéral, dans la couleur choisie pour l\'icône de l\'appli."</string>
+    <string name="side_menu_logo_desc">"Le logo Nuvio Prime en haut du menu latéral, dans la couleur choisie pour l\'icône de l\'appli."</string>
     <string name="launcher_settings_interface_size">Taille de l\'interface</string>
     <string name="launcher_settings_interface_size_desc">La taille de tout ce qui est sur l\'accueil. Plus petit, l\'écran en affiche davantage. Vos tailles de tuiles d\'applis et d\'affiches comptent toujours.</string>
     <string name="launcher_settings_text_size">Taille du texte</string>

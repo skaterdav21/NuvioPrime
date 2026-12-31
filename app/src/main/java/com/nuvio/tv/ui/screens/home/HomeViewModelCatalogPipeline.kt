@@ -897,7 +897,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
     val hideUnreleased = _uiState.value.hideUnreleasedContent
     val titlesSnapshot = customCatalogTitles
 
-    val (displayRows, baseHeroItems, baseGridItems, fullRowsFiltered) = withContext(catalogUpdateComputeDispatcher) {
+    val (loadedRows, baseHeroItems, baseGridItems, fullRowsFiltered) = withContext(catalogUpdateComputeDispatcher) {
         val rawRows = orderedKeys.mapNotNull { key ->
             val row = catalogSnapshot[key] ?: return@mapNotNull null
             val custom = titlesSnapshot[key]
@@ -1027,6 +1027,16 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         CatalogUpdateResult(computedDisplayRows, computedHeroItems, emptyList(), orderedRows)
     }
 
+    // Hide Duplicate Titles: a row left with nothing new is left out rather than shown as still loading.
+    val displayRows = if (com.nuvio.tv.core.prime.PrimeHome.hideDuplicates.value) {
+        withContext(catalogUpdateComputeDispatcher) { withoutDuplicateTitles(loadedRows) }
+    } else {
+        loadedRows
+    }
+    val emptiedRowKeys: Set<String> = if (displayRows === loadedRows) emptySet() else loadedRows.zip(displayRows)
+        .filter { (loaded, shown) -> loaded.items.isNotEmpty() && shown.items.isEmpty() }
+        .mapTo(HashSet()) { (loaded, _) -> loaded.legacyKey() }
+
     _fullCatalogRows.update { rows ->
         if (rows == fullRowsFiltered) rows else fullRowsFiltered
     }
@@ -1058,7 +1068,7 @@ internal suspend fun HomeViewModel.updateCatalogRowsPipeline() {
         watchQueueRow(appContext, com.nuvio.tv.core.player.WatchQueue.items.value)?.let { add(HomeRow.Catalog(it)) }
         for (key in orderedKeys) {
             if (isHomePlacedRowKey(key)) { add(HomeRow.Placed(key, hidden = key in disabledHomeCatalogKeys)); continue }
-            if (key in disabledHomeCatalogKeys) continue
+            if (key in disabledHomeCatalogKeys || key in emptiedRowKeys) continue
             if (key == com.nuvio.tv.core.apps.INSTALLED_APPS_CATALOG_KEY) { // The Apps row
                 installedAppsCache.takeIf { it.isNotEmpty() }?.let { add(HomeRow.InstalledApps(it)) }
                 continue

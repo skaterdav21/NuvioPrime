@@ -147,11 +147,11 @@
     <string name="preflight_ready_title">"מוכנים להמראה"</string>
     <string name="preflight_ready_body">"סרקו את הקוד בטלפון והוא יעשה את השאר."</string>
     <string name="preflight_ready_body_fire">"סרקו את הקוד בטלפון. כשהטלוויזיה תציג בקשת חיבור ואז אישור ניפוי באגים, לחצו בכל אחת למטה ואז OK."</string>
-    <string name="setup_home_note">"בחרו Nuvio Launcher ואז הגדרה כברירת מחדל."</string>
+    <string name="setup_home_note">"בחרו Nuvio Prime ואז הגדרה כברירת מחדל."</string>
     <string name="setup_home_body">"Android יבקש לבחור אפליקציית מסך בית."</string>
     <string name="setup_home_title">"הפכו את Nuvio לאפליקציית מסך הבית"</string>
     <string name="setup_notifications_body">"מאפשר ל-Nuvio להציג את התראות הטלוויזיה מתחת לפעמון במסך הבית."</string>
-    <string name="setup_notifications_hint">הפעילו את Nuvio Launcher ולחצו על חזרה.</string>
+    <string name="setup_notifications_hint">הפעילו את Nuvio Prime ולחצו על חזרה.</string>
     <string name="setup_notifications_title">"הצגת התראות הטלוויזיה"</string>
     <string name="setup_override_blocked">"Android חוסם את המתג הזה לאפליקציות שלא הותקנו מחנות Play, ובטלוויזיה הזו אין תפריט שמאפשר אותו."</string>
     <string name="setup_override_body">"Google TV פותח קודם את מסך הבית שלו. עקיפת לחצן Home מאפשרת ל-Nuvio לתפוס את מקומו."</string>
@@ -409,7 +409,7 @@
     </plurals>
     <string name="button_mapper_previous">"הקודם"</string>
     <string name="setup_compile_why">למה אני רואה את זה?</string>
-    <string name="setup_compile_why_body">אחרי התקנה חדשה או עדכון, אפליקציות שלא הותקנו מ-Google Play Store צריכות שלב ״אופטימיזציה״. Nuvio Launcher דוחה אותו עד לפעם הראשונה שבה המכשיר עובר להמתנה, כדי שאפשר יהיה להתחיל מיד אחרי ההתקנה.\n\nהאופטימיזציה גורמת לאפליקציה לפעול ביעילות, בצורה חלקה ואמינה יותר. היא מתבצעת פעם אחת אחרי כל עדכון.</string>
+    <string name="setup_compile_why_body">אחרי התקנה חדשה או עדכון, אפליקציות שלא הותקנו מ-Google Play Store צריכות שלב ״אופטימיזציה״. Nuvio Prime דוחה אותו עד לפעם הראשונה שבה המכשיר עובר להמתנה, כדי שאפשר יהיה להתחיל מיד אחרי ההתקנה.\n\nהאופטימיזציה גורמת לאפליקציה לפעול ביעילות, בצורה חלקה ואמינה יותר. היא מתבצעת פעם אחת אחרי כל עדכון.</string>
     <string name="preflight_checking">בודק %1$s…</string>
     <string name="preflight_is_on">%1$s פועל</string>
     <string name="preflight_is_off">%1$s עדיין לא פועל</string>
@@ -541,7 +541,7 @@
     <string name="launcher_settings_ambient_info_weather">"הצגת מזג האוויר בלבד"</string>
     <string name="launcher_settings_ambient_info_none">"הסתרת שניהם"</string>
 <string name="setup_scan_heading">סרקו כדי להתחיל</string>
-<string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Launcher למסך הבית של המכשיר.</string>
+<string name="setup_scan_body">נחבר אתכם ל-Nuvio ונהפוך את Nuvio Prime למסך הבית של המכשיר.</string>
 <string name="setup_failed_retry">לחצו על ניסיון נוסף בטלפון, או בחרו ? לעזרה.</string>
 <string name="setup_phone_late">הטלפון לא מתחבר? בחרו ? לעזרה.</string>
 <string name="setup_help_title">צריכים עזרה?</string>
@@ -560,7 +560,7 @@
     <string name="side_menu_line_above_nutube">קו מעל nuTube</string>
     <string name="side_menu_line_above_nutube_desc">"הקו הדק מעל nuTube בתפריט הצד."</string>
     <string name="side_menu_logo">לוגו</string>
-    <string name="side_menu_logo_desc">"הלוגו של Nuvio Launcher בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
+    <string name="side_menu_logo_desc">"הלוגו של Nuvio Prime בראש תפריט הצד, בצבע שנבחר לסמל האפליקציה."</string>
     <string name="launcher_settings_interface_size">גודל הממשק</string>
     <string name="launcher_settings_interface_size_desc">כמה גדול כל מה שבמסך הבית. קטן יותר מכניס יותר למסך. גודלי אריחי האפליקציות והפוסטרים עדיין תקפים.</string>
     <string name="launcher_settings_text_size">גודל הטקסט</string>

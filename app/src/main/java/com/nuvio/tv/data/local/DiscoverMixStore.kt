@@ -133,6 +133,7 @@ internal fun encodeDiscoverMix(mix: DiscoverMix): String = JSONObject()
     .put("name", mix.name)
     .put("unwatchedOnly", mix.unwatchedOnly)
     .put("keepPlaying", mix.keepPlaying)
+    .apply { if (mix.inOrder) put("inOrder", true) }
     .put("autoName", mix.autoName)
     .putOpt("recipe", mix.recipe)
     .putOpt("savedFrom", mix.savedFrom)
@@ -170,6 +171,7 @@ internal fun decodeDiscoverMix(raw: String): DiscoverMix? = runCatching {
         name = json.getString("name"),
         unwatchedOnly = json.optBoolean("unwatchedOnly", true),
         keepPlaying = json.optBoolean("keepPlaying", true),
+        inOrder = json.optBoolean("inOrder", false),
         autoName = json.optBoolean("autoName", false),
         recipe = json.textOrNull("recipe"),
         savedFrom = json.textOrNull("savedFrom"),

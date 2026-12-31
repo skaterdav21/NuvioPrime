@@ -45,6 +45,8 @@ data class DiscoverMix(
     val shows: List<DiscoverMixShow> = emptyList(),
     val unwatchedOnly: Boolean = true,
     val keepPlaying: Boolean = true,
+    /** Each show goes on from where you are, in order, instead of a random episode. */
+    val inOrder: Boolean = false,
     val autoName: Boolean = true,
     /** What a ready-made mix is made from; it is rebuilt from this each week. Null for a mix the viewer made. */
     val recipe: String? = null,
@@ -110,6 +112,21 @@ sealed interface DiscoverMixPick {
 }
 
 /**
+ * The episode after the furthest one watched or already played here; one skipped earlier only when nothing newer is
+ * left. With [unwatchedOnly] off, what was watched before doesn't count and the show starts at its first episode.
+ */
+internal fun nextInOrder(offer: DiscoverMixEpisodes, played: Set<DiscoverMixEpisodeKey>, unwatchedOnly: Boolean): Video? {
+    val seen = offer.watched + offer.progress.filterValues { it.isCompleted() }.keys
+    val episodes = offer.meta.videos.watchableEpisodes()
+        .filter { it.id.isNotBlank() && (it.season ?: 0) > 0 && (it.episode ?: 0) > 0 }
+        .distinctBy { it.season to it.episode }
+        .sortedWith(compareBy({ it.season }, { it.episode }))
+    val done = episodes.map { (offer.meta.id to it.id) in played || (unwatchedOnly && (it.season to it.episode) in seen) }
+    val from = done.lastIndexOf(true) + 1
+    return episodes.getOrNull(from) ?: episodes.getOrNull(done.indexOf(false))
+}
+
+/**
  * Shows are tried in a shuffled order, so each is as likely as any other whatever its length, and only as many are looked
  * up as the pick needs. The show just played goes last. Episodes already played stay out until nothing else is left.
  * [resume], an episode stopped partway, comes first when the page opens.
@@ -117,6 +134,7 @@ sealed interface DiscoverMixPick {
 internal suspend fun pickDiscoverMixEpisode(
     shows: List<DiscoverMixShow>,
     unwatchedOnly: Boolean,
+    inOrder: Boolean = false,
     played: Set<DiscoverMixEpisodeKey> = emptySet(),
     lastPlayed: DiscoverMixEpisodeKey? = null,
     current: DiscoverMixEpisodeKey? = null,
@@ -152,7 +170,8 @@ internal suspend fun pickDiscoverMixEpisode(
             val video = if (show.movie) {
                 left.firstOrNull().takeUnless { unwatchedOnly && offer.movieWatched }
             } else {
-                RandomEpisodePicker(meta.id, left, offer.watched, offer.progress, random).pick(includeWatched = !unwatchedOnly)
+                if (inOrder) nextInOrder(offer, excluded, unwatchedOnly)
+                else RandomEpisodePicker(meta.id, left, offer.watched, offer.progress, random).pick(includeWatched = !unwatchedOnly)
             }
             if (video != null) return DiscoverMixPick.Episode(show, meta, video)
         }

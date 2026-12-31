@@ -154,5 +154,11 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <!-- Settings edited from a phone over the TV's ADB (Nuvio Remote). The provider refuses every caller but adb shell. -->
+        <provider
+            android:name=".core.server.PhoneSettingsProvider"
+            android:authorities="${applicationId}.phonesettings"
+            android:exported="true" />
     </application>
 </manifest>

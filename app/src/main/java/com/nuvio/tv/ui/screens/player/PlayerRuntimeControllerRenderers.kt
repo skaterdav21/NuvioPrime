@@ -39,6 +39,7 @@ internal class SubtitleOffsetRenderersFactory(
     private val subtitleTrackKeyProvider: () -> Any? = { null },
     private val isSidecarAddonSubtitleActiveProvider: () -> Boolean = { false },
     private val videoBoundsFractionProvider: () -> RectF?,
+    private val translation: PlayerSubtitleTranslation,
     private val gainAudioProcessor: GainAudioProcessor,
     private val nightModeAudioProcessor: NightModeAudioProcessor,
     private val downmixEnabled: Boolean,
@@ -217,7 +218,9 @@ internal class SubtitleOffsetRenderersFactory(
             videoBoundsFractionProvider = videoBoundsFractionProvider
         )
         val startIndex = out.size
-        super.buildTextRenderers(context, normalizingOutput, outputLooper, extensionRendererMode, out)
+        // Translated first, so the clean-up above works on the words that are shown.
+        val output = TranslatingTextOutput(normalizingOutput, translation, translation.redraw, outputLooper)
+        super.buildTextRenderers(context, output, outputLooper, extensionRendererMode, out)
         for (index in startIndex until out.size) {
             // PGS reaches the renderer raw (PgsPassthroughSubtitleParserFactory), so it decodes
             // only the selected track.

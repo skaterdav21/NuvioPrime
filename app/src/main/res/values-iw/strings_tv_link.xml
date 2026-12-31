@@ -8,7 +8,7 @@
     <string name="tv_link_playing_on">מתנגן ב-%1$s</string>
     <string name="tv_link_connected_to">מחובר אל %1$s</string>
     <string name="tv_link_denied">%1$s לא אישרה את הטלפון הזה.</string>
-    <string name="tv_link_not_open">פתחו את Nuvio Launcher ב-%1$s ונסו שוב.</string>
+    <string name="tv_link_not_open">פתחו את Nuvio Prime ב-%1$s ונסו שוב.</string>
     <string name="tv_link_no_answer">%1$s לא מגיבה.</string>
     <string name="tv_link_other_app">אפליקציה אחרת פתוחה בטלוויזיה. לחצן הבית מחזיר את Nuvio.</string>
     <string name="tv_link_up">למעלה</string>

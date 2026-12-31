@@ -336,6 +336,7 @@ fun GridContentCard(
                     )
                 }
 
+                PosterBadges(item)
                 if (isWatched) {
                     WatchedMarker(
                         modifier = Modifier
