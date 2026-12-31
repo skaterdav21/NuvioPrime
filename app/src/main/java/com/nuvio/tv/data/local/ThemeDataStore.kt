@@ -3,6 +3,8 @@ package com.nuvio.tv.data.local
 import androidx.datastore.preferences.core.booleanPreferencesKey
 import androidx.datastore.preferences.core.edit
 import androidx.datastore.preferences.core.stringPreferencesKey
+import com.nuvio.tv.core.prime.PrimeLook
+import com.nuvio.tv.core.prime.PrimeLooks
 import com.nuvio.tv.core.profile.ProfileManager
 import com.nuvio.tv.domain.model.AppFont
 import com.nuvio.tv.domain.model.AppSkin
@@ -44,6 +46,8 @@ class ThemeDataStore @Inject constructor(
     private val launcherSkinKey = stringPreferencesKey("launcher_skin")
     private val settingsSkinKey = stringPreferencesKey("settings_skin")
     private val myThemesKey = stringPreferencesKey("my_themes")
+    private val lookKey = stringPreferencesKey("prime_look")
+    private val savedLooksKey = stringPreferencesKey("prime_look_saved")
 
     val themeSelection: Flow<ThemeSelection> = profileManager.activeProfileId.flatMapLatest { pid ->
         factory.get(pid, FEATURE).data.map { prefs ->
@@ -101,6 +105,28 @@ class ThemeDataStore @Inject constructor(
             // Most profiles use a built-in theme: the added ones are read only for one of them.
             val mine = if (listOf(launcher, settings).any { it?.startsWith(MyTheme.PREFIX) == true }) MyThemes.decode(saved) else emptyList()
             MyThemes.choice(launcher, mine) to MyThemes.choice(settings, mine)
+        }
+    }
+
+    /** The fork the whole app is made to look like. */
+    val look: Flow<PrimeLook> = profileManager.activeProfileId.flatMapLatest { pid ->
+        factory.get(pid, FEATURE).data.map { PrimeLook.of(it[lookKey]) }.distinctUntilChanged()
+    }
+
+    /** Switches the whole look. Changes made in the one being left are kept, and come back with it. */
+    suspend fun setLook(next: PrimeLook) {
+        val theme = store()
+        val layout = factory.get(profileManager.activeProfileId.value, PrimeLooks.LAYOUT_FEATURE)
+        val before = theme.data.first()
+        val now = PrimeLook.of(before[lookKey])
+        if (now == next) return
+        val saved = PrimeLooks.remember(before[savedLooksKey], now, PrimeLooks.pick(before, PrimeLooks.THEME_KEYS), PrimeLooks.pick(layout.data.first(), PrimeLooks.LAYOUT_KEYS))
+        val (themeValues, layoutValues) = PrimeLooks.recall(saved, next) ?: PrimeLooks.values(next)
+        layout.edit { PrimeLooks.put(it, PrimeLooks.LAYOUT_KEYS, layoutValues) }
+        theme.edit {
+            PrimeLooks.put(it, PrimeLooks.THEME_KEYS, themeValues)
+            it[lookKey] = next.name
+            it[savedLooksKey] = saved
         }
     }
 

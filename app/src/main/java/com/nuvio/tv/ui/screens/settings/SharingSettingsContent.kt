@@ -47,6 +47,7 @@ private sealed interface SyncDialog {
     data class LoginPin(val then: () -> Unit) : SyncDialog
     data object BackupPhone : SyncDialog
     data object BackupsOnTv : SyncDialog
+    data class FullBackup(val withPhone: Boolean) : SyncDialog
     data class RestoreBackup(val backup: com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) : SyncDialog
 }
 
@@ -320,6 +321,7 @@ internal fun SharingSettingsContent(
                     sectionHeader(SharingSections.BACKUPS, context.getString(R.string.sharing_section_backups), backupMessage ?: context.getString(R.string.iptv_backup_file_summary),
                         Icons.Default.Backup, open, sectionRequester(SharingSections.BACKUPS), ::toggle)
                     if (SharingSections.BACKUPS in open) {
+                        fullBackupItems(indent, withPhone = !onPhone, onSave = { withLogins { dialog = SyncDialog.FullBackup(false) } }, onPhone = { withLogins { dialog = SyncDialog.FullBackup(true) } })
                         item(key = "backup_about") { SettingsNote(context.getString(R.string.iptv_backup_file_description), indent) }
                         item(key = "backup_save") {
                             SettingsActionRow(context.getString(R.string.iptv_backup_save_on_tv), context.getString(R.string.iptv_backup_save_on_tv_description), modifier = indent, onClick = {
@@ -441,7 +443,8 @@ internal fun SharingSettingsContent(
         )
         SyncDialog.BackupPhone -> BackupPhoneDialog(viewModel = live, onBackup = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
         SyncDialog.BackupsOnTv -> BackupsOnTvDialog(viewModel = live, onPick = { b -> dialog = SyncDialog.RestoreBackup(b) }, onDismiss = close)
-        is SyncDialog.RestoreBackup -> {
+        is SyncDialog.FullBackup -> FullBackupMakeDialog(live, d.withPhone, onMessage = { backupMessage = it }, onDismiss = close)
+        is SyncDialog.RestoreBackup -> if (d.backup.sealed != null) FullBackupRestoreDialog(d.backup, close) else {
             val b = d.backup
             val whenText = if (b.createdAt > 0) DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, context.settingsLocale).format(Date(b.createdAt)) else ""
             ConfirmDeleteDialog(

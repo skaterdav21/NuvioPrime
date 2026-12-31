@@ -291,7 +291,11 @@ shared helpers: `docs/HELPERS.md`.
 
 ## tv/core/prime
 
+- `FullBackupCrypto.kt`: WrongBackupPinException, SealedBackup, FullBackupCrypto
+- `FullBackupStores.kt`: FullBackupStores
+- `FullBackupValues.kt`: FullBackupValues
 - `PrimeHome.kt`: PrimeHome
+- `PrimeLooks.kt`: PrimeLook, PrimeLooks
 
 ## tv/core/profile
 
@@ -1069,6 +1073,8 @@ shared helpers: `docs/HELPERS.md`.
 - `DebridSettingsRules.kt`: streamMaxResultsLabel(), sortProfileLabel(), debridRuleRows(), selectionCountLabel(), sizeRangeLabel(), sortProfileFor(), sortCriteriaForProfile(), DebridSortProfile
 - `DefaultLauncherSettingsContent.kt`: DefaultLauncherSettingsContent(), PageRow(), PageChoice()
 - `DiscoverSettingsContent.kt`: DiscoverSettingsContent(), DiscoverThumbsPage()
+- `FullBackupSettings.kt`: fullBackupItems(), FullBackupMakeDialog(), FullBackupRestoreDialog()
+- `FullBackupViewModel.kt`: FullBackupViewModel
 - `HiddenAppsSettings.kt`: HiddenAppsSettingsRow()
 - `HomeRowDialogsMore.kt`: RowNamesDialog(), LiveTvHomeRowDialog()
 - `IconPackPickerDialog.kt`: IconPackPickerDialog()
@@ -1098,7 +1104,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SettingsLockGate.kt`: SettingsLockGate()
 - `SettingsScrollPastFocus.kt`: scrollPastLastFocus()
 - `SettingsSearchField.kt`: SettingsSearchTabWidth, SettingsSearchField()
-- `ThemePickerSettings.kt`: SkinPickerRow(), SettingsOptionCard()
+- `ThemePickerSettings.kt`: SkinPickerRow(), PrimeLookRow(), SettingsOptionCard()
 - `ThemeSamplePage.kt`: ThemeSamplePage()
 - `ThemeUploadPage.kt`: ThemeUploadPage()
 - `TopBarEditor.kt`: TopBarEditor(), movedTo()
@@ -1144,6 +1150,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MyThemes.kt`: MyTheme, MyThemes
 - `NuvioButtonColors.kt`: NuvioButtonColors
 - `NuvioSkin.kt`: SkinPanel, SkinNavEntry, SkinPageColors, SkinParts, NuvioSkin, SkinFont, SkinPaletteSpec, SkinPanelSpec, SkinNavSpec, SkinPagesSpec, +2
+- `PrimeSkins.kt`: PrimeSkins
 - `SeeThrough.kt`: faded(), solidCardColor
 - `SkinReadable.kt`: contrast(), asSurface(), readable(), ReadableOn
 - `SkinTone.kt`: SkinTone, SkinPaint, SkinPageLight, SkinToneMixer, readable(), hue(), isGrey()
@@ -1380,6 +1387,11 @@ shared helpers: `docs/HELPERS.md`.
 - `PlainWebLinkTest.kt`: PlainWebLinkTest
 - `WatchQueueTest.kt`: WatchQueueTest
 - `WholeSeasonFilesTest.kt`: WholeSeasonFilesTest
+
+## app/src/test/java/com/nuvio/tv/core/prime
+
+- `FullBackupTest.kt`: FullBackupTest
+- `PrimeLooksTest.kt`: PrimeLooksTest
 
 ## app/src/test/java/com/nuvio/tv/core/server
 

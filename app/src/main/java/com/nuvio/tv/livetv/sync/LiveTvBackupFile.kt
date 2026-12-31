@@ -6,6 +6,8 @@ import android.net.Uri
 import android.os.Build
 import android.os.Environment
 import android.provider.MediaStore
+import android.util.Base64
+import com.nuvio.tv.core.prime.SealedBackup
 import org.json.JSONObject
 import java.io.File
 import java.text.SimpleDateFormat
@@ -30,8 +32,8 @@ object LiveTvBackupFile {
     /** Bigger than any real setup; a file this big isn't one of ours. */
     const val MAX_BYTES = 8 * 1024 * 1024
 
-    /** What a backup file holds, read back. */
-    class Backup(val data: JSONObject, val createdAt: Long, val device: String)
+    /** What a backup file holds, read back. [sealed]: a full backup, whose contents need its PIN ([data] is empty). */
+    class Backup(val data: JSONObject, val createdAt: Long, val device: String, val sealed: SealedBackup? = null)
 
     fun fileName(now: Long = System.currentTimeMillis()): String =
         "$FOLDER backup ${SimpleDateFormat("yyyy-MM-dd HHmm", Locale.US).format(Date(now))}.$EXTENSION"
@@ -47,6 +49,27 @@ object LiveTvBackupFile {
         .toString()
         .toByteArray(Charsets.UTF_8)
 
+    fun fullFileName(now: Long = System.currentTimeMillis()): String =
+        "$FOLDER full backup ${SimpleDateFormat("yyyy-MM-dd HHmm", Locale.US).format(Date(now))}.$EXTENSION"
+
+    /** A full backup's file: only when and where it was made can be read without the PIN. */
+    fun encodeSealed(box: SealedBackup, now: Long = System.currentTimeMillis()): ByteArray = JSONObject()
+        .put("format", FORMAT)
+        .put("version", VERSION)
+        .put("createdAt", now)
+        .put("app", com.nuvio.tv.BuildConfig.VERSION_NAME)
+        .put("device", "${Build.MANUFACTURER} ${Build.MODEL}".trim())
+        .put("sealed", JSONObject().put("iterations", box.iterations).put("salt", text(box.salt)).put("nonce", text(box.nonce)).put("data", text(box.data)))
+        .toString()
+        .toByteArray(Charsets.UTF_8)
+
+    private fun text(bytes: ByteArray) = Base64.encodeToString(bytes, Base64.NO_WRAP)
+
+    private fun sealed(root: JSONObject): SealedBackup? = root.optJSONObject("sealed")?.let { box ->
+        fun bytes(name: String) = Base64.decode(box.getString(name), Base64.NO_WRAP)
+        SealedBackup(box.getInt("iterations"), bytes("salt"), bytes("nonce"), bytes("data"))
+    }
+
     /** The backup in [bytes], or null when it isn't one of ours (or is from a newer app). */
     fun decode(bytes: ByteArray): Backup? = runCatching {
         if (bytes.size > MAX_BYTES) return null
@@ -58,6 +81,7 @@ object LiveTvBackupFile {
             // Mobile's existing file format is the same typed setup in a Drive envelope.
             if (root.opt("format") != 1) return null
         }
+        sealed(root)?.let { return Backup(JSONObject(), root.optLong("createdAt"), root.optString("device"), it) }
         val data = root.optJSONObject("data") ?: return null
         Backup(data, root.optLong(if (nativeFile) "createdAt" else "savedAt"), root.optString("device"))
     }.getOrNull()

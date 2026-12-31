@@ -2,6 +2,7 @@ package com.nuvio.tv.ui.screens.settings
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
+import com.nuvio.tv.core.prime.PrimeLook
 import com.nuvio.tv.data.local.ThemeDataStore
 import com.nuvio.tv.data.repository.MemberAccessRepository
 import com.nuvio.tv.domain.model.AppFont
@@ -29,6 +30,7 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 data class ThemeSettingsUiState(
+    val look: PrimeLook = PrimeLook.PRIME,
     val launcherSkin: ThemeChoice = AppSkin.CLASSIC,
     val settingsSkin: ThemeChoice = AppSkin.CLASSIC,
     val myThemes: List<MyTheme> = emptyList(),
@@ -46,6 +48,7 @@ data class ThemeSettingsUiState(
 )
 
 sealed class ThemeSettingsEvent {
+    data class SelectLook(val look: PrimeLook) : ThemeSettingsEvent()
     data class SelectLauncherSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
     data class SelectSettingsSkin(val skin: ThemeChoice) : ThemeSettingsEvent()
     data class SelectTheme(val theme: AppTheme) : ThemeSettingsEvent()
@@ -82,6 +85,7 @@ class ThemeSettingsViewModel @Inject constructor(
                 _uiState.update { it.copy(launcherSkin = launcher, settingsSkin = settings) }
             }
         }
+        viewModelScope.launch { themeDataStore.look.collectLatest { look -> _uiState.update { it.copy(look = look) } } }
         viewModelScope.launch { themeDataStore.myThemes.collectLatest { mine -> _uiState.update { it.copy(myThemes = mine) } } }
         viewModelScope.launch {
             combine(
@@ -155,6 +159,8 @@ class ThemeSettingsViewModel @Inject constructor(
 
     fun onEvent(event: ThemeSettingsEvent) {
         when (event) {
+            is ThemeSettingsEvent.SelectLook ->
+                viewModelScope.launch { themeDataStore.setLook(event.look) }
             is ThemeSettingsEvent.SelectLauncherSkin ->
                 viewModelScope.launch { themeDataStore.setLauncherSkin(event.skin) }
             is ThemeSettingsEvent.SelectSettingsSkin ->

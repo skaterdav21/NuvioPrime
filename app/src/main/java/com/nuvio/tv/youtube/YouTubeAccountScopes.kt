@@ -36,6 +36,7 @@ object YouTubeAccountScopes {
     private const val INITIALISED = "initialised"
     private const val PROFILE_KEYS = "profile_keys"
     private const val ACTIVE = "active"
+    private const val BLOB = "blob_"
 
     private val lock = Any()
 
@@ -62,7 +63,7 @@ object YouTubeAccountScopes {
         p.getString(blobKey(holder), null)?.takeIf { it.isNotEmpty() }
             ?: p.getString(blobKey(holder.replaceBefore('.', AccountScope.MUSIC.tag)), null)
 
-    private fun blobKey(holder: String) = "blob_$holder"
+    private fun blobKey(holder: String) = BLOB + holder
 
     @Volatile
     private var oldNamesMoved = false
@@ -166,6 +167,29 @@ object YouTubeAccountScopes {
             runCatching { YouTubeServiceManager.instance().invalidateCache() }
             // This empty export is intentional: the user asked for this scope to sign out.
             saveLocked(context, allowEmpty = true)
+        }
+    }
+
+    /** Every profile's saved sign-ins, for a full backup (FullBackupStores). Blocking. */
+    fun exportForBackup(context: Context): Map<String, String> = synchronized(lock) {
+        GlobalPreferences.instance(context.applicationContext)
+        ensureHolder(context, holderOf(AccountScope.NUTUBE))
+        saveLocked(context)
+        prefs(context).all.mapNotNull { (key, value) -> (value as? String)?.takeIf { key.startsWith(BLOB) && it.isNotEmpty() }?.let { key to it } }.toMap()
+    }
+
+    /** Puts [exportForBackup]'s sign-ins in place of the ones here, and has the engine use them. Blocking. */
+    fun restoreFromBackup(context: Context, saved: Map<String, String>) {
+        synchronized(lock) {
+            GlobalPreferences.instance(context.applicationContext)
+            val want = holderOf(AccountScope.NUTUBE)
+            ensureHolder(context, want)
+            val p = prefs(context)
+            val ed = p.edit()
+            p.all.keys.filter { it.startsWith(BLOB) }.forEach { ed.remove(it) }
+            saved.forEach { (key, value) -> if (key.startsWith(BLOB)) ed.putString(key, value) }
+            check(ed.putString(ACTIVE, want).commit()) { "The YouTube sign-in could not be saved" }
+            signIn()?.let { loadLocked(it, savedBlob(p, want)) }
         }
     }
 

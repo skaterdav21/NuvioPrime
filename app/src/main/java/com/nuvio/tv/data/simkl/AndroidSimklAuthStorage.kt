@@ -155,6 +155,22 @@ class AndroidSimklAuthStorage @Inject constructor(
         }
     }
 
+    /** [profileId]'s sign-in, opened, for a full backup (FullBackupStores); empty when it isn't signed in. */
+    internal fun exportForBackup(profileId: Int): Map<String, String> {
+        val token = loadEncrypted(TOKEN_KEY, profileId) ?: return emptyMap()
+        return mapOf(TOKEN_KEY to token) +
+            listOfNotNull(preferences.getString(profileKey(METADATA_KEY, profileId), null)?.let { METADATA_KEY to it })
+    }
+
+    /** Puts [exportForBackup]'s sign-in back, locked with this device's own key. */
+    internal fun restoreFromBackup(profileId: Int, saved: Map<String, Any>) {
+        val token = saved[TOKEN_KEY] as? String ?: return
+        val edit = preferences.edit().putString(profileKey(TOKEN_KEY, profileId), encrypt(token))
+        (saved[METADATA_KEY] as? String)?.let { edit.putString(profileKey(METADATA_KEY, profileId), it) }
+        check(edit.commit()) { "The Simkl sign-in could not be saved" }
+        if (profileId == currentScope().profileId) load(profileId)
+    }
+
     private fun load(profileId: Int) {
         val metadata = preferences.getString(profileKey(METADATA_KEY, profileId), null)
             ?.let { runCatching { json.decodeFromString<SimklStoredAuthMetadata>(it) }.getOrNull() }

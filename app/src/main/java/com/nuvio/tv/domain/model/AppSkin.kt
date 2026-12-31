@@ -10,7 +10,11 @@ interface ThemeChoice {
 enum class AppSkin : ThemeChoice {
     CLASSIC,
     GLASS,
-    MATERIAL;
+    MATERIAL,
+    /** Nuvio Prime: after Notflix Launcher. */
+    NOTFLIX,
+    /** Nuvio Prime: after Nuvio Legacy. */
+    LEGACY;
 
     override val key get() = name
 

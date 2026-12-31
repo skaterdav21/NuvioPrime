@@ -571,6 +571,8 @@ to change a line, change the KDoc.
   - `SkinPagesSpec`
   - `SkinSpec`: A theme as plain values.
   - `NuvioSkins`
+- `PrimeSkins.kt`
+  - `PrimeSkins`: Nuvio Prime's own themes: the looks of two other Nuvio apps, written as values like the rest (docs/THEMES.md).
 - `PrimitiveTokens.kt`
   - `NuvioPrimitives`
 - `SeeThrough.kt`

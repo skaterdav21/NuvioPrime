@@ -18,4 +18,34 @@
     <string name="subtitle_translation_problem_credit">Subtitle translation stopped: your AI key has no credit left.</string>
     <string name="subtitle_translation_problem_limit">Subtitle translation stopped: today\'s AI limit is used up. You can raise it in Settings › Discover.</string>
     <string name="subtitle_translation_problem_service">The AI service isn\'t answering. Subtitles stay in their own language for now.</string>
+    <!-- Looks -->
+    <string name="prime_look">App Look</string>
+    <string name="prime_look_sub">Make the whole app look like another Nuvio: colors, highlights, menu, Home and posters. Every feature stays, and changes you make to a look come back with it.</string>
+    <string name="prime_look_prime_desc">Nuvio Launcher\'s own look, with one big title as Home opens</string>
+    <string name="prime_look_notflix_desc">Black and red, square corners, white outlines and larger posters that open into trailers</string>
+    <string name="prime_look_one">Nuvio One</string>
+    <string name="prime_look_one_desc">Classic Nuvio: rows from the start, with the highlighted title\'s picture above them</string>
+    <string name="prime_look_legacy_desc">Nearly black pages, full-screen artwork, a floating menu and solid white highlights</string>
+    <string name="theme_notflix">Notflix</string>
+    <string name="theme_notflix_desc">Black panels with square corners and a white outline</string>
+    <string name="theme_legacy">Nuvio Legacy</string>
+    <string name="theme_legacy_desc">Nearly black, dark frosted panels and solid white highlights</string>
+    <!-- Full backup -->
+    <string name="full_backup_about">A full backup is one file locked with a PIN. It holds everything in the ordinary backup below, plus your sign-ins: TorBox, Simkl, Trakt, nuTube, YouTube Music, Spotify, media servers and API keys. Restore it on another TV, then sign in to Nuvio once. Without the PIN nobody can open it, you included.</string>
+    <string name="full_backup_save">Save a Full Backup on This Device</string>
+    <string name="full_backup_save_sub">Every setting and sign-in, locked with a PIN you choose</string>
+    <string name="full_backup_phone">Full Backup to Your Phone</string>
+    <string name="full_backup_phone_sub">Choose a PIN, then scan a code to save the file on your phone</string>
+    <string name="full_backup_pin_new">Choose a Backup PIN</string>
+    <string name="full_backup_pin_rule">The PIN Needs 6 to 12 Digits</string>
+    <string name="full_backup_pin_hint">6 to 12 digits</string>
+    <string name="full_backup_pin_enter">Enter This Backup\'s PIN</string>
+    <string name="full_backup_saving">Locking and saving the full backup…</string>
+    <string name="full_backup_restoring">Restoring Everything</string>
+    <string name="full_backup_restoring_sub">This takes up to a minute. The app starts again by itself when it\'s done.</string>
+    <!-- %1$s is a device, %2$s a date and time -->
+    <string name="full_backup_from">Made on %1$s, %2$s</string>
+    <string name="full_backup_restore_failed">The Backup Couldn\'t Be Restored</string>
+    <string name="full_backup_unreadable">This file is damaged, or was made by a newer version of the app. Nothing on this device was changed.</string>
+    <string name="full_backup_restore_failed_sub">Some of it may already be back. Try the restore again.</string>
 </resources>

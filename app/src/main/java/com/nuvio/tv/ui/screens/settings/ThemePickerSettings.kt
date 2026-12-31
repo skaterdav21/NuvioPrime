@@ -35,17 +35,20 @@ import androidx.tv.material3.Icon
 import androidx.tv.material3.MaterialTheme
 import androidx.tv.material3.Text
 import com.nuvio.tv.R
+import com.nuvio.tv.core.prime.PrimeLook
 import com.nuvio.tv.domain.model.AppSkin
 import com.nuvio.tv.domain.model.ThemeChoice
 import com.nuvio.tv.ui.theme.MyTheme
 import com.nuvio.tv.ui.theme.NuvioTheme
 import com.nuvio.tv.ui.components.NuvioRowCard
 
+private const val THEMES_PER_ROW = 3
+
 /** The themes to pick from, for the launcher or for Settings, side by side in a settings card. [title] finds it in Search Settings. */
 @Composable
 internal fun SkinPickerRow(title: String, selected: ThemeChoice, mine: List<MyTheme>, onSelect: (ThemeChoice) -> Unit) {
     // The built-in ones first, then the profile's own under them, as wide.
-    (AppSkin.entries + mine).chunked(AppSkin.entries.size).forEachIndexed { index, choices ->
+    (AppSkin.entries + mine).chunked(THEMES_PER_ROW).forEachIndexed { index, choices ->
         val focusRequesters = remember(choices.map { it.key }) { choices.associate { it.key to FocusRequester() } }
         Row(
             modifier = Modifier
@@ -68,7 +71,7 @@ internal fun SkinPickerRow(title: String, selected: ThemeChoice, mine: List<MyTh
                         .focusRequester(focusRequesters.getValue(choice.key))
                 )
             }
-            repeat(AppSkin.entries.size - choices.size) { Spacer(Modifier.weight(1f)) }
+            repeat(THEMES_PER_ROW - choices.size) { Spacer(Modifier.weight(1f)) }
         }
     }
 }
@@ -78,6 +81,8 @@ private fun AppSkin.localizedName(): String = when (this) {
     AppSkin.CLASSIC -> stringResource(R.string.theme_classic)
     AppSkin.GLASS -> stringResource(R.string.theme_glass)
     AppSkin.MATERIAL -> stringResource(R.string.theme_material)
+    AppSkin.NOTFLIX -> stringResource(R.string.theme_notflix)
+    AppSkin.LEGACY -> stringResource(R.string.theme_legacy)
 }
 
 @Composable
@@ -85,6 +90,40 @@ private fun AppSkin.localizedDescription(): String = when (this) {
     AppSkin.CLASSIC -> stringResource(R.string.theme_classic_desc)
     AppSkin.GLASS -> stringResource(R.string.theme_glass_desc)
     AppSkin.MATERIAL -> stringResource(R.string.theme_material_desc)
+    AppSkin.NOTFLIX -> stringResource(R.string.theme_notflix_desc)
+    AppSkin.LEGACY -> stringResource(R.string.theme_legacy_desc)
+}
+
+/** The whole app after one of the forks, in one choice ([PrimeLook]). */
+@Composable
+internal fun PrimeLookRow(selected: PrimeLook, onSelect: (PrimeLook) -> Unit) {
+    val title = stringResource(R.string.prime_look)
+    val focusRequesters = remember { PrimeLook.entries.associateWith { FocusRequester() } }
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(IntrinsicSize.Min)
+            .padding(NuvioTheme.spacing.xs)
+            .settingsSearchTarget(title)
+            .settingsOptionRow(focusRequesters.getValue(selected)),
+        horizontalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        PrimeLook.entries.forEach { look ->
+            val (name, about) = when (look) {
+                PrimeLook.PRIME -> R.string.app_name to R.string.prime_look_prime_desc
+                PrimeLook.NOTFLIX -> R.string.theme_notflix to R.string.prime_look_notflix_desc
+                PrimeLook.NUVIO_ONE -> R.string.prime_look_one to R.string.prime_look_one_desc
+                PrimeLook.LEGACY -> R.string.theme_legacy to R.string.prime_look_legacy_desc
+            }
+            SettingsOptionCard(
+                title = stringResource(name),
+                description = stringResource(about),
+                isSelected = look == selected,
+                onClick = { onSelect(look) },
+                modifier = Modifier.weight(1f).fillMaxHeight().focusRequester(focusRequesters.getValue(look))
+            )
+        }
+    }
 }
 
 /** One choice out of a few, as a card with its name, a line about it, and a tick on the one in use. */

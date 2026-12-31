@@ -1,5 +1,11 @@
 package com.nuvio.tv.core.server
 
+import com.nuvio.tv.core.prime.PrimeLook
+import com.nuvio.tv.data.local.ThemeDataStore
+import dagger.hilt.EntryPoint
+import dagger.hilt.InstallIn
+import dagger.hilt.components.SingletonComponent
+import kotlinx.coroutines.flow.first
 import android.content.ContentProvider
 import android.content.ContentValues
 import android.database.Cursor
@@ -22,6 +28,7 @@ import org.json.JSONObject
  *
  *     content call --uri content://<package>.phonesettings --method export
  *     content call --uri content://<package>.phonesettings --method apply --arg <base64 JSON {key: value}>
+ *     content call --uri content://<package>.phonesettings --method look --arg <PRIME|NOTFLIX|NUVIO_ONE|LEGACY>
  *
  * Only plain choices travel ([PhoneSettings.visible]); logins, keys, addresses and lists are never exported or written.
  */
@@ -45,6 +52,12 @@ class PhoneSettingsProvider : ContentProvider() {
                             if (changed > 0) prefs.importFromSync(full)
                             Bundle().apply { putString("changed", changed.toString()) }
                         }
+                        // The whole app's look: switched when [arg] names one, and always told back.
+                        "look" -> {
+                            val theme = EntryPointAccessors.fromApplication(app, LookEntryPoint::class.java).themeDataStore()
+                            PrimeLook.entries.firstOrNull { it.name == arg }?.let { theme.setLook(it) }
+                            Bundle().apply { putString("look", theme.look.first().name) }
+                        }
                         else -> null
                     }
                 }
@@ -59,6 +72,12 @@ class PhoneSettingsProvider : ContentProvider() {
     override fun insert(uri: Uri, values: ContentValues?): Uri? = null
     override fun delete(uri: Uri, selection: String?, selectionArgs: Array<out String>?) = 0
     override fun update(uri: Uri, values: ContentValues?, selection: String?, selectionArgs: Array<out String>?) = 0
+
+    @EntryPoint
+    @InstallIn(SingletonComponent::class)
+    interface LookEntryPoint {
+        fun themeDataStore(): ThemeDataStore
+    }
 
     private companion object {
         const val SHELL_UID = 2000

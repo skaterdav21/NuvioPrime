@@ -41,6 +41,7 @@ class ThemeSettingsViewModelTest {
         every { selectedFont } returns flowOf(AppFont.INTER)
         every { amoledMode } returns flowOf(false)
         every { amoledSurfacesMode } returns flowOf(false)
+        every { look } returns flowOf(com.nuvio.tv.core.prime.PrimeLook.PRIME)
         every { skins } returns flowOf(AppSkin.CLASSIC to AppSkin.CLASSIC)
         every { myThemes } returns flowOf(emptyList())
         every { settingsUiStyle } returns flowOf(SettingsUiStyle.CLASSIC)

@@ -133,7 +133,9 @@ internal fun DriveSignInDialog(prompt: com.nuvio.tv.livetv.sync.SignInPrompt, on
 internal fun BackupPhoneDialog(
     viewModel: LiveTvSettingsViewModel,
     onBackup: (com.nuvio.tv.livetv.sync.LiveTvBackupFile.Backup) -> Unit,
-    onDismiss: () -> Unit
+    onDismiss: () -> Unit,
+    /** The file the phone saves: its name and contents. */
+    make: suspend () -> Pair<String, ByteArray> = { viewModel.backupFile() }
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val closeFocus = remember { FocusRequester() }
@@ -149,13 +151,14 @@ internal fun BackupPhoneDialog(
     val logoBytes = remember(context) { lazy { context.applicationContext.readAppLogoBytes() } }
     val checkTv = remember(context) { context.getString(R.string.iptv_backup_phone_check_tv) }
     val currentOnBackup by androidx.compose.runtime.rememberUpdatedState(onBackup)
+    val currentMake by androidx.compose.runtime.rememberUpdatedState(make)
     androidx.compose.runtime.DisposableEffect(phoneTexts, logoBytes, accentArgb, viewModel) {
         val main = android.os.Handler(android.os.Looper.getMainLooper())
         val h = com.nuvio.tv.livetv.crash.BackupPhoneServer.start(
             texts = phoneTexts,
             accent = String.format(java.util.Locale.US, "#%06X", accentArgb and 0xFFFFFF),
             logo = { logoBytes.value },
-            backup = { runCatching { kotlinx.coroutines.runBlocking { viewModel.backupFile() } }.getOrNull() },
+            backup = { runCatching { kotlinx.coroutines.runBlocking { currentMake() } }.getOrNull() },
             onRestore = { b ->
                 main.post { currentOnBackup(b) }
                 checkTv

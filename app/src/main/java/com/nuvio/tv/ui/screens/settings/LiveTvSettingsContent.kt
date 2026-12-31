@@ -2381,7 +2381,7 @@ internal fun LiveTvSettingsContent(
             onPick = { b -> dialog = LiveDialog.ConfirmRestoreBackup(b) },
             onDismiss = close
         )
-        is LiveDialog.ConfirmRestoreBackup -> {
+        is LiveDialog.ConfirmRestoreBackup -> if (d.backup.sealed != null) FullBackupRestoreDialog(d.backup, close) else {
             val b = d.backup
             val whenText = if (b.createdAt > 0) DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT, context.settingsLocale).format(Date(b.createdAt)) else ""
             ConfirmDeleteDialog(

@@ -53,6 +53,8 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_delete_saved_setup, R.string.iptv_settings_remove_the_saved_copy_and_stop_syncing)
     }
     group(SettingsCategory.SHARING, SharingSections.BACKUPS, string(R.string.sharing_section_backups)) {
+        row(R.string.full_backup_save, R.string.full_backup_save_sub)
+        if (!phone) row(R.string.full_backup_phone, R.string.full_backup_phone_sub)
         row(R.string.iptv_backup_save_on_tv, R.string.iptv_backup_save_on_tv_description)
         row(R.string.iptv_backup_restore_on_tv, R.string.iptv_backup_restore_on_tv_description)
         if (!phone) row(R.string.iptv_backup_with_phone, R.string.iptv_backup_with_phone_description)
@@ -209,6 +211,7 @@ internal fun settingsSearchCatalogue(
     }
     group(SettingsCategory.APPEARANCE) {
         row(R.string.appearance_settings_style, R.string.appearance_settings_style_subtitle)
+        row(R.string.prime_look, R.string.prime_look_sub)
         row(R.string.appearance_launcher_theme, R.string.appearance_launcher_theme_subtitle)
         row(R.string.appearance_settings_theme, R.string.appearance_settings_theme_subtitle)
         row(R.string.appearance_amoled_mode, R.string.appearance_amoled_mode_subtitle)

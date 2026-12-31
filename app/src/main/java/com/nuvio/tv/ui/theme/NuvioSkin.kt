@@ -204,6 +204,8 @@ object NuvioSkins {
         AppSkin.CLASSIC -> CLASSIC
         AppSkin.GLASS -> GLASS
         AppSkin.MATERIAL -> MATERIAL
+        AppSkin.NOTFLIX -> PrimeSkins.NOTFLIX
+        AppSkin.LEGACY -> PrimeSkins.LEGACY
     }
 
     fun of(id: AppSkin, palette: ThemeColorPalette): NuvioSkin = resolve(id, spec(id), palette)

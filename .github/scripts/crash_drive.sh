@@ -138,6 +138,27 @@ if [ "$MODE" = tv ]; then
   open_menu_item 6 16-onetube
   open_menu_item 7 17-music
   open_menu_item 8 18-settings
+  # Every look: Home as it opens, a row down, and Settings.
+  for look in NOTFLIX NUVIO_ONE LEGACY PRIME; do
+    echo "== look: $(adb shell content call --uri "content://$PKG.phonesettings" --method look --arg $look)" >> steps.txt
+    fresh; dump "30-$look-home"
+    key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_DOWN 1.5; key KEYCODE_DPAD_RIGHT 4; dump "30-$look-row"
+    open_menu_item 8 "30-$look-settings"
+  done
+  # A full backup made and put back with its PIN, through the pages a person uses.
+  open_menu_item 8 40-settings
+  fresh
+  for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
+  for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.6; done
+  key KEYCODE_DPAD_CENTER 6; key KEYCODE_DPAD_RIGHT 1
+  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 2; dump 41-backups
+  key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 2; adb shell input text 482913; sleep 1; dump 42-pin
+  key KEYCODE_ENTER 25; dump 43-saved
+  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 3; dump 44-pick
+  key KEYCODE_DPAD_CENTER 3; adb shell input text 482913; sleep 1; dump 45-restore-pin
+  before=$(adb shell pidof "$PKG"); key KEYCODE_ENTER 6; dump 46-restoring; sleep 35
+  echo "restore: process $before became $(adb shell pidof "$PKG")" >> steps.txt
+  dump 47-restored
   # Warm start back from Home, then a cold start after a force stop: launch times in ms.
   echo "== launch times" >> steps.txt
   adb shell input keyevent KEYCODE_HOME; sleep 3

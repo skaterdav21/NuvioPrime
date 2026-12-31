@@ -184,6 +184,14 @@ fun ThemeSettingsContent(
 
             SettingsGroupCard(
                 modifier = Modifier.fillMaxWidth(),
+                title = stringResource(R.string.prime_look),
+                subtitle = stringResource(R.string.prime_look_sub)
+            ) {
+                PrimeLookRow(uiState.look) { viewModel.onEvent(ThemeSettingsEvent.SelectLook(it)) }
+            }
+
+            SettingsGroupCard(
+                modifier = Modifier.fillMaxWidth(),
                 title = stringResource(R.string.appearance_color_theme),
                 subtitle = stringResource(R.string.appearance_color_theme_subtitle)
             ) {
