@@ -64,9 +64,9 @@ class SettingsScreenTest {
     private val box = hasContentDescription("Search Settings")
 
     /** Settings with the remote on the rail's search box. */
-    private fun openOnSearch(harness: SettingsScreenHarness = SettingsScreenHarness(), pressesToRail: Int = 4) {
+    private fun openOnSearch(harness: SettingsScreenHarness = SettingsScreenHarness(), pressesToRail: Int = 4, pressesUp: Int = 1) {
         open(SettingsCategory.APPEARANCE, harness)
-        press(Key.DirectionUp) // any key: the page Settings was opened at no longer holds focus
+        repeat(pressesUp) { press(Key.DirectionUp) } // any key: the page Settings was opened at no longer holds focus
         repeat(pressesToRail) { press(Key.DirectionLeft) } // past the swatches into the rail, which lands on the open section
         compose.mainClock.advanceTimeBy(1_000)
         compose.waitForIdle()
@@ -103,7 +103,7 @@ class SettingsScreenTest {
     }
 
     @Test fun `search works among the tabs of the top bar style`() {
-        openOnSearch(SettingsScreenHarness(SettingsUiStyle.HORIZON), pressesToRail = 0)
+        openOnSearch(SettingsScreenHarness(SettingsUiStyle.HORIZON), pressesToRail = 0, pressesUp = 4) // past App Look, into the tabs
         press(Key.DirectionCenter)
         compose.onNode(hasSetTextAction()).performTextInput("accen")
         compose.waitForIdle()

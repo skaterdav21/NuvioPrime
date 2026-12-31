@@ -42,12 +42,12 @@ class FullBackupStores @Inject constructor(
         suspend fun DataStore<Preferences>.values() = data.first().asMap().entries.associate { (key, value) -> key.name to value }
         val ids = profiles.profiles.value.map { it.id }.ifEmpty { listOf(1) }
 
-        add(PROFILES, PROFILES, 0, context.profileDataStore.values() - ACTIVE_PROFILE)
+        add(WHO, WHO, 0, context.profileDataStore.values() - ACTIVE_ID)
         for (feature in FEATURES) {
             for (id in ids) if (dataStoreExists(if (id == 1) feature else "${feature}_p$id")) add(FEATURE, feature, id, factory.getRaw(id, feature).values())
             if (dataStoreExists("${feature}_shared")) add(FEATURE, feature, 0, factory.getShared(feature).values())
         }
-        for (name in PLAIN) if (prefsExist(name)) add(PREFS, name, 0, prefs(name).all)
+        for (name in PLAIN) if (prefsExist(name)) add(VALUES, name, 0, prefs(name).all)
         for ((name, alias) in LOCKED) {
             val store = ProtectedProfilePreferences(context, name, alias)
             for (id in store.profileIds()) store.read(id)?.let { add(LOCK, name, id, mapOf(TEXT to it)) }
@@ -70,23 +70,23 @@ class FullBackupStores @Inject constructor(
     }.filter { e ->
         e.profile in 0..ProfileManager.MAX_PROFILES && when (e.kind) {
             FEATURE -> e.name in FEATURES
-            PREFS -> e.name in PLAIN
+            VALUES -> e.name in PLAIN
             LOCK -> e.name in LOCKED && e.profile > 0
             MUSIC_KEYS -> e.name in MUSIC && e.profile > 0
             SIMKL -> e.profile > 0
-            else -> e.kind == PROFILES || e.kind == YOUTUBE
+            else -> e.kind == WHO || e.kind == YOUTUBE
         }
     }
 
     /** Puts [entries] back, each store exactly as it was saved. The app has to start again afterwards. */
     suspend fun apply(entries: List<Entry>) {
         for (e in entries) when (e.kind) {
-            PROFILES -> context.profileDataStore.edit { FullBackupValues.write(it, e.values - ACTIVE_PROFILE) }
+            WHO -> context.profileDataStore.edit { FullBackupValues.write(it, e.values - ACTIVE_ID) }
             FEATURE -> (if (e.profile == 0) factory.getShared(e.name) else factory.getRaw(e.profile, e.name)).edit {
                 it.clear()
                 FullBackupValues.write(it, e.values)
             }
-            PREFS -> FullBackupValues.replace(prefs(e.name), e.values)
+            VALUES -> FullBackupValues.replace(prefs(e.name), e.values)
             LOCK -> ProtectedProfilePreferences(context, e.name, LOCKED.getValue(e.name)).write(e.profile, e.values[TEXT] as? String)
             MUSIC_KEYS -> FullBackupValues.replace(MusicSecurePreferencesStore.create(context, "${e.name}_p${e.profile}"), e.values)
             SIMKL -> simkl.restoreFromBackup(e.profile, e.values)
@@ -99,16 +99,16 @@ class FullBackupStores @Inject constructor(
     private fun dataStoreExists(name: String) = File(context.filesDir, "datastore/$name.preferences_pb").let { it.exists() && it.length() > 0 }
 
     internal companion object {
-        private const val PROFILES = "profiles"
+        private const val WHO = "profiles"
         private const val FEATURE = "feature"
-        private const val PREFS = "prefs"
+        private const val VALUES = "prefs"
         private const val LOCK = "locked"
         private const val MUSIC_KEYS = "music"
         private const val SIMKL = "simkl"
         private const val YOUTUBE = "youtube"
         private const val TEXT = "text"
         /** Which profile is open is each TV's own. */
-        private const val ACTIVE_PROFILE = "active_profile_id"
+        private const val ACTIVE_ID = "active_profile_id"
 
         /** The settings kept per Nuvio profile (ProfileDataStoreFactory). */
         val FEATURES = setOf(

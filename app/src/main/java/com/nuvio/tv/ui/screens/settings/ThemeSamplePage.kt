@@ -85,7 +85,7 @@ internal fun ThemeSamplePage(
                 NuvioPageTop(
                     "Theme samples", subtitle = "The parts every page is made of",
                     leading = { NuvioTab("Back", false, onBack) },
-                    actions = { AppSkin.entries.forEach { NuvioTab(it.name.lowercase().replaceFirstChar(Char::uppercase), it == id, { id = it }) } }
+                    actions = { AppSkin.entries.take(3).forEach { NuvioTab(it.name.lowercase().replaceFirstChar(Char::uppercase), it == id, { id = it }) } }
                 )
             }
             controls()
