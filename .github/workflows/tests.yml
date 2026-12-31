@@ -56,8 +56,8 @@ jobs:
           : > "$RUNNER_TEMP/stale.txt"
           for round in 1 2 3 4 5 6; do
             if ./gradlew :app:compileFullDebugUnitTestKotlin -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" > "$RUNNER_TEMP/compile.log" 2>&1; then break; fi
-            stale=$(grep -oE "^e: file://[^:]*app/src/test/[^:]*\.kt" "$RUNNER_TEMP/compile.log" | sed 's|^e: file://||' | sort -u)
-            [ -n "$stale" ] || { cat "$RUNNER_TEMP/compile.log" | tail -60; break; }
+            stale=$(grep -oE "^e: file://[^:]*app/src/test/[^:]*\.kt" "$RUNNER_TEMP/compile.log" | sed 's|^e: file://||' | sort -u) || true
+            [ -n "$stale" ] || { grep "^e: " "$RUNNER_TEMP/compile.log" | tee "$RUNNER_TEMP/test.log"; echo "The app itself doesn't compile"; exit 1; }
             echo "$stale" | sed "s|$PWD/||" | tee -a "$RUNNER_TEMP/stale.txt"
             echo "$stale" | xargs rm -f
           done
