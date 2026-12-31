@@ -11,6 +11,8 @@ package com.nuvio.tv.livetv.data
 internal object GuideLooseNames {
     private val brackets = Regex("""\[([^\]]*)]|\(([^)]*)\)""")
     private val tag = Regex("""^\W*(?:[a-z]{2}|usa|can|aus|lat|nz)\s*(?:[|:\-/]|\]|\)|[^\p{L}\p{N}\s])+\s*""")
+    /** Where a feed comes from, in front of the name: "VIP ★ ESPN", "PRIME| BBC EARTH". */
+    private val feed = Regex("""^\W*(?:vip|prime|sat|tubi|joyn|play\+|skygo|uhd|[48]k)\s*[|:★❖✦]\s*""")
     private val quality = Regex(
         """\b(?:u?f?hd\d*|uhd|hdr\d*|sd|hq|lq|[48]k|hevc|h\s?26[45]|x26[45]|\d{3,4}p|\d{2,3}\s?fps|dolby|vision|raw|vip|backup|bkup|bk|alt|low|ultra|multi|sub|dual|audio|stream|feed)\b"""
     )
@@ -136,7 +138,7 @@ internal object GuideLooseNames {
      */
     fun keys(name: String): List<String> {
         var text = (if (name.all { it.code < 0x80 }) name else com.nuvio.tv.livetv.ui.ChannelNameSort.foldFancy(name)).lowercase().trim()
-        repeat(2) { text = tag.replaceFirst(text, "") }
+        repeat(2) { text = tag.replaceFirst(feed.replaceFirst(text, ""), "") }
         text = text.replace("+1", " plus1 ").replace("+", " plus ").replace("&", " and ").replace("'", "")
         val noted = brackets.findAll(text).joinToString(" ") { it.groupValues[1] + it.groupValues[2] }
         text = brackets.replace(text) { m ->
@@ -170,7 +172,9 @@ internal object GuideLooseNames {
         val network = networks.firstOrNull { it in words } ?: return null
         val sign = callSign.findAll(rest.joinToString(" ")).map { it.groupValues[1] }.firstOrNull { it !in CALL_LIKE }
         val place = words.filterNot { it == network || channelNumber.matches(it) || callSign.matches(it) && it.take(4) !in CALL_LIKE || it == "affiliate" || it == "local" || it == "locals" }
-            .let { w -> if (w.size > 1 && w.first() == "news") w.drop(1) else w } // "FOX News Detroit" is Detroit's FOX station
+            // "FOX [Birmingham]"
+            .ifEmpty { if (words.any { channelNumber.matches(it) }) emptyList() else noted.split(NOT_WORD).filter { it.length > 1 && it !in noise && !callSign.matches(it) && !quality.matches(it) } }
+            .let { w -> if (w.size < 2) w else if (w.first() == "news") w.drop(1) else if (w.last() == "news") w.dropLast(1) else w } // "FOX News Detroit" is Detroit's FOX station
         if (sign == null && (place.isEmpty() || place.any { it in notCities })) return null
         val city = place.joinToString(" ").let { p -> cityNames[p] ?: p.split(' ').let { w -> if (w.size > 1 && w.last() in states) w.dropLast(1).joinToString(" ") else p }.let { cityNames[it] ?: it } }
         return listOfNotNull(sign?.let { "call:$it" }, city.takeIf { it.length > 2 && place.none { w -> w in notCities } }?.let { "local:$network:$it" }).ifEmpty { null }

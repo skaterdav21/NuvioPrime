@@ -1267,7 +1267,7 @@ class LiveTvRepository @Inject constructor(
         internal val GUIDE_AGENT_RETRY_CODES = setOf(401, 403, 404, 406, 451, 884)
 
         private val qualityTokens = Regex("""\b(fhd|uhd|hd|sd|4k|8k|hevc|h265|h264|1080p|720p|backup|raw|\d{2,3}\s?fps)\b""")
-        private val prefixToken = Regex("""^[a-z]{2,3}\s*[:|]\s*""")
+        private val prefixToken = Regex("""^[a-z]{2,3}\s*[:|★❖✦]\s*""")
         private val leadingSymbols = Regex("""^[^\p{L}\p{N}\[(|]+""")
         private val bracketed = Regex("""\[.*?]|\(.*?\)""")
 
@@ -1294,7 +1294,7 @@ class LiveTvRepository @Inject constructor(
                 .forEach { put(it, it) }
         }
         private val guideCountryRx = Regex("""\.([a-z]{2})(?:@.*)?$""", RegexOption.IGNORE_CASE)
-        private val tagCountryRx = Regex("""^\s*[\[(]?([A-Za-z]{2})[\])]?\s*[|:\-]""")
+        private val tagCountryRx = Regex("""^\s*[\[(]?([A-Za-z]{2})[\])]?\s*[|:\-★❖✦]""")
 
         /** "TV1.bg" -> Bulgaria's area; null when the id names no country (or a language-like code). */
         internal fun guideCountry(id: String, matchers: GuideNameMatchers? = null): String? {

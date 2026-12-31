@@ -49,7 +49,7 @@
     <string name="full_backup_unreadable">This file is damaged, or was made by a newer version of the app. Nothing on this device was changed.</string>
     <string name="full_backup_restore_failed_sub">Some of it may already be back. Try the restore again.</string>
     <string name="guide_fill_title">Fill Missing Guide</string>
-    <string name="guide_fill_subtitle">Adds free public guides for the countries you pick, for channels your provider sends no listings for</string>
+    <string name="guide_fill_subtitle">Adds EPGenius and other free public guides for the countries you pick, for channels your provider sends no listings for</string>
     <string name="guide_fill_dialog">Your provider\'s own listings always come first. Public guides only fill the gaps, matched by channel name.</string>
     <string name="guide_fill_missing">%1$d of %2$d channels have no guide</string>
     <string name="guide_fill_none">No channels here have a public guide. Add a playlist first, or wait for it to load.</string>

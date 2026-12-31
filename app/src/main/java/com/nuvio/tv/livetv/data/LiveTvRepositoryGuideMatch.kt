@@ -322,7 +322,8 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
             val list = lists.firstOrNull { it.sourceId == t.fileId } ?: return@forEachIndexed
             val publicFor = GuideHelpers.codesOf(t.url)
             if (publicFor != null) list.channels.forEach { e ->
-                looseIndex.find(e.names, publicFor).forEach { c ->
+                val own = GuideHelpers.ownNames(t.url, e.id, e.names) ?: return@forEach
+                looseIndex.find(own, GuideHelpers.entryCodes(e.id, e.names.take(1), publicFor)).forEach { c ->
                     if (guideFor(t.fileId, c.sourceId)) cands.getOrPut(c.key) { ArrayList() } += Cand(order, t.fileId, e.id, idMatch = false, loose = true)
                 }
             }
@@ -332,8 +333,8 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
                 val names = listOfNotNull(c.tvgName, c.name).map { normalize(it) }.filter { it.isNotEmpty() }.toSet()
                 list.channels.forEach { e ->
                     val idMatch = tvg != null && e.id.lowercase() == tvg
-                    val nameMatch = !idMatch && names.isNotEmpty() && (e.names + e.id).any { normalize(it) in names } &&
-                        (publicFor == null || looseIndex.only(listOf(c), publicFor).isNotEmpty())
+                    val nameMatch = !idMatch && names.isNotEmpty() && (GuideHelpers.ownNames(t.url, e.id, e.names).orEmpty() + e.id).any { normalize(it) in names } &&
+                        (publicFor == null || looseIndex.only(listOf(c), GuideHelpers.entryCodes(e.id, e.names.take(1), publicFor)).isNotEmpty())
                     if (idMatch || nameMatch) cands.getOrPut(c.key) { ArrayList() } += Cand(order, t.fileId, e.id, idMatch)
                 }
             }

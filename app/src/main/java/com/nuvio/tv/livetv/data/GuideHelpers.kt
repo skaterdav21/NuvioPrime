@@ -10,17 +10,26 @@ import java.util.Locale
  * provider's ids. They are kept as ordinary EPG sources, so they update, switch off and back up like any other.
  */
 internal object GuideHelpers {
+    /**
+     * One public guide. A guide of several countries says each channel's own in its id ("skysports1.uk"), so [codes] is
+     * only what it can be used for (see [entryCodes]).
+     */
     data class Helper(val name: String, val url: String, val codes: Set<String>)
 
     /** A country in the Fill Missing Guide list: how many of its channels have no guide yet. */
     data class Country(val code: String, val channels: Int, val missing: Int, val on: Boolean)
 
+    /** EPGenius's guides, one for each of its playlists (github.com/ferteque/Curated-M3U-Repository). */
+    private const val GENIUS = "https://github.com/ferteque/Curated-M3U-Repository/raw/refs/heads/main/epg"
     private const val TALK = "https://raw.githubusercontent.com/acidjesuz/EPGTalk/master/"
     private const val SHARE = "https://epgshare01.online/epgshare01/epg_ripper_"
 
     private fun share(code: String, vararg files: String) = files.map { Helper("Public Guide ${it.trimEnd { c -> c.isDigit() }}", "$SHARE$it.xml.gz", setOf(code)) }
 
     val ALL: List<Helper> = listOf(
+        // "GanjaRelease | Strong 8K": the widest, and made for Strong 8K's own channel names. First, so it wins a tie.
+        Helper("EPGenius", GENIUS + "6.xml.gz", setOf("us", "uk", "ca", "au", "nz", "ie")),
+        Helper("EPGenius Germany", GENIUS + "38.xml.gz", setOf("de")),
         Helper("Public Guide US", TALK + "US_guide.xml.gz", setOf("us")),
         Helper("Public Guide US Locals", TALK + "US_local_guide.xml.gz", setOf("us")),
         Helper("Public Guide US Sports", SHARE + "US_SPORTS1.xml.gz", setOf("us")),
@@ -45,6 +54,37 @@ internal object GuideHelpers {
         byUrl[link]?.let { return it.codes }
         if ("epgshare01" !in link) return null
         return shareFile.find(link)?.groupValues?.get(1)?.takeIf { it in CODES }?.let { setOf(it) }
+    }
+
+    private val idCountry = Regex("""\.([a-z]{2,4})(?:[\d_.].*)?$""")
+    private val leagues = mapOf("mlb" to "us", "nba" to "us", "nhl" to "us", "nfl" to "us", "wnba" to "us", "epl" to "uk", "efl" to "uk", "spfl" to "uk", "plex" to "us")
+
+    /**
+     * The countries one channel of a public guide for [guide] can be matched in: the one its id or name says. A guide of
+     * several countries that doesn't say means the first (an unmarked "The Conners" is American). Empty: another country's.
+     */
+    fun entryCodes(id: String, names: List<String>, guide: Set<String>): Set<String> {
+        if (guide.size == 1) return guide
+        val said = idCountry.find(id.lowercase())?.groupValues?.get(1)?.let { leagues[it] ?: it }?.takeIf { it.length == 2 && it != "gr" || it in CODES }
+            ?: names.firstNotNullOfOrNull { codeIn(it) }
+        return when (said) {
+            null -> setOf(guide.first())
+            // One guide of British channels serves Ireland too.
+            "uk", "ie" -> guide intersect setOf("uk", "ie")
+            "lat", "mx" -> guide intersect setOf("lat", "mx")
+            else -> guide intersect setOf(said)
+        }
+    }
+
+    /**
+     * The names of a public guide's channel that can be believed. EPGenius adds every name its playlists use a guide channel
+     * for ("Usa Network" on ACC Network's), so only the first is the channel's own, with its id; its "dummy" channels only
+     * repeat their name as a show. Null: not a channel to match.
+     */
+    fun ownNames(url: String, id: String, names: List<String>): List<String>? {
+        if (!bare(url).startsWith(bare(GENIUS))) return names
+        if (id.startsWith("dummy-") || id.startsWith("event-")) return null
+        return names.take(1) + listOfNotNull(id.substringBefore('.').takeIf { "plus" !in id && it.length > 3 && it.any(Char::isLetter) && '-' !in it })
     }
 
     fun isOn(code: String, sources: List<EpgSource>): Boolean {

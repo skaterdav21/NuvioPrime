@@ -27,6 +27,25 @@ class GuideLooseNamesTest {
         ).forEach { (provider, guide) -> assertTrue("$provider / $guide: ${GuideLooseNames.keys(provider)} ${GuideLooseNames.keys(guide)}", same(provider, guide)) }
     }
 
+    @Test fun `Strong 8K's own way of naming channels is read`() {
+        listOf(
+            "US ★ ESPN 2 FHD" to "ESPN2 HD", "VIP ★ ESPN 4K" to "ESPN", "PRIME| BBC EARTH ᴿᴬᵂ" to "BBC Earth", "US ★ FOX 6 BIRMINGHAM HD" to "FOX [Birmingham]",
+            "US ★ CNN HD" to "US - CNN", "UK ★ SKY SPORTS F1" to "skysportsf1"
+        ).forEach { (provider, guide) -> assertTrue("$provider / $guide: ${GuideLooseNames.keys(provider)} ${GuideLooseNames.keys(guide)}", same(provider, guide)) }
+        assertFalse(same("US ★ FOX 6 BIRMINGHAM HD", "FOX [Dothan AL]"))
+    }
+
+    @Test fun `EPGenius's borrowed names and filler channels are not matched`() {
+        val url = GuideHelpers.ALL.first { it.name == "EPGenius" }.url
+        assertEquals(listOf("US - ACC NETWORK", "ACCNetwork"), GuideHelpers.ownNames(url, "ACCNetwork.us", listOf("US - ACC NETWORK", "Acc Network", "Usa Network")))
+        assertNull(GuideHelpers.ownNames(url, "dummy-1714143", listOf("Amc", "Amc")))
+        val codes = setOf("us", "uk", "ca")
+        assertEquals(setOf("uk"), GuideHelpers.entryCodes("skysports1.uk", listOf("Sky Sports 1"), codes))
+        assertEquals(setOf("us"), GuideHelpers.entryCodes("PittsburghPenguins.nhl", listOf("NHL - PITTSBURGH PENGUINS"), codes))
+        assertEquals(setOf("us"), GuideHelpers.entryCodes("400000103", listOf("The Conners"), codes))
+        assertEquals(emptySet<String>(), GuideHelpers.entryCodes("SportKlub4.hr", listOf("HR: SPORT KLUB 4"), codes))
+    }
+
     @Test fun `different channels stay apart`() {
         listOf(
             "US| COMEDY CENTRAL WEST" to "Comedy Central East HD", "UK| ITV 2" to "ITV2 +1", "US| ESPN" to "ESPN2 HD", "US| ESPN 2" to "ESPN HD",
@@ -67,8 +86,9 @@ class GuideLooseNamesTest {
         val withUs = listOf(own) + add.mapIndexed { i, h -> EpgSource("h$i", h.name, h.url) }
         assertTrue(GuideHelpers.isOn("us", withUs))
         val (addUk, removeUs) = GuideHelpers.changes(setOf("uk"), withUs)
-        assertEquals(GuideHelpers.forCode("uk"), addUk)
-        assertEquals(withUs.drop(1), removeUs)
+        assertEquals(GuideHelpers.forCode("uk") - GuideHelpers.forCode("us").toSet(), addUk)
+        // EPGenius covers both countries, so it stays.
+        assertEquals(withUs.drop(2), removeUs)
         assertEquals(emptyList<GuideHelpers.Helper>() to emptyList<EpgSource>(), GuideHelpers.changes(setOf("us"), withUs))
     }
 

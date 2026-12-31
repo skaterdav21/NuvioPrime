@@ -272,21 +272,23 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         // A public guide is for its own countries' channels only.
         val publicFor = GuideHelpers.codesOf(target.url)
         val matchedNames = HashSet<String>()
-        fun matchEntry(id: String, names: List<String>) {
+        fun matchEntry(id: String, listed: List<String>) {
                 byTvgId[id.lowercase()]?.let { addHit(idHits, id, it) }
                 // Names match only within the same country: "AT| TV1" isn't Bulgaria's "TV1.bg".
             val theirs = guideCountry(id, nameMatchers)
+            val publicCodes = publicFor?.let { GuideHelpers.entryCodes(id, listed.take(1), it) }
             matchedNames.clear()
+            val names = (if (publicFor == null) listed else GuideHelpers.ownNames(target.url, id, listed)) ?: return
             fun matchName(key: String) {
                 val candidates = byName[key] ?: return
                 if (!matchedNames.add(key)) return
-                val ok = sameCountry(candidates, theirs).let { if (publicFor != null && loose != null) loose.only(it, publicFor) else it }
+                val ok = sameCountry(candidates, theirs).let { if (publicCodes != null && loose != null) loose.only(it, publicCodes) else it }
                         if (ok.isNotEmpty()) addHit(nameHits, id, ok)
                     }
             names.forEach { matchName(normalize(it, nameMatchers)) }
             matchName(normalize(id, nameMatchers))
             matchName(idName(id, nameMatchers))
-            if (publicFor != null) loose?.find(names, publicFor)?.takeIf { it.isNotEmpty() }?.let { addHit(looseHits, id, it) }
+            if (publicCodes != null) loose?.find(names, publicCodes)?.takeIf { it.isNotEmpty() }?.let { addHit(looseHits, id, it) }
         }
         // A guide with no channel list: a guide channel is wanted when a playlist channel could
         // use it (the same id / name test the matching uses) or it's picked by hand.

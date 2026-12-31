@@ -15,3 +15,16 @@ small parts of their own, and the hooks Nuvio Remote uses.
 
 All of these are GPL-3.0, as is this app. New settings live in the `prime_*` preferences files, which Setup Sync carries.
 `scripts/prime/brand_art.py` makes the icons, banners and start-up animation from Nuvio Launcher's.
+
+## Fill Missing Guide
+
+Settings > Live TV > Fill Missing Guide lists the countries your channels are from and how many have no guide. Switching a
+country on adds public guides as ordinary EPG sources (`livetv/data/GuideHelpers.kt`):
+
+- [EPGenius](https://epgenius.org)'s published guide files ([ferteque/Curated-M3U-Repository](https://github.com/ferteque/Curated-M3U-Repository)),
+  first the one for its "GanjaRelease | Strong 8K" playlist (US, UK, Canada, Australia, New Zealand, Ireland).
+- [EPGTalk](https://github.com/acidjesuz/EPGTalk) for the US, US locals, the UK and Latin America; [EPGShare01](https://epgshare01.online) by country.
+
+They are matched by id, exact name, then a looser reading of the name (`GuideLooseNames.kt`), only within their own country.
+The rules for `US ★ FOX 6 BIRMINGHAM HD` style names follow [strong8k-epgenius-bridge](https://github.com/aburt1/strong8k-epgenius-bridge) (MIT).
+A provider's own listings win whenever they are real and not run out.
