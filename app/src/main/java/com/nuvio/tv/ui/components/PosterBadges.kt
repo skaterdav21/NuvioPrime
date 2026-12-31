@@ -20,6 +20,7 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.prime.PrimeHome
 import com.nuvio.tv.domain.model.MetaPreview
 import com.nuvio.tv.ui.theme.NuvioTheme
+import com.nuvio.tv.ui.theme.accentBrush
 import java.util.Locale
 
 /** What a poster says in its top left corner: a new episode of a show you follow, and its IMDb rating (Settings > Layout). */
