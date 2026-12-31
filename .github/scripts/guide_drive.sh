@@ -21,9 +21,12 @@ UK ❖ GENERAL|UK ★ DISCOVERY CHANNEL
 EOF
 python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'freezes; kill $server $LOGCAT; pkill -f "adb logcat"' EXIT # left running, it holds the job open
 
-fresh 20   # the first start after sign-in is slow, and an early press would land on Home's apps
-for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; dump 49-menu
-for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.8; done; echo "  menu at: $(focused)" >> steps.txt
+# The menu's Settings row, tried again from a fresh start when the emulator drops the presses.
+for try in 1 2 3 4 5; do
+  fresh 10; for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
+  for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.8; done; f=$(focused); echo "  try $try, menu at: $f" >> steps.txt
+  [[ $f == Settings* ]] && break
+done
 key KEYCODE_DPAD_CENTER 6
 go_to '^Live TV' KEYCODE_DPAD_DOWN 22; key KEYCODE_DPAD_CENTER 3; key KEYCODE_DPAD_RIGHT 1; go_to '^Setup' KEYCODE_DPAD_LEFT 3; key KEYCODE_DPAD_CENTER 2; dump 50-live-settings
 go_to 'Playlists & Guides' KEYCODE_DPAD_DOWN 6; key KEYCODE_DPAD_CENTER 2

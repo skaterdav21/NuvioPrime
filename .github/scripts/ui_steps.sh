@@ -15,6 +15,6 @@ go_to() { # $1 = text (regex), $2 = key, $3 = presses at most
     f=$(focused); echo "  at: $f" >> steps.txt
     grep -qE "$1" <<< "$f" && return 0
     key "$2" 0.7
-  done; echo "NEVER REACHED: $1" >> steps.txt; return 1
+  done; echo "NEVER REACHED: $1" >> steps.txt; dump 99-stopped; exit 1
 }
 write() { adb shell input text "$1"; sleep 1; key KEYCODE_BACK 1; }
