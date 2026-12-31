@@ -108,8 +108,10 @@ if [ "$MODE" != phone ]; then
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
   # Safe Mode counts a kill in the first 90 seconds as a crash, so its count goes with each one.
-  fresh() { adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
-  if [ "$MODE" = guide ]; then source "$(dirname "$0")/guide_drive.sh"; exit 0; fi
+  open_app() { adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; }
+  in_front() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$PKG"; }
+  fresh() { adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 1; open_app; sleep 14; for n in 1 2 3; do in_front && break; echo "fresh: not in front, opening again" >> steps.txt; open_app; sleep 14; done; }
+  case "$MODE" in guide|detail) source "$(dirname "$0")/ui_steps.sh"; source "$(dirname "$0")/${MODE}_drive.sh"; exit 0;; esac
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse
