@@ -20,6 +20,7 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.nuvio.tv.mobile.rememberIsPhoneDevice
 
 /**
  * [ComponentActivity.setContent] with the accessibility tree switched off while nothing reads it.
@@ -33,7 +34,7 @@ import androidx.lifecycle.compose.LocalLifecycleOwner
  * is back, with all its labels.
  */
 fun setLauncherContent(activity: ComponentActivity, content: @Composable () -> Unit) = activity.setContent {
-    val hide = rememberOnlyOwnAccessibilityServices()
+    val hide = rememberOnlyOwnAccessibilityServices() && !rememberIsPhoneDevice() // A finger tap finds its button in the tree
     // propagateMinConstraints: the content is measured exactly as it was at the root of the window.
     Box(if (hide) Modifier.clearAndSetSemantics {} else Modifier, propagateMinConstraints = true) {
         CompositionLocalProvider(LocalAccessibilityTreeHidden provides hide, content = content)
