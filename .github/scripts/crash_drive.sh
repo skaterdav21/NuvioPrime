@@ -50,9 +50,10 @@ PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.prime[a-z.]*' | head -1
 echo "package $PKG" >> steps.txt
 adb logcat -c
 # Streamed, so the log survives when the emulator itself dies.
-command adb logcat -v threadtime > logcat.txt 2>/dev/null &
+# Opened again whenever the link drops: `adb root` below ends it, and the crashes after that went unseen.
+{ while :; do command adb logcat -v threadtime; sleep 1; done; } >> logcat.txt 2>/dev/null &
 LOGCAT=$!
-trap 'kill $LOGCAT 2>/dev/null' EXIT
+trap 'kill $LOGCAT; pkill -f "adb logcat"' EXIT
 adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30

@@ -19,7 +19,7 @@ US ❖ LOCALS|US ★ CBS 2 LOS ANGELES (KCBS)
 UK ❖ GENERAL|UK ★ BBC ONE FHD
 UK ❖ GENERAL|UK ★ DISCOVERY CHANNEL
 EOF
-python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'kill $server $LOGCAT 2>/dev/null' EXIT # left running, it holds the job open
+python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'kill $server $LOGCAT; pkill -f "adb logcat"' EXIT # left running, it holds the job open
 
 fresh 20   # the first start after sign-in is slow, and an early press would land on Home's apps
 for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; dump 49-menu
