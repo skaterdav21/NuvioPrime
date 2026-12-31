@@ -1312,7 +1312,7 @@ internal fun MetaDetailsContent(
             ratings = visibleEpisodeImdbRatings,
             isLoading = isEpisodeRatingsLoading,
             error = episodeRatingsError,
-            title = if (hasVisiblePeopleTabs) "" else strTabRatings,
+            title = if (stacked || hasVisiblePeopleTabs) "" else strTabRatings,
             upFocusRequester = if (stacked) null else if (hasVisiblePeopleTabs) {
                 ratingsTabFocusRequester
             } else {
@@ -2109,7 +2109,7 @@ internal fun MetaDetailsContent(
             }
             
             if (stacked) {
-                if (hasRatingsSection) item(key = "ratings_row", contentType = "horizontal_row") { ratingsRow(Modifier) }
+                if (hasRatingsSection) item(key = "ratings_row", contentType = "horizontal_row") { Column { DetailRowTitle(strTabRatings); ratingsRow(Modifier) } }
                 if (hasMoreLikeThisSection) item(key = "recommended_row", contentType = "horizontal_row") {
                     Column { DetailRowTitle(stringResource(R.string.detail_recommended_title)); moreLikeThisRow() }
                 }

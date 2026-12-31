@@ -168,7 +168,7 @@ internal fun detailFacts(meta: Meta, isShow: Boolean): List<Pair<String, String>
 @Composable
 internal fun DetailFactsSection(facts: List<Pair<String, String>>, onOpen: () -> Unit) {
     Column(Modifier.fillMaxWidth().padding(bottom = NuvioTheme.spacing.xl)) {
-        DetailRowTitle(stringResource(R.string.detail_facts_title))
+        DetailRowTitle(stringResource(R.string.detail_facts_title), Modifier.padding(bottom = NuvioTheme.spacing.sm))
         NuvioRowCard(onClick = onOpen, modifier = Modifier.padding(horizontal = detailPageSide()).fillMaxWidth()) {
             Row(Modifier.fillMaxWidth().padding(NuvioTheme.spacing.lg), horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xl)) {
                 val half = (facts.size + 1) / 2
