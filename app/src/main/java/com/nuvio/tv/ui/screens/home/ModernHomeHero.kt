@@ -618,7 +618,8 @@ private fun HeroTitleContent(
 ) {
     val preview = previewProvider() ?: return
     val highlighterEnabled = LocalRecompositionHighlighterEnabled.current
-    val descriptionMaxLines = 4
+    val underTopMenu = com.nuvio.tv.HomeTopMenu.open != null // The menu across the top takes the room above: a smaller title and less text
+    val descriptionMaxLines = if (underTopMenu) 2 else 4
     val descriptionScale = if (portraitMode) 0.90f else 1f
     val titleScale = if (portraitMode) 0.92f else 1f
     val metaScale = 1f
@@ -676,7 +677,7 @@ private fun HeroTitleContent(
                 contentDescription = preview.title,
                 onError = { logoLoadFailed = true },
                 modifier = Modifier
-                    .height(com.nuvio.tv.mobile.mobileHeroLogoHeight(100.dp)) // Its own size on a phone
+                    .height(com.nuvio.tv.mobile.mobileHeroLogoHeight(if (underTopMenu) 72.dp else 100.dp)) // Its own size on a phone
                     .widthIn(min = 100.dp, max = 220.dp)
                     .fillMaxWidth(),
                 contentScale = ContentScale.Fit,

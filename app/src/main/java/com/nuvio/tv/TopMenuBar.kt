@@ -26,8 +26,11 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.draw.drawWithContent
+import androidx.compose.ui.graphics.BlendMode
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.CompositingStrategy
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.input.key.KeyEventType
@@ -95,8 +98,23 @@ internal fun BoxScope.TopMenuBar(
         Modifier
             .align(Alignment.TopStart)
             .fillMaxWidth()
+            .padding(end = if (HomeTopMenu.open != null) homeButtons else 0.dp) // Home's clock and buttons stay bright
             .height(SHADE_HEIGHT)
-            .graphicsLayer { alpha = maxOf(progress.value, rest.value * REST_SHADE) }
+            .graphicsLayer {
+                alpha = maxOf(progress.value, rest.value * REST_SHADE)
+                compositingStrategy = CompositingStrategy.Offscreen
+            }
+            .drawWithContent {
+                drawContent()
+                if (HomeTopMenu.open == null) return@drawWithContent
+                // It runs out before them instead of ending in an edge.
+                val ends = listOf(Color.Black, Color.Transparent) // theme-check: ok: a mask, never seen
+                val from = size.width - SHADE_END.toPx()
+                drawRect(
+                    if (rtl) Brush.horizontalGradient(ends, startX = SHADE_END.toPx(), endX = 0f) else Brush.horizontalGradient(ends, startX = from, endX = size.width),
+                    blendMode = BlendMode.DstIn
+                )
+            }
             .background(Brush.verticalGradient(listOf(shade.copy(alpha = 0.96f), shade.copy(alpha = 0.6f), Color.Transparent)))
     )
     NuvioTabRow(
@@ -157,5 +175,6 @@ private val START = 36.dp
 private val EDGE = 8.dp
 private val DOT = 8.dp
 private val SHADE_HEIGHT = 116.dp
+private val SHADE_END = 160.dp
 /** How strong the shade behind the resting row is, so names stay readable over bright artwork. */
 private const val REST_SHADE = 0.75f
