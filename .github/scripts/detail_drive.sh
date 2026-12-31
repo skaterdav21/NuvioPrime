@@ -3,7 +3,7 @@ open_title() { adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" -a android
 walk() { # $1 = name, $2 = pictures
   dump "$1-0"; for n in $(seq 1 "$2"); do key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_DOWN 2; dump "$1-$n"; done
 }
-fresh; open_title nuvio://detail/series/tt0903747; walk 70-show 9
+fresh; sleep 15; open_title nuvio://detail/series/tt0903747; walk 70-show 9
 for i in $(seq 1 24); do key KEYCODE_DPAD_UP 0.5; done; dump 71-show-back-up
 # Two episodes marked as watched, for Your Progress.
 go_to 'Season' KEYCODE_DPAD_DOWN 6; key KEYCODE_DPAD_DOWN 1

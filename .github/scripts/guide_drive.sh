@@ -19,11 +19,11 @@ US ❖ LOCALS|US ★ CBS 2 LOS ANGELES (KCBS)
 UK ❖ GENERAL|UK ★ BBC ONE FHD
 UK ❖ GENERAL|UK ★ DISCOVERY CHANNEL
 EOF
-python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'kill $server' EXIT # left running, it holds the job open
+python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'kill $server $LOGCAT 2>/dev/null' EXIT # left running, it holds the job open
 
-fresh
-for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
-for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.6; done
+fresh; sleep 15   # the first start after sign-in is slow, and an early press would land on Home's apps
+for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; dump 49-menu
+for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.8; done; echo "  menu at: $(focused)" >> steps.txt
 key KEYCODE_DPAD_CENTER 6
 go_to '^Live TV' KEYCODE_DPAD_DOWN 22; key KEYCODE_DPAD_CENTER 3; key KEYCODE_DPAD_RIGHT 1; dump 50-live-settings
 go_to 'Playlists & Guides' KEYCODE_DPAD_DOWN 6; key KEYCODE_DPAD_CENTER 2
@@ -36,8 +36,8 @@ go_to 'Update Guide' KEYCODE_DPAD_RIGHT 3; key KEYCODE_DPAD_CENTER 5; dump 56-up
 t0=$(date +%s); for i in $(seq 1 40); do sleep 15; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; [ $i -gt 8 ] && ! adb shell cat /sdcard/ui.xml | grep -qiE 'Downloading|Reading|Matching|Updating' && break; done
 echo "guide update watched for $(( $(date +%s) - t0 )) s" >> steps.txt; dump 57-updated
 go_to 'Fill Missing Guide' KEYCODE_DPAD_UP 6; key KEYCODE_DPAD_CENTER 4; dump 58-countries-after; key KEYCODE_BACK 2
-fresh
-for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done
+fresh; sleep 6
+for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; sleep 2
 for i in 1 2 3 4; do key KEYCODE_DPAD_DOWN 0.6; done
 key KEYCODE_DPAD_CENTER 20; dump 59-guide
 for i in $(seq 1 9); do key KEYCODE_DPAD_DOWN 0.8; done; sleep 3; dump 60-guide-down
