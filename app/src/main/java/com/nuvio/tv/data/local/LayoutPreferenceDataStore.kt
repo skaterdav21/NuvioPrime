@@ -110,6 +110,7 @@ class LayoutPreferenceDataStore @Inject constructor(
     private val cardDepthCastEnabledKey = booleanPreferencesKey("card_depth_cast_enabled")
     private val cardDepthTrailersEnabledKey = booleanPreferencesKey("card_depth_trailers_enabled")
     private val blurUnwatchedEpisodesKey = booleanPreferencesKey("blur_unwatched_episodes")
+    private val detailSectionsStackedKey = booleanPreferencesKey("detail_sections_stacked")
     private val detailSeasonPostersEnabledKey = booleanPreferencesKey("detail_season_posters_enabled")
     private val startupSplashEnabledKey = booleanPreferencesKey("startup_splash_enabled")
     private val alwaysShowLandscapeClearlogoKey = booleanPreferencesKey("always_show_landscape_clearlogo")
@@ -388,6 +389,11 @@ class LayoutPreferenceDataStore @Inject constructor(
 
     val blurUnwatchedEpisodes: Flow<Boolean> = profileFlow { prefs ->
         prefs[blurUnwatchedEpisodesKey] ?: false
+    }
+
+    /** A title's page shows every section as a row of its own, one under another, in place of tabs. */
+    val detailSectionsStacked: Flow<Boolean> = profileFlow { prefs ->
+        prefs[detailSectionsStackedKey] ?: true
     }
 
     val detailSeasonPostersEnabled: Flow<Boolean> = profileFlow { prefs ->
@@ -837,6 +843,12 @@ class LayoutPreferenceDataStore @Inject constructor(
     suspend fun setBlurUnwatchedEpisodes(enabled: Boolean) {
         store().edit { prefs ->
             prefs[blurUnwatchedEpisodesKey] = enabled
+        }
+    }
+
+    suspend fun setDetailSectionsStacked(on: Boolean) {
+        store().edit { prefs ->
+            prefs[detailSectionsStackedKey] = on
         }
     }
 

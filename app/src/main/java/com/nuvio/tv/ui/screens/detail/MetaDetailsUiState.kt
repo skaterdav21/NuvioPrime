@@ -79,6 +79,11 @@ data class MetaDetailsUiState(
     val showFullReleaseDate: Boolean = true,
     val moreLikeThis: List<MetaPreview> = emptyList(),
     val moreLikeThisSource: MoreLikeThisSource? = null,
+    val similar: List<MetaPreview> = emptyList(),
+    /** Every section as a row of its own in place of tabs. */
+    val stackedSections: Boolean = true,
+    /** [comments] are TMDB's reviews, for someone without Trakt. */
+    val commentsFromTmdb: Boolean = false,
     val collection: List<MetaPreview> = emptyList(),
     val collectionName: String? = null,
     val relatedWatchedStatus: Map<String, Boolean> = emptyMap(),

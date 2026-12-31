@@ -13,9 +13,11 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import com.nuvio.tv.core.tmdb.fetchMoreLikeThis
+import com.nuvio.tv.core.tmdb.fetchReviews
 import com.nuvio.tv.core.tmdb.fetchMovieCollection
 
 internal fun MetaDetailsViewModel.loadMoreLikeThisAsync(meta: Meta) {
+    loadSimilarAsync(meta)
     moreLikeThisJob?.cancel()
     moreLikeThisJob = viewModelScope.launch {
         val source = when {
@@ -102,6 +104,39 @@ internal fun MetaDetailsViewModel.loadMoreLikeThisAsync(meta: Meta) {
             } else {
                 state
             }
+        }
+    }
+}
+/** The title on TMDB, for what only TMDB has. */
+private suspend fun MetaDetailsViewModel.tmdbIdOf(meta: Meta): String? =
+    tmdbService.ensureTmdbId(meta.id, resolveTmdbContentType(meta).toApiString(), fallbackImdbId = meta.imdbId)
+        ?: tmdbService.ensureTmdbId(itemId, itemType, fallbackImdbId = meta.imdbId)
+
+/** Similar: TMDB's titles of the same kind, beside what is recommended (from Trakt, Simkl or TMDB). */
+private fun MetaDetailsViewModel.loadSimilarAsync(meta: Meta) {
+    similarJob?.cancel()
+    similarJob = viewModelScope.launch {
+        val settings = tmdbSettingsDataStore.settings.first()
+        val found = if (!shouldLoadMoreLikeThis(settings)) emptyList() else runCatching {
+            tmdbIdOf(meta)?.let { tmdbMetadataService.fetchMoreLikeThis(it, resolveTmdbContentType(meta), settings.language, similar = true) }
+        }.onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull().orEmpty()
+        val shown = if (hideUnreleasedContent) found.filterNot { it.isUnreleased(LocalDate.now()) } else found
+        _uiState.update { if (it.meta == null || it.meta.id == meta.id) it.copy(similar = shown) else it }
+    }
+}
+
+/** Reviews from TMDB in the comments' place, for someone who doesn't have Trakt's. */
+internal fun MetaDetailsViewModel.loadTmdbReviews(meta: Meta) {
+    tmdbReviewsJob?.cancel()
+    if (!supportsComments(meta)) return
+    tmdbReviewsJob = viewModelScope.launch {
+        if (!tmdbSettingsDataStore.settings.first().enabled) return@launch
+        val reviews = runCatching { tmdbIdOf(meta)?.let { tmdbMetadataService.fetchReviews(it, resolveTmdbContentType(meta)) } }
+            .onFailure { if (it is kotlinx.coroutines.CancellationException) throw it }.getOrNull().orEmpty()
+        if (reviews.isEmpty() || traktCommentsEnabled && traktAuthenticated) return@launch
+        _uiState.update {
+            if (it.meta != null && it.meta.id != meta.id) it
+            else it.copy(comments = reviews, commentsFromTmdb = true, shouldShowCommentsSection = true, commentsMode = CommentsMode.TITLE, isCommentsLoading = false, commentsError = null)
         }
     }
 }

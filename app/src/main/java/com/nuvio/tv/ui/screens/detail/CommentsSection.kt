@@ -113,6 +113,8 @@ import com.nuvio.tv.ui.util.spokenHeading
 fun CommentsSection(
     comments: List<TraktCommentReview>,
     commentsMode: CommentsMode,
+    /** Reviews from TMDB, for someone without Trakt. */
+    fromTmdb: Boolean = false,
     canToggleEpisodeComments: Boolean,
     titleModeFocusRequester: FocusRequester? = null,
     episodeModeFocusRequester: FocusRequester? = null,
@@ -205,7 +207,7 @@ fun CommentsSection(
             selectedEpisode.listEpisode ?: 0
         )
     } else {
-        stringResource(R.string.detail_comments_subtitle)
+        stringResource(if (fromTmdb) R.string.detail_reviews_subtitle_tmdb else R.string.detail_comments_subtitle)
     }
 
     LaunchedEffect(listState, comments.size, canLoadMore, isLoadingMore, isLoading, error) {
@@ -254,7 +256,7 @@ fun CommentsSection(
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.sm)
         ) {
-            Image(
+            if (!fromTmdb) Image(
                 painter = painterResource(id = R.drawable.trakt_logo_wordmark),
                 contentDescription = stringResource(R.string.cd_trakt_logo),
                 modifier = Modifier
@@ -264,7 +266,7 @@ fun CommentsSection(
                 colorFilter = ColorFilter.tint(NuvioTheme.colors.TextPrimary)
             )
             Text(
-                text = stringResource(R.string.detail_comments_title),
+                text = stringResource(if (fromTmdb) R.string.detail_reviews_title else R.string.detail_comments_title),
                 style = MaterialTheme.typography.titleLarge,
                 color = NuvioTheme.colors.TextPrimary,
                 modifier = Modifier.spokenHeading()

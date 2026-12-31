@@ -503,7 +503,8 @@ internal fun settingsSearchCatalogue(
     }
     if (!essentialMode) layout(LayoutSection.DETAIL_PAGE) {
             row(R.string.layout_episode_options_overlay, R.string.layout_episode_options_overlay_sub)
-            row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
+            row(R.string.layout_detail_stacked, R.string.layout_detail_stacked_sub)
+        row(R.string.layout_season_posters, R.string.layout_season_posters_sub)
             row(R.string.layout_blur_unwatched, R.string.layout_blur_unwatched_sub)
             row(R.string.layout_episode_ratings, R.string.layout_episode_ratings_sub)
             row(R.string.audio_autoplay_trailers, R.string.audio_autoplay_trailers_sub)

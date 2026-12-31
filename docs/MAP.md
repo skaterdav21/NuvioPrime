@@ -327,7 +327,7 @@ shared helpers: `docs/HELPERS.md`.
 - `TmdbMetadataImages.kt`: buildImageUrl(), normalizeTmdbLanguage(), selectBestLocalizedImagePath(), mapAggregateCreditsToStandard()
 - `TmdbMetadataModels.kt`: TmdbMovieCollection, TmdbEnrichment, TmdbEpisodeEnrichment, TmdbEntityKind, TmdbEntityMediaType, TmdbEntityRailType, TmdbEntityHeader, TmdbEntityRail, TmdbEntityBrowseData, TmdbEntityRailPageResult
 - `TmdbMetadataPeople.kt`: fetchPersonDetail(), shouldPreferCrewCredits(), mapMovieCreditsFromCast(), mapMovieCreditsFromCrew(), mapTvCreditsFromCast(), mapTvCreditsFromCrew()
-- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchMoreLikeThis(), fetchMovieCollection()
+- `TmdbMetadataRelated.kt`: fetchEpisodeEnrichment(), fetchReviews(), fetchMoreLikeThis(), fetchMovieCollection()
 - `TmdbMetadataTrailers.kt`: fetchTmdbTrailers(), rankTmdbTrailers()
 - `TvdbToTmdb.kt`: TvdbToTmdb
 
@@ -802,6 +802,7 @@ shared helpers: `docs/HELPERS.md`.
 ## tv/ui/screens/detail
 
 - `DetailEpisodeRowFocus.kt`: resolveSeasonEpisodeFocusId(), episodeRowFocusLanding()
+- `DetailStackedSections.kt`: SeasonProgress, ShowProgress, showProgress(), DetailRowTitle(), ShowProgressSection(), detailFacts(), DetailFactsSection()
 - `DiscoverRateAction.kt`: DiscoverDetailRating(), DetailRate, rememberDetailRate()
 - `EpisodesCard.kt`: EpisodeCard(), EpisodeCardMetrics, rememberEpisodeCardMetrics()
 - `EpisodesSeasonTabs.kt`: SeasonPosterTabsStyle, seasonTabOrder(), resolveSeasonPosters(), SeasonTabs()
@@ -814,7 +815,7 @@ shared helpers: `docs/HELPERS.md`.
 - `MetaDetailsViewModelLoad.kt`: loadMeta(), tryApplyTmdbFallbackMeta(), resolveMetaLookupId(), buildMetaLoadErrorMessage(), syncEffectiveContentId(), applyMeta(), applyMetaWithEnrichment(), cachedMdbListRatings(), loadMDBListRatings(), loadEpisodeRatingsAsync(), +3
 - `MetaDetailsViewModelNextToWatch.kt`: selectEntryEpisodeSeason(), selectSeason(), getEpisodesForSeason(), reevaluateSeriesWatchedBadge(), currentSeriesWatchedBadge(), calculateNextToWatch(), latestCompletedCanonicalMark(), computeNextToWatch(), buildNextToWatchFromLatestProgress(), findPreferredDefaultEpisode(), +1
 - `MetaDetailsViewModelObserve.kt`: observeRewatchRuns(), refreshRewatchEpisodes(), rewatchRunFor(), observeHideUnreleasedContent(), observeMetaViewSettings(), observeTraktCommentsAvailability(), setTrailerPlaybackState(), updateNextToWatch(), observeTrailerAutoplaySettings(), observeLibraryState(), +12
-- `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
+- `MetaDetailsViewModelRelated.kt`: loadMoreLikeThisAsync(), loadTmdbReviews(), shouldLoadMoreLikeThis(), shouldLoadTraktMoreLikeThis(), shouldLoadSimklMoreLikeThis(), loadCollectionAsync()
 - `MetaDetailsViewModelTrailer.kt`: applyTrailerHandoff(), withHandoffTrailer(), fetchTrailerUrl(), startIdleTimer(), handlePlayButtonFocused(), handleUserInteraction(), handleLifecyclePause(), handleTrailerButtonClick(), handleTrailerEnded(), handleTrailerBackPress(), +5
 - `MetaDetailsViewModelWatched.kt`: toggleMovieWatched(), toggleSeriesWatched(), toggleEpisodeWatched(), markEpisodeRewatched(), unmarkEpisodeRewatched(), markSeasonWatched(), markSeasonUnwatched(), markPreviousEpisodesWatched(), markPreviousSeasonsWatched(), resolveFallbackVideoId(), +6
 - `PlaybackOrder.kt`: PlaybackOrders, PlaybackOrderMenu(), seasonsOf(), observePlaybackOrders(), choosePlaybackOrder()
@@ -1619,6 +1620,7 @@ shared helpers: `docs/HELPERS.md`.
 ## app/src/test/java/com/nuvio/tv/ui/screens/detail
 
 - `PlaybackOrderButtonTest.kt`: PlaybackOrderButtonTest
+- `ShowProgressTest.kt`: ShowProgressTest
 
 ## app/src/test/java/com/nuvio/tv/ui/screens/discover
 
@@ -2701,7 +2703,7 @@ shared helpers: `docs/HELPERS.md`.
 - `SeriesGraphApi.kt`: SeriesGraphEpisodeRatingDto, SeriesGraphSeasonRatingsDto, SeriesGraphApi
 - `SkipIntroApi.kt`: IntroDbApi, IntroDbSegmentsResponse, IntroDbSegment, AniSkipApi, AniSkipResponse, AniSkipResult, AniSkipInterval, AnimeSkipApi, AnimeSkipRequest, AnimeSkipResponse, +5
 - `SupportersApi.kt`: SupportersApi
-- `TmdbApi.kt`: TmdbApi, TmdbTvSearchResponse, TmdbTvSearchResult, TmdbMovieNamesResponse, TmdbTvNamesResponse, TmdbTranslationsResponse, TmdbTranslation, TmdbTranslationData, TmdbAlternativeTitlesResponse, TmdbAlternativeTitle, +57
+- `TmdbApi.kt`: TmdbApi, TmdbTvSearchResponse, TmdbTvSearchResult, TmdbMovieNamesResponse, TmdbTvNamesResponse, TmdbTranslationsResponse, TmdbTranslation, TmdbTranslationData, TmdbAlternativeTitlesResponse, TmdbAlternativeTitle, +60
 - `TorboxApi.kt`: TorboxApi
 - `TrailerApi.kt`: TrailerApi, TrailerResponse
 - `TraktApi.kt`: TraktApi

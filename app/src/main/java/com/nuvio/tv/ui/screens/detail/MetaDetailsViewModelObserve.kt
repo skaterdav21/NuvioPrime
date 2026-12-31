@@ -127,6 +127,8 @@ internal fun MetaDetailsViewModel.observeTraktCommentsAvailability() {
 
                 if (shouldShow && meta != null) {
                     loadComments(meta)
+                } else if (meta != null) {
+                    loadTmdbReviews(meta)
                 }
             }
     }
@@ -460,6 +462,9 @@ internal fun MetaDetailsViewModel.observeBlurUnwatchedEpisodes() {
     }
 }
 internal fun MetaDetailsViewModel.observeSeasonPostersEnabled() {
+    viewModelScope.launch {
+        layoutPreferenceDataStore.detailSectionsStacked.distinctUntilChanged().collectLatest { on -> _uiState.update { it.copy(stackedSections = on) } }
+    }
     viewModelScope.launch {
         layoutPreferenceDataStore.detailSeasonPostersEnabled
             .distinctUntilChanged()

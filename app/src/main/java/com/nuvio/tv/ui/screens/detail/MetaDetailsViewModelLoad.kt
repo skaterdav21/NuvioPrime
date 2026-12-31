@@ -277,6 +277,8 @@ internal fun MetaDetailsViewModel.applyMeta(
 
     if (traktCommentsEnabled && traktAuthenticated && supportsComments(meta)) {
         loadComments(meta)
+    } else {
+        loadTmdbReviews(meta)
     }
 }
 internal suspend fun MetaDetailsViewModel.applyMetaWithEnrichment(meta: Meta) {

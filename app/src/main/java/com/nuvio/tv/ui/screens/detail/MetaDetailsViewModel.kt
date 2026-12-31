@@ -135,6 +135,8 @@ class MetaDetailsViewModel @Inject constructor(
     internal var idleTimerJob: Job? = null
     internal var trailerFetchJob: Job? = null
     internal var moreLikeThisJob: Job? = null
+    internal var similarJob: Job? = null
+    internal var tmdbReviewsJob: Job? = null
     internal var collectionJob: Job? = null
 
     val lastFocusedEpisodeIdBySeason = mutableMapOf<Int, String>()

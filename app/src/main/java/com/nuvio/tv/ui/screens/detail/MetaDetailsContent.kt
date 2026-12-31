@@ -30,6 +30,7 @@ import androidx.compose.foundation.gestures.BringIntoViewSpec
 import androidx.compose.foundation.gestures.LocalBringIntoViewSpec
 import androidx.compose.foundation.gestures.animateScrollBy
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.fillMaxSize
@@ -148,6 +149,10 @@ internal fun MetaDetailsContent(
     isMovieWatchedPending: Boolean,
     moreLikeThis: List<MetaPreview>,
     moreLikeThisSource: MoreLikeThisSource?,
+    /** Every section as a row of its own, one under another, in place of tabs. */
+    stacked: Boolean = false,
+    similarFound: List<MetaPreview> = emptyList(),
+    commentsFromTmdb: Boolean = false,
     posterCardCornerRadiusDp: Int = 12,
     collection: List<MetaPreview>,
     collectionName: String?,
@@ -267,6 +272,7 @@ internal fun MetaDetailsContent(
         ) 1 else 0
     )
     val castRowListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
+    val similarListState = rememberLazyListState()
     val moreLikeThisListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val trailerListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
     val collectionListState = rememberLazyListState(prefetchStrategy = nestedPrefetchStrategy)
@@ -929,6 +935,8 @@ internal fun MetaDetailsContent(
     }
     val hasCastSection = directorWriterMembers.isNotEmpty() || normalCastMembers.isNotEmpty()
     val hasMoreLikeThisSection = moreLikeThis.isNotEmpty()
+    // What Recommended shows already isn't shown again.
+    val similar = remember(similarFound, moreLikeThis) { similarFound.filterNot { found -> moreLikeThis.any { it.id == found.id || it.name == found.name } } }
     val hasTrailerSection = remember(meta.trailers) { meta.trailers.any { it.playbackKey != null } }
     val showEpisodeImdbRatings = detailImdbRatingsVisibility.showEpisodeRatings
     val visibleEpisodeImdbRatings = remember(
@@ -1020,15 +1028,25 @@ internal fun MetaDetailsContent(
         }
     }
     val availablePeopleTabs = remember(peopleTabItems) { peopleTabItems.map { it.tab } }
-    val shouldSplitCollection = peopleTabItems.size > 3 && peopleTabItems.any { it.tab == PeopleSectionTab.COLLECTION }
-    val visiblePeopleTabItems = if (shouldSplitCollection) peopleTabItems.filterNot { it.tab == PeopleSectionTab.COLLECTION } else peopleTabItems
+    val shouldSplitCollection = if (stacked) collection.isNotEmpty() else peopleTabItems.size > 3 && peopleTabItems.any { it.tab == PeopleSectionTab.COLLECTION }
+    val visiblePeopleTabItems = if (stacked) peopleTabItems.filter { it.tab == PeopleSectionTab.CAST } else if (shouldSplitCollection) peopleTabItems.filterNot { it.tab == PeopleSectionTab.COLLECTION } else peopleTabItems
     val hasVisiblePeopleSection = visiblePeopleTabItems.isNotEmpty()
     val hasVisiblePeopleTabs = visiblePeopleTabItems.size > 1
+    val showWatched = remember(meta, watchedEpisodes, episodeProgressMap) {
+        if (!stacked || !isTvShow) null
+        else showProgress(meta.watchableEpisodes(), meta.runtime?.filter(Char::isDigit)?.toIntOrNull()) { video ->
+            val key = (video.season ?: 0) to (video.episode ?: 0)
+            key in watchedEpisodes || episodeProgressMap[key]?.isCompleted() == true
+        }
+    }
+    val stackedRowsAbove = if (!stacked) 0
+        else listOf(showWatched != null, hasRatingsSection, hasMoreLikeThisSection, similar.isNotEmpty(), hasTrailerSection, collection.isNotEmpty()).count { it }
     val commentsItemIndex = remember(
         isSeries,
         seasons,
         hasVisiblePeopleSection,
-        hasVisiblePeopleTabs
+        hasVisiblePeopleTabs,
+        stackedRowsAbove
     ) {
         var index = 1
         if (isSeries && seasons.isNotEmpty()) {
@@ -1038,7 +1056,7 @@ internal fun MetaDetailsContent(
             if (hasVisiblePeopleTabs) index += 1
             index += 1
         }
-        index
+        index + stackedRowsAbove
     }
     val initialPeopleTab = when {
         availablePeopleTabs.contains(PeopleSectionTab.CAST) -> PeopleSectionTab.CAST
@@ -1121,11 +1139,13 @@ internal fun MetaDetailsContent(
             castTabFocusRequester
         }
     val episodesDownFocusRequester = when {
+        stacked -> null // To whatever row is next
         hasVisiblePeopleTabs -> activePeopleTabFocusRequester
         activePeopleTab == PeopleSectionTab.RATINGS -> ratingsContentFocusRequester
         else -> null
     }
     val commentsUpFocusRequester = when {
+        stacked -> null
         shouldSplitCollection && collection.isNotEmpty() -> collectionSectionFocusRequester
         hasVisiblePeopleSection -> when (activePeopleTab) {
             PeopleSectionTab.CAST -> castSectionFocusRequester
@@ -1137,7 +1157,7 @@ internal fun MetaDetailsContent(
         isSeries -> seasonDownFocusRequester ?: heroPlayFocusRequester
         else -> heroPlayFocusRequester
     }
-    val canToggleEpisodeComments = isSeries && episodesForSeason.isNotEmpty()
+    val canToggleEpisodeComments = isSeries && episodesForSeason.isNotEmpty() && !commentsFromTmdb
     val commentsSelectedModeFocusRequester =
         if (commentsMode == CommentsMode.EPISODE) commentsEpisodeModeFocusRequester else commentsTitleModeFocusRequester
 
@@ -1225,6 +1245,84 @@ internal fun MetaDetailsContent(
             }
             Unit
         }
+    }
+
+    val facts = if (stacked) detailFacts(meta, isTvShow) else emptyList()
+    // Drawn in the tabs, or each as a row of its own when the sections are [stacked].
+    val moreLikeRestoreId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) pendingRestoreMoreLikeItemId else null
+    val moreLikeThisRow: @Composable () -> Unit = {
+        MoreLikeThisSection(
+            items = moreLikeThis,
+            listState = moreLikeThisListState,
+            sourceLabel = moreLikeThisSourceLabel,
+            posterCardCornerRadius = posterCardCornerRadiusDp.dp,
+            upFocusRequester = if (hasVisiblePeopleTabs) moreLikeTabFocusRequester else if (stacked) null else seasonDownFocusRequester ?: heroPlayFocusRequester,
+            downFocusRequester = if (!stacked && shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+            sectionFocusRequester = moreLikeSectionFocusRequester,
+            restoreItemId = moreLikeRestoreId?.takeIf { id -> moreLikeThis.any { it.id == id } },
+            restoreFocusToken = if (pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) restoreFocusToken else 0,
+            blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.MORE_LIKE_THIS,
+            lastFocusedItemId = { lastFocusedMoreLikeItemId },
+            onLastFocusedItemIdChange = { lastFocusedMoreLikeItemId = it },
+            onRestoreFocusHandled = {
+                clearPendingRestore()
+            },
+            isItemWatched = { item -> relatedWatchedStatus["${item.id}|${item.apiType}"] == true },
+            onItemFocused = {
+                restorePinnedDetailPageIfNudge()
+            },
+            onItemClick = { item ->
+                markMoreLikeThisRestore(item.id)
+                onNavigateToDetail(item.id, item.apiType, null)
+            },
+            windowResetKey = meta.id,
+            onItemLongPress = { item ->
+                onPosterLongPress(item)
+            }
+        )
+    }
+    val trailersRow: @Composable () -> Unit = {
+        TrailerSection(
+            trailers = meta.trailers,
+            fallbackThumbnail = meta.backdropUrl,
+            listState = trailerListState,
+            posterCardCornerRadius = posterCardCornerRadiusDp.dp,
+            upFocusRequester = if (hasVisiblePeopleTabs) trailerTabFocusRequester else if (stacked) null else seasonDownFocusRequester ?: heroPlayFocusRequester,
+            downFocusRequester = when {
+                stacked -> null
+                shouldSplitCollection && collection.isNotEmpty() -> collectionSectionFocusRequester
+                shouldShowCommentsSection && canToggleEpisodeComments -> commentsSelectedModeFocusRequester
+                else -> null
+            },
+            sectionFocusRequester = trailerSectionFocusRequester,
+            restoreTrailerId = if (restoreSharedTrailerFocusToken > 0) selectedSharedTrailer?.playbackKey else null,
+            restoreFocusToken = restoreSharedTrailerFocusToken,
+            lastFocusedTrailerId = { lastFocusedTrailerId },
+            onLastFocusedTrailerIdChange = { lastFocusedTrailerId = it },
+            onRestoreFocusHandled = onSharedTrailerFocusRestored,
+            windowResetKey = meta.id,
+            onTrailerClick = { trailer ->
+                onSharedTrailerSelected(trailer)
+            }
+        )
+    }
+    val ratingsRow: @Composable (Modifier) -> Unit = { rowModifier ->
+        EpisodeRatingsSection(
+            episodes = meta.videos,
+            ratings = visibleEpisodeImdbRatings,
+            isLoading = isEpisodeRatingsLoading,
+            error = episodeRatingsError,
+            title = if (hasVisiblePeopleTabs) "" else strTabRatings,
+            upFocusRequester = if (stacked) null else if (hasVisiblePeopleTabs) {
+                ratingsTabFocusRequester
+            } else {
+                seasonDownFocusRequester ?: heroPlayFocusRequester
+            },
+            downFocusRequester = if (!stacked && shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+            firstItemFocusRequester = ratingsContentFocusRequester,
+            ratingsGridFocusRequester = ratingsGridFocusRequester,
+            modifier = rowModifier
+        )
     }
 
     LaunchedEffect(commentsEntryFocusToken, shouldShowCommentsSection, commentsItemIndex) {
@@ -1546,6 +1644,9 @@ internal fun MetaDetailsContent(
                                     PeopleSectionTab.COLLECTION -> collectionSectionFocusRequester
                                     PeopleSectionTab.RATINGS -> ratingsContentFocusRequester
                                 }
+                                name == "ratings_row" -> ratingsContentFocusRequester
+                                name == "recommended_row" -> moreLikeSectionFocusRequester
+                                name == "trailers_row" -> trailerSectionFocusRequester
                                 name == "collection_section" -> collectionSectionFocusRequester
                                 name == "trakt_comments" -> when {
                                     comments.isNotEmpty() -> commentsRowEntryFocusRequester
@@ -1876,6 +1977,17 @@ internal fun MetaDetailsContent(
             }
         }
 
+        if (showWatched != null) item(key = "show_progress", contentType = "horizontal_row") {
+            ShowProgressSection(showWatched, selectedSeason) { season ->
+                onSeasonSelected(season)
+                coroutineScope.launch {
+                    scrollToEpisodeRow()
+                    repeat(2) { withFrameNanos { } }
+                    runCatching { selectedSeasonFocusRequester.requestFocus() }
+                }
+            }
+        }
+
         // Cast / More like this section
         if (hasVisiblePeopleSection) {
                 if (hasVisiblePeopleTabs) {
@@ -1927,8 +2039,8 @@ internal fun MetaDetailsContent(
                                     listState = castRowListState,
                                     title = if (hasVisiblePeopleTabs) "" else strTabCast,
                                     leadingCast = directorWriterMembers,
-                                    upFocusRequester = if (hasVisiblePeopleTabs) castTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
+                                    upFocusRequester = if (hasVisiblePeopleTabs) castTabFocusRequester else if (showWatched != null) null else seasonDownFocusRequester ?: heroPlayFocusRequester,
+                                    downFocusRequester = if (!stacked && shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
                                     sectionFocusRequester = castSectionFocusRequester,
                                     restorePersonId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.CAST_MEMBER) pendingRestoreCastPersonId else null,
                                     restoreFocusToken = if (pendingRestoreType == RestoreTarget.CAST_MEMBER) restoreFocusToken else 0,
@@ -1955,63 +2067,10 @@ internal fun MetaDetailsContent(
                                 )
                             }
 
-                            PeopleSectionTab.MORE_LIKE_THIS -> {
-                                MoreLikeThisSection(
-                                    items = moreLikeThis,
-                                    listState = moreLikeThisListState,
-                                    sourceLabel = moreLikeThisSourceLabel,
-                                    posterCardCornerRadius = posterCardCornerRadiusDp.dp,
-                                    upFocusRequester = if (hasVisiblePeopleTabs) moreLikeTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
-                                    sectionFocusRequester = moreLikeSectionFocusRequester,
-                                    restoreItemId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) pendingRestoreMoreLikeItemId else null,
-                                    restoreFocusToken = if (pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) restoreFocusToken else 0,
-                                    blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.MORE_LIKE_THIS,
-                                    lastFocusedItemId = { lastFocusedMoreLikeItemId },
-                                    onLastFocusedItemIdChange = { lastFocusedMoreLikeItemId = it },
-                                    onRestoreFocusHandled = {
-                                        clearPendingRestore()
-                                    },
-                                    isItemWatched = { item -> relatedWatchedStatus["${item.id}|${item.apiType}"] == true },
-                                    onItemFocused = {
-                                        restorePinnedDetailPageIfNudge()
-                                    },
-                                    onItemClick = { item ->
-                                        markMoreLikeThisRestore(item.id)
-                                        onNavigateToDetail(item.id, item.apiType, null)
-                                    },
-                                    windowResetKey = meta.id,
-                                    onItemLongPress = { item ->
-                                        onPosterLongPress(item)
-                                    }
-                                )
-                            }
+                            PeopleSectionTab.MORE_LIKE_THIS -> moreLikeThisRow()
 
-                            PeopleSectionTab.TRAILER -> {
-                                TrailerSection(
-                                    trailers = meta.trailers,
-                                    fallbackThumbnail = meta.backdropUrl,
-                                    listState = trailerListState,
-                                    posterCardCornerRadius = posterCardCornerRadiusDp.dp,
-                                    upFocusRequester = if (hasVisiblePeopleTabs) trailerTabFocusRequester else seasonDownFocusRequester ?: heroPlayFocusRequester,
-                                    downFocusRequester = when {
-                                        shouldSplitCollection && collection.isNotEmpty() -> collectionSectionFocusRequester
-                                        shouldShowCommentsSection && canToggleEpisodeComments -> commentsSelectedModeFocusRequester
-                                        else -> null
-                                    },
-                                    sectionFocusRequester = trailerSectionFocusRequester,
-                                    restoreTrailerId = if (restoreSharedTrailerFocusToken > 0) selectedSharedTrailer?.playbackKey else null,
-                                    restoreFocusToken = restoreSharedTrailerFocusToken,
-                                    lastFocusedTrailerId = { lastFocusedTrailerId },
-                                    onLastFocusedTrailerIdChange = { lastFocusedTrailerId = it },
-                                    onRestoreFocusHandled = onSharedTrailerFocusRestored,
-                                    windowResetKey = meta.id,
-                                    onTrailerClick = { trailer ->
-                                        onSharedTrailerSelected(trailer)
-                                    }
-                                )
-                            }
-                            
+                            PeopleSectionTab.TRAILER -> trailersRow()
+
                             PeopleSectionTab.COLLECTION -> {
                                 CollectionSection(
                                     items = collection,
@@ -2043,29 +2102,41 @@ internal fun MetaDetailsContent(
                                 )
                             }
 
-                            PeopleSectionTab.RATINGS -> {
-                                EpisodeRatingsSection(
-                                    episodes = meta.videos,
-                                    ratings = visibleEpisodeImdbRatings,
-                                    isLoading = isEpisodeRatingsLoading,
-                                    error = episodeRatingsError,
-                                    title = if (hasVisiblePeopleTabs) "" else strTabRatings,
-                                    upFocusRequester = if (hasVisiblePeopleTabs) {
-                                        ratingsTabFocusRequester
-                                    } else {
-                                        seasonDownFocusRequester ?: heroPlayFocusRequester
-                                    },
-                                    downFocusRequester = if (shouldShowCommentsSection && canToggleEpisodeComments) commentsSelectedModeFocusRequester else null,
-                                    firstItemFocusRequester = ratingsContentFocusRequester,
-                                    ratingsGridFocusRequester = ratingsGridFocusRequester,
-                                    modifier = Modifier.heightIn(min = if (!hasItemsBelow) castSectionHeight else NuvioTheme.spacing.none)
-                                )
-                            }
+                            PeopleSectionTab.RATINGS -> ratingsRow(Modifier.heightIn(min = if (!hasItemsBelow) castSectionHeight else NuvioTheme.spacing.none))
                         }
                     }
                 }
             }
             
+            if (stacked) {
+                if (hasRatingsSection) item(key = "ratings_row", contentType = "horizontal_row") { ratingsRow(Modifier) }
+                if (hasMoreLikeThisSection) item(key = "recommended_row", contentType = "horizontal_row") {
+                    Column { DetailRowTitle(stringResource(R.string.detail_recommended_title)); moreLikeThisRow() }
+                }
+                if (similar.isNotEmpty()) item(key = "similar_row", contentType = "horizontal_row") {
+                    Column {
+                        DetailRowTitle(stringResource(R.string.detail_similar_title))
+                        MoreLikeThisSection(
+                            items = similar,
+                            listState = similarListState,
+                            posterCardCornerRadius = posterCardCornerRadiusDp.dp,
+                            restoreItemId = moreLikeRestoreId?.takeIf { id -> similar.any { it.id == id } },
+                            restoreFocusToken = if (pendingRestoreType == RestoreTarget.MORE_LIKE_THIS) restoreFocusToken else 0,
+                            blockDefaultRestore = pendingRestoreType != null && pendingRestoreType != RestoreTarget.MORE_LIKE_THIS,
+                            onRestoreFocusHandled = { clearPendingRestore() },
+                            isItemWatched = { item -> relatedWatchedStatus["${item.id}|${item.apiType}"] == true },
+                            onItemFocused = { restorePinnedDetailPageIfNudge() },
+                            onItemClick = { item -> markMoreLikeThisRestore(item.id); onNavigateToDetail(item.id, item.apiType, null) },
+                            windowResetKey = meta.id,
+                            onItemLongPress = { item -> onPosterLongPress(item) }
+                        )
+                    }
+                }
+                if (hasTrailerSection) item(key = "trailers_row", contentType = "horizontal_row") {
+                    Column { DetailRowTitle(strTabTrailer); trailersRow() }
+                }
+            }
+
             // Collection as separate section when there are too many tabs
             if (shouldSplitCollection && collection.isNotEmpty()) {
                 item(key = "collection_section", contentType = "horizontal_row") {
@@ -2074,7 +2145,7 @@ internal fun MetaDetailsContent(
                         listState = collectionListState,
                         title = collectionName ?: strTabCollection,
                         posterCardCornerRadius = posterCardCornerRadiusDp.dp,
-                        upFocusRequester = if (hasVisiblePeopleSection) {
+                        upFocusRequester = if (stacked) null else if (hasVisiblePeopleSection) {
                             when (activePeopleTab) {
                                 PeopleSectionTab.CAST -> castSectionFocusRequester
                                 PeopleSectionTab.MORE_LIKE_THIS -> moreLikeSectionFocusRequester
@@ -2114,6 +2185,7 @@ internal fun MetaDetailsContent(
                 item(key = "trakt_comments", contentType = "horizontal_row") {
                     CommentsSection(
                         comments = comments,
+                        fromTmdb = commentsFromTmdb,
                         commentsMode = commentsMode,
                         canToggleEpisodeComments = canToggleEpisodeComments,
                         titleModeFocusRequester = commentsTitleModeFocusRequester,
@@ -2144,126 +2216,34 @@ internal fun MetaDetailsContent(
                 }
             }
 
-            if (isTvShow) {
-                if (meta.networks.isNotEmpty()) {
-                    item(key = "networks", contentType = "horizontal_row") {
-                        CompanyLogosSection(
-                            title = stringResource(R.string.detail_section_network),
-                            companies = meta.networks,
-                            listState = networkLogosListState,
-                            restoreCompanyId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) pendingRestoreCompanyId else null,
-                            restoreFocusToken = if (pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) restoreFocusToken else 0,
-                            lastFocusedCompanyId = { lastFocusedNetworkCompanyId },
-                            onLastFocusedCompanyIdChange = { lastFocusedNetworkCompanyId = it },
-                            onRestoreFocusHandled = { clearPendingRestore() },
-                            onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = if (shouldShowCommentsSection) {
-                                commentsRowEntryFocusRequester
-                            } else {
-                                commentsUpFocusRequester
-                            },
-                            sectionFocusRequester = networkSectionFocusRequester,
-                            allowPageScroll = ::allowCompanyPageScroll,
-                            windowResetKey = meta.id,
-                            onCompanyClick = { company ->
-                                company.tmdbId?.let { entityId ->
-                                    markCompanyRestore(entityId)
-                                    onNavigateToTmdbEntityBrowse("network", entityId, company.name, meta.apiType)
-                                }
+            // A show's network comes first, a film's studios.
+            listOf(isTvShow, !isTvShow).filter { network -> (if (network) meta.networks else meta.productionCompanies).isNotEmpty() }.forEachIndexed { place, network ->
+                item(key = if (network) "networks" else "production", contentType = "horizontal_row") {
+                    CompanyLogosSection(
+                        title = stringResource(if (network) R.string.detail_section_network else R.string.detail_section_production),
+                        companies = if (network) meta.networks else meta.productionCompanies,
+                        listState = if (network) networkLogosListState else productionLogosListState,
+                        restoreCompanyId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) pendingRestoreCompanyId else null,
+                        restoreFocusToken = if (pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) restoreFocusToken else 0,
+                        lastFocusedCompanyId = { if (network) lastFocusedNetworkCompanyId else lastFocusedProductionCompanyId },
+                        onLastFocusedCompanyIdChange = { if (network) lastFocusedNetworkCompanyId = it else lastFocusedProductionCompanyId = it },
+                        onRestoreFocusHandled = { clearPendingRestore() },
+                        onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
+                        upFocusRequester = if (place > 0) null else if (shouldShowCommentsSection) commentsRowEntryFocusRequester else commentsUpFocusRequester,
+                        sectionFocusRequester = if (network) networkSectionFocusRequester else productionSectionFocusRequester,
+                        allowPageScroll = ::allowCompanyPageScroll,
+                        windowResetKey = meta.id,
+                        onCompanyClick = { company ->
+                            company.tmdbId?.let { entityId ->
+                                markCompanyRestore(entityId)
+                                onNavigateToTmdbEntityBrowse(if (network) "network" else "company", entityId, company.name, meta.apiType)
                             }
-                        )
-                    }
+                        }
+                    )
                 }
-
-                if (meta.productionCompanies.isNotEmpty()) {
-                    item(key = "production", contentType = "horizontal_row") {
-                        CompanyLogosSection(
-                            title = stringResource(R.string.detail_section_production),
-                            companies = meta.productionCompanies,
-                            listState = productionLogosListState,
-                            restoreCompanyId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) pendingRestoreCompanyId else null,
-                            restoreFocusToken = if (pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) restoreFocusToken else 0,
-                            lastFocusedCompanyId = { lastFocusedProductionCompanyId },
-                            onLastFocusedCompanyIdChange = { lastFocusedProductionCompanyId = it },
-                            onRestoreFocusHandled = { clearPendingRestore() },
-                            onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = when {
-                                shouldShowCommentsSection && meta.networks.isEmpty() -> commentsRowEntryFocusRequester
-                                meta.networks.isEmpty() -> commentsUpFocusRequester
-                                else -> null
-                            },
-                            sectionFocusRequester = productionSectionFocusRequester,
-                            allowPageScroll = ::allowCompanyPageScroll,
-                            windowResetKey = meta.id,
-                            onCompanyClick = { company ->
-                                company.tmdbId?.let { entityId ->
-                                    markCompanyRestore(entityId)
-                                    onNavigateToTmdbEntityBrowse("company", entityId, company.name, meta.apiType)
-                                }
-                            }
-                        )
-                    }
-                }
-            } else {
-                if (meta.productionCompanies.isNotEmpty()) {
-                    item(key = "production", contentType = "horizontal_row") {
-                        CompanyLogosSection(
-                            title = stringResource(R.string.detail_section_production),
-                            companies = meta.productionCompanies,
-                            listState = productionLogosListState,
-                            restoreCompanyId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) pendingRestoreCompanyId else null,
-                            restoreFocusToken = if (pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) restoreFocusToken else 0,
-                            lastFocusedCompanyId = { lastFocusedProductionCompanyId },
-                            onLastFocusedCompanyIdChange = { lastFocusedProductionCompanyId = it },
-                            onRestoreFocusHandled = { clearPendingRestore() },
-                            onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = if (shouldShowCommentsSection) {
-                                commentsRowEntryFocusRequester
-                            } else {
-                                commentsUpFocusRequester
-                            },
-                            sectionFocusRequester = productionSectionFocusRequester,
-                            allowPageScroll = ::allowCompanyPageScroll,
-                            windowResetKey = meta.id,
-                            onCompanyClick = { company ->
-                                company.tmdbId?.let { entityId ->
-                                    markCompanyRestore(entityId)
-                                    onNavigateToTmdbEntityBrowse("company", entityId, company.name, meta.apiType)
-                                }
-                            }
-                        )
-                    }
-                }
-
-                if (meta.networks.isNotEmpty()) {
-                    item(key = "networks", contentType = "horizontal_row") {
-                        CompanyLogosSection(
-                            title = stringResource(R.string.detail_section_network),
-                            companies = meta.networks,
-                            listState = networkLogosListState,
-                            restoreCompanyId = if (!childOverlayVisible && pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) pendingRestoreCompanyId else null,
-                            restoreFocusToken = if (pendingRestoreType == RestoreTarget.COMPANY_OR_NETWORK) restoreFocusToken else 0,
-                            lastFocusedCompanyId = { lastFocusedNetworkCompanyId },
-                            onLastFocusedCompanyIdChange = { lastFocusedNetworkCompanyId = it },
-                            onRestoreFocusHandled = { clearPendingRestore() },
-                            onCompanyFocused = { overflow -> onCompanyRowFocused(overflow) },
-                            upFocusRequester = when {
-                                shouldShowCommentsSection && meta.productionCompanies.isEmpty() -> commentsRowEntryFocusRequester
-                                meta.productionCompanies.isEmpty() -> commentsUpFocusRequester
-                                else -> null
-                            },
-                            sectionFocusRequester = networkSectionFocusRequester,
-                            allowPageScroll = ::allowCompanyPageScroll,
-                            windowResetKey = meta.id,
-                            onCompanyClick = { company ->
-                                company.tmdbId?.let { entityId ->
-                                    markCompanyRestore(entityId)
-                                    onNavigateToTmdbEntityBrowse("network", entityId, company.name, meta.apiType)
-                                }
-                            }
-                        )
-                    }
-                }
+            }
+            if (stacked && facts.isNotEmpty()) item(key = "details", contentType = "details") {
+                DetailFactsSection(facts) { showSynopsisOverlay = true }
             }
         }
         }

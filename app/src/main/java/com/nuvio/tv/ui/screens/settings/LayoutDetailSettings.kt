@@ -25,6 +25,12 @@ internal fun LayoutDetailPageSection(
     var showOverlayStyleDialog by rememberSaveable { mutableStateOf(false) }
     var showRatingsDialog by rememberSaveable { mutableStateOf(false) }
 
+    SettingsToggleRow(
+        title = stringResource(R.string.layout_detail_stacked),
+        subtitle = stringResource(R.string.layout_detail_stacked_sub),
+        checked = uiState.detailSectionsStacked,
+        onToggle = { onEvent(LayoutSettingsEvent.SetDetailSectionsStacked(!uiState.detailSectionsStacked)) }
+    )
     SettingsSectionLabel(text = stringResource(R.string.layout_detail_group_episodes))
     SettingsActionRow(
         title = stringResource(R.string.layout_episode_options_overlay),

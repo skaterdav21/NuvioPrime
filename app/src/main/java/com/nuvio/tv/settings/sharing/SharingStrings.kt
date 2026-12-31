@@ -106,6 +106,7 @@ internal object SharingStrings {
         "profile:layout_settings/custom_poster_enabled_screens" to R.string.sharing_f_profile_layout_settings_custom_poster_enabled_screens,
         "profile:layout_settings/custom_poster_url_pattern" to R.string.sharing_f_profile_layout_settings_custom_poster_url_pattern,
         "profile:layout_settings/detail_season_posters_enabled" to R.string.sharing_f_profile_layout_settings_detail_season_posters_enabled,
+        "profile:layout_settings/detail_sections_stacked" to R.string.sharing_f_profile_layout_settings_detail_sections_stacked,
         "profile:layout_settings/focused_poster_backdrop_expand_delay_seconds" to R.string.sharing_f_profile_layout_settings_focused_poster_backdrop_expand_delay_seconds,
         "profile:layout_settings/focused_poster_backdrop_expand_enabled" to R.string.sharing_f_profile_layout_settings_focused_poster_backdrop_expand_enabled,
         "profile:layout_settings/focused_poster_backdrop_trailer_enabled" to R.string.sharing_f_profile_layout_settings_focused_poster_backdrop_trailer_enabled,

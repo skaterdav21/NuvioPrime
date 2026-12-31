@@ -136,6 +136,22 @@ interface TmdbApi {
         @Query("page") page: Int = 1
     ): Response<TmdbRecommendationsResponse>
 
+    /** [type]: "movie" or "tv". */
+    @GET("{type}/{id}/similar")
+    suspend fun getSimilar(
+        @Path("type") type: String,
+        @Path("id") id: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null
+    ): Response<TmdbRecommendationsResponse>
+
+    @GET("{type}/{id}/reviews")
+    suspend fun getReviews(
+        @Path("type") type: String,
+        @Path("id") id: Int,
+        @Query("api_key") apiKey: String
+    ): Response<TmdbReviewsResponse>
+
     @GET("collection/{collection_id}")
     suspend fun getCollectionDetails(
         @Path("collection_id") collectionId: Int,
@@ -773,6 +789,25 @@ data class TmdbGroupedEpisode(
     @Json(name = "name") val name: String? = null,
     @Json(name = "air_date") val airDate: String? = null,
     @Json(name = "order") val order: Int? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbReviewsResponse(
+    @Json(name = "results") val results: List<TmdbReview>? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbReview(
+    @Json(name = "id") val id: String,
+    @Json(name = "author") val author: String? = null,
+    @Json(name = "content") val content: String? = null,
+    @Json(name = "created_at") val createdAt: String? = null,
+    @Json(name = "author_details") val details: TmdbReviewAuthor? = null
+)
+
+@JsonClass(generateAdapter = true)
+data class TmdbReviewAuthor(
+    @Json(name = "rating") val rating: Double? = null
 )
 
 @JsonClass(generateAdapter = true)

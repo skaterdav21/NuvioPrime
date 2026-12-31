@@ -45,6 +45,7 @@ internal fun MetaDetailsViewModel.loadComments(meta: Meta, forceRefresh: Boolean
                     commentsCurrentPage = 0,
                     commentsPageCount = 0,
                     isCommentsLoading = true,
+                    commentsFromTmdb = false,
                     isCommentsLoadingMore = false,
                     commentsError = null,
                     shouldShowCommentsSection = true,

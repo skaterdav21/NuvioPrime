@@ -64,4 +64,37 @@
     <string name="layout_top_menu">Menu Across the Top</string>
     <string name="layout_top_menu_sub">Shows the menu in a row at the top of Home instead of down the side. Up from the top of a page, or Back, opens it anywhere.</string>
     <string name="sharing_f_profile_layout_settings_top_menu_enabled">@string/layout_top_menu</string>
+
+    <!-- A title's page -->
+    <string name="layout_detail_stacked">All Sections on One Page</string>
+    <string name="layout_detail_stacked_sub">Your progress, cast, ratings, recommended, similar, trailers, reviews, networks and details one under another, instead of behind tabs</string>
+    <string name="sharing_f_profile_layout_settings_detail_sections_stacked">@string/layout_detail_stacked</string>
+    <string name="detail_progress_title">Your Progress</string>
+    <plurals name="detail_progress_watched">
+        <item quantity="one">%1$d of %2$d episode watched</item>
+        <item quantity="other">%1$d of %2$d episodes watched</item>
+    </plurals>
+    <string name="detail_progress_percent">%1$d%%</string>
+    <string name="detail_progress_left">%1$s left</string>
+    <string name="detail_progress_done">All caught up</string>
+    <string name="detail_progress_season">%1$d of %2$d</string>
+    <string name="detail_recommended_title">Recommended</string>
+    <string name="detail_similar_title">Similar</string>
+    <string name="detail_reviews_title">Reviews</string>
+    <string name="detail_reviews_subtitle_tmdb">From TMDB</string>
+    <string name="detail_facts_title">Details</string>
+    <string name="detail_fact_status">Status</string>
+    <string name="detail_fact_first_aired">First aired</string>
+    <string name="detail_fact_released">Released</string>
+    <string name="detail_fact_runtime">Runtime</string>
+    <string name="detail_fact_seasons">Seasons</string>
+    <string name="detail_fact_episodes">Episodes</string>
+    <string name="detail_fact_age_rating">Rated</string>
+    <string name="detail_fact_imdb">IMDb</string>
+    <string name="detail_fact_genres">Genres</string>
+    <string name="detail_fact_director">Director</string>
+    <string name="detail_fact_writers">Writers</string>
+    <string name="detail_fact_country">Country</string>
+    <string name="detail_fact_language">Language</string>
+    <string name="detail_fact_awards">Awards</string>
 </resources>

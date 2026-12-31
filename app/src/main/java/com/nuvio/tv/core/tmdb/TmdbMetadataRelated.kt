@@ -81,15 +81,34 @@ suspend fun TmdbMetadataService.fetchEpisodeEnrichment(
         episodeInFlight.remove(cacheKey, requestDeferred)
     }
 }
+/** What people wrote about a title on TMDB, the longest-standing first, as the page's comments show them. */
+suspend fun TmdbMetadataService.fetchReviews(tmdbId: String, contentType: ContentType): List<com.nuvio.tv.domain.model.TraktCommentReview> = withContext(ioDispatcher) {
+    val id = tmdbId.toIntOrNull() ?: return@withContext emptyList()
+    val type = if (contentType == ContentType.SERIES || contentType == ContentType.TV) "tv" else "movie"
+    tmdbApi.getReviews(type, id, TMDB_API_KEY).body()?.results.orEmpty().mapNotNull { review ->
+        val text = review.content?.trim()?.takeIf { it.isNotEmpty() } ?: return@mapNotNull null
+        com.nuvio.tv.domain.model.TraktCommentReview(
+            id = review.id.hashCode().toLong(),
+            authorDisplayName = review.author.orEmpty(),
+            comment = text,
+            review = true,
+            rating = review.details?.rating?.toInt(),
+            createdAt = review.createdAt
+        )
+    }.distinctBy { it.id }
+}
+
 suspend fun TmdbMetadataService.fetchMoreLikeThis(
     tmdbId: String,
     contentType: ContentType,
     language: String = "en",
-    maxItems: Int = 12
+    maxItems: Int = 12,
+    /** Titles of the same kind in place of the ones people went on to. */
+    similar: Boolean = false
 ): List<MetaPreview> = withContext(ioDispatcher) {
     val normalizedLanguage = normalizeTmdbLanguage(language)
     val itemLimit = maxItems.coerceAtLeast(1)
-    val cacheKey = "$tmdbId:${contentType.name}:$normalizedLanguage:more_like:$itemLimit"
+    val cacheKey = "$tmdbId:${contentType.name}:$normalizedLanguage:${if (similar) "similar" else "more_like"}:$itemLimit"
     moreLikeThisCache[cacheKey]?.let { return@withContext it }
 
     val numericId = tmdbId.toIntOrNull() ?: return@withContext emptyList()
@@ -106,7 +125,7 @@ suspend fun TmdbMetadataService.fetchMoreLikeThis(
     }
 
     try {
-        val recommendations = when (tmdbType) {
+        val recommendations = if (similar) tmdbApi.getSimilar(tmdbType, numericId, TMDB_API_KEY, normalizedLanguage).body() else when (tmdbType) {
             "tv" -> tmdbApi.getTvRecommendations(numericId, TMDB_API_KEY, normalizedLanguage).body()
             else -> tmdbApi.getMovieRecommendations(numericId, TMDB_API_KEY, normalizedLanguage).body()
         }
