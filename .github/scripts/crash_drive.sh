@@ -60,6 +60,8 @@ dump 1-start
 tap_text 'Not Now, Just Use the App|Continue without account' ui-1-start.xml
 sleep 12
 dump 2-after-signin
+# First start asks Essential or Advanced: Advanced has every page and setting.
+tap_text '^Advanced$' ui-2-after-signin.xml && { sleep 15; dump 2-after-signin; }
 # Profile picker: try the usual labels, else press OK on whatever has focus.
 tap_text 'Profile|Who.s watching|Main|Default|Guest|Kids' ui-2-after-signin.xml || adb shell input keyevent KEYCODE_DPAD_CENTER
 sleep 25

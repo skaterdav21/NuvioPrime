@@ -16,7 +16,7 @@ on:
         required: false
       gpu:
         description: Emulator graphics mode
-        default: swiftshader_indirect
+        default: swangle_indirect
 
 permissions:
   contents: write
@@ -56,6 +56,7 @@ jobs:
           gh release download $tag -R ${{ github.repository }} -p 'NuvioPrime-universal.apk' -D .
           ls -la
 
+      # Not swiftshader_indirect: that renderer takes the whole emulator down while Prime's animated pages draw.
       - name: Run in emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -63,7 +64,7 @@ jobs:
           target: ${{ matrix.target }}
           arch: ${{ matrix.arch }}
           disable-animations: true
-          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swangle_indirect' }} -noaudio -no-boot-anim -no-snapshot
           script: bash repo/.github/scripts/crash_drive.sh NuvioPrime-universal.apk ${{ matrix.mode }}
 
       - name: What the device and the machine said last
