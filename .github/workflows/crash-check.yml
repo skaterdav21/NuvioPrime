@@ -102,4 +102,5 @@ jobs:
         run: |
           [ -s logcat.txt ] || { echo "The emulator never ran the app"; exit 1; }
           if grep -nE "Process: com\.nuvio|>>> com\.nuvio" logcat.txt; then echo "The app crashed"; exit 1; fi
+          if grep -n "^SPLASH STUCK" steps.txt; then echo "The splash never went away"; exit 1; fi
           grep -q "^== app process: [0-9]" steps.txt || { echo "The app wasn't running at the end"; exit 1; }

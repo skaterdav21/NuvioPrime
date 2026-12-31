@@ -11,6 +11,7 @@ import androidx.compose.material.icons.filled.Apps
 import android.content.Context
 import android.content.Intent
 import android.graphics.drawable.ColorDrawable
+import android.os.Build
 import android.os.Bundle
 import android.util.Log
 import android.view.KeyEvent
@@ -425,7 +426,9 @@ open class MainActivity : ComponentActivity() {
             intent?.action != Intent.ACTION_VIEW && intent?.data == null
         ) {
             launchAnimation = com.nuvio.tv.launcher.AppIconSplash.launchAnimation(this) // The chosen icon colour's.
-            splashScreen.setOnExitAnimationListener { it.remove() }
+            // Android 12+ lifts its own splash. With a listener it hands the cover to the app instead, and that
+            // hand-over sometimes never comes, which left the logo over the whole app.
+            if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S) splashScreen.setOnExitAnimationListener { it.remove() }
         }
         val launchContentType = intent?.getStringExtra("contentType")
         val launchMode = intent?.getStringExtra("launchMode")

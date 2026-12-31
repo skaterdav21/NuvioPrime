@@ -2,6 +2,9 @@
 # Drives Nuvio Prime in an emulator: install, open, skip sign-in, pick a profile, open Home.
 # Leaves logcat.txt, ui*.xml and steps.txt in the current folder.
 set +e
+# A dead emulator makes adb wait forever: give each call three minutes, and stop once the device is gone.
+adb() { timeout 180 adb "$@"; }
+alive() { [ "$(timeout 20 adb get-state 2>/dev/null)" = device ] || { echo "== emulator died before: $1" >> steps.txt; exit 1; }; }
 APK=${1:-NuvioPrime-universal.apk}
 MODE=${2:-phone}   # phone, or tv: a landscape 1920x1080 screen at TV density, driven with the D-pad
 
@@ -13,10 +16,12 @@ gfx() { # $1 = label: frame-time stats since the last reset
 }
 
 dump() { # $1 = name
+  alive "$1"
   adb exec-out screencap -p > "shot-$1.png" 2>/dev/null
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "ui-$1.xml" >/dev/null 2>&1
   echo "== screen $1:" >> steps.txt
+  grep -q splashscreen_icon_view "ui-$1.xml" 2>/dev/null && echo "SPLASH STUCK over the app" >> steps.txt
   grep -o 'text="[^"]*"\|content-desc="[^"]*"' "ui-$1.xml" 2>/dev/null | grep -v '=""' | head -40 >> steps.txt
 }
 
@@ -47,7 +52,7 @@ adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
 dump 1-start
-tap_text 'Continue without account' ui-1-start.xml
+tap_text 'Not Now, Just Use the App|Continue without account' ui-1-start.xml
 sleep 12
 dump 2-after-signin
 # Profile picker: try the usual labels, else press OK on whatever has focus.
