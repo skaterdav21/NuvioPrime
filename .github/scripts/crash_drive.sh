@@ -53,7 +53,8 @@ adb logcat -c
 # Opened again whenever the link drops: `adb root` below ends it, and the crashes after that went unseen.
 { while :; do command adb logcat -v threadtime; sleep 1; done; } >> logcat.txt 2>/dev/null &
 LOGCAT=$!
-trap 'kill $LOGCAT; pkill -f "adb logcat"' EXIT
+freezes() { command adb shell 'for f in /data/anr/*; do echo "== $f"; sed -n "/^\"main\"/,/^\$/p;/^Subject/p;/^Cmd line/p" $f | head -90; done' > anr.txt 2>/dev/null; }
+trap 'freezes; kill $LOGCAT; pkill -f "adb logcat"' EXIT
 adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
@@ -91,6 +92,8 @@ if [ "$MODE" != phone ]; then
   echo "tv features: $(adb shell pm list features | grep -cE 'leanback$|type.television$')" >> steps.txt
   echo "television: $(adb shell dumpsys uimode | grep -oE 'mDefaultUiModeType=[0-9]+|mCurUiMode=0x[0-9a-f]+' | tr '\n' ' ')" >> steps.txt
   adb shell cmd package set-home-activity "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1
+  # The phone's own launcher comes forward each time the phone's status bar restarts, so it goes.
+  adb shell pm disable-user --user 0 com.google.android.apps.nexuslauncher >> steps.txt 2>&1
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
   sleep 3
