@@ -61,8 +61,10 @@ jobs:
             echo "$stale" | sed "s|$PWD/||" | tee -a "$RUNNER_TEMP/stale.txt"
             echo "$stale" | xargs rm -f
           done
+          # The compilers' memory goes back first: with it still held, the tests starved the machine and it was lost.
+          ./gradlew --stop > /dev/null || true; pkill -f KotlinCompileDaemon || true
           ./gradlew :app:testFullDebugUnitTest --continue --init-script "$RUNNER_TEMP/testlog.gradle" \
-            -Dorg.gradle.jvmargs="-Xmx6g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/test.log"
+            -Dorg.gradle.jvmargs="-Xmx3g -XX:MaxMetaspaceSize=1g" 2>&1 | tee "$RUNNER_TEMP/test.log"
 
       - name: Save results to ci-logs-prime
         if: always()
