@@ -89,6 +89,7 @@ if [ "$MODE" = tv ]; then
   sleep 20; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
   echo "tv features: $(adb shell pm list features | grep -cE 'leanback$|type.television$')" >> steps.txt
   echo "television: $(adb shell dumpsys uimode | grep -oE 'mDefaultUiModeType=[0-9]+|mCurUiMode=0x[0-9a-f]+' | tr '\n' ' ')" >> steps.txt
+  adb shell cmd package set-home-activity "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
   sleep 3
@@ -105,8 +106,8 @@ if [ "$MODE" = tv ]; then
   done
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
-  # Leaves with Home first: Safe Mode counts a kill in the first 90 seconds as a crash.
-  fresh() { adb shell input keyevent KEYCODE_HOME; sleep 2; adb shell am force-stop "$PKG"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
+  # Safe Mode counts a kill in the first 90 seconds as a crash, so its count goes with each one.
+  fresh() { adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 1; adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; sleep 14; }
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done
   for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_RIGHT 0.8; done
   dump 5-browse
@@ -178,7 +179,7 @@ if [ "$MODE" = tv ]; then
   echo "== launch times" >> steps.txt
   adb shell input keyevent KEYCODE_HOME; sleep 3
   adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" | grep -E "LaunchState|TotalTime|WaitTime" | sed 's/^/warm: /' >> steps.txt
-  sleep 5; adb shell am force-stop "$PKG"; sleep 3
+  sleep 5; adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 3
   adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" | grep -E "LaunchState|TotalTime|WaitTime" | sed 's/^/cold: /' >> steps.txt
   sleep 15
   dump 13-cold-start
