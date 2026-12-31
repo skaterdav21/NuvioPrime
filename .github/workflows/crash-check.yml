@@ -14,6 +14,9 @@ on:
       tag:
         description: Release tag to test (blank = latest)
         required: false
+      gpu:
+        description: Emulator graphics mode
+        default: swiftshader_indirect
 
 permissions:
   contents: write
@@ -60,8 +63,16 @@ jobs:
           target: ${{ matrix.target }}
           arch: ${{ matrix.arch }}
           disable-animations: true
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -no-snapshot
+          emulator-options: -no-window -gpu ${{ inputs.gpu || 'swiftshader_indirect' }} -noaudio -no-boot-anim -no-snapshot
           script: bash repo/.github/scripts/crash_drive.sh NuvioPrime-universal.apk ${{ matrix.mode }}
+
+      - name: What the device and the machine said last
+        if: always()
+        run: |
+          cat steps.txt | tail -40
+          echo "== device log, last lines"; tail -n 60 logcat.txt | cut -c1-220
+          echo "== machine"; free -m; sudo dmesg | grep -iE "oom|killed|segfault|trap|qemu|kvm" | tail -20
+          ls -laR /tmp/android-runner/*.db 2>/dev/null | tail -20
 
       - name: Save crash to ci-logs-prime
         if: always()

@@ -17,6 +17,7 @@ gfx() { # $1 = label: frame-time stats since the last reset
 
 dump() { # $1 = name
   alive "$1"
+  echo "$(date +%T) $1, host free: $(free -m | awk '/Mem/{print $7}') MB"
   adb exec-out screencap -p > "shot-$1.png" 2>/dev/null
   adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1
   adb pull /sdcard/ui.xml "ui-$1.xml" >/dev/null 2>&1
@@ -48,6 +49,10 @@ adb shell getprop ro.product.cpu.abilist >> steps.txt
 PKG=$(adb shell pm list packages | grep -o 'com.nuvio.tv.prime[a-z.]*' | head -1)
 echo "package $PKG" >> steps.txt
 adb logcat -c
+# Streamed, so the log survives when the emulator itself dies.
+command adb logcat -v threadtime > logcat.txt 2>/dev/null &
+LOGCAT=$!
+trap 'kill $LOGCAT 2>/dev/null' EXIT
 adb shell am start -W -n "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1 \
   || adb shell monkey -p "$PKG" -c android.intent.category.LEANBACK_LAUNCHER 1
 sleep 30
@@ -146,4 +151,4 @@ echo "== phone settings: $(adb shell content call --uri "content://$PKG.phoneset
 adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" -f 0x14000000 -a android.intent.action.SEARCH --es query dune >/dev/null 2>&1; sleep 10
 dump 20-remote-search
 echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt
-adb logcat -d -v threadtime > logcat.txt
+sleep 2
