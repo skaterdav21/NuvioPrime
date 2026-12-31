@@ -88,7 +88,10 @@ if [ "$MODE" != phone ]; then
     chmod 644 $t; mount -o bind $t $f && echo mounted' >> steps.txt 2>&1
   adb shell stop; sleep 3; adb shell setprop sys.boot_completed 0; adb shell start
   for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
-  sleep 20; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+  sleep 20; 
+  # Asleep, the screen takes no presses, and Android calls that the app's freeze.
+  adb shell svc power stayon true; adb shell settings put system screen_off_timeout 2147483647
+  adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
   echo "tv features: $(adb shell pm list features | grep -cE 'leanback$|type.television$')" >> steps.txt
   echo "television: $(adb shell dumpsys uimode | grep -oE 'mDefaultUiModeType=[0-9]+|mCurUiMode=0x[0-9a-f]+' | tr '\n' ' ')" >> steps.txt
   adb shell cmd package set-home-activity "$PKG/com.nuvio.tv.MainActivity" >> steps.txt 2>&1
