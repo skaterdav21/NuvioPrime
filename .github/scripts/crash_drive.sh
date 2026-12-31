@@ -93,8 +93,9 @@ if [ "$MODE" = tv ]; then
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
   sleep 3
+  adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"
   adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1
-  sleep 10
+  sleep 25
   echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
   sleep 10
   dump 3b-tv
@@ -170,7 +171,8 @@ if [ "$MODE" = tv ]; then
   key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 2; dump 41-backups
   key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 2; adb shell input text 482913; sleep 1; dump 42-pin
   key KEYCODE_ENTER 25; dump 43-saved
-  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 3; dump 44-pick
+  # On a TV: past Full Backup to Your Phone and Save a Backup.
+  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 3; dump 44-pick
   key KEYCODE_DPAD_CENTER 3; adb shell input text 482913; sleep 1; dump 45-restore-pin
   before=$(adb shell pidof "$PKG"); key KEYCODE_ENTER 6; dump 46-restoring; sleep 35
   echo "restore: process $before became $(adb shell pidof "$PKG")" >> steps.txt
