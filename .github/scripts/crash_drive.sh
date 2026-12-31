@@ -80,11 +80,14 @@ if [ "$MODE" = tv ]; then
   adb shell settings put system accelerometer_rotation 0
   # Until the device says it is a television, the app takes it for a phone held sideways (MobileMode.isPhoneDevice).
   adb root >/dev/null 2>&1; sleep 3; adb wait-for-device
-  adb shell cmd overlay fabricate --target android --name tvmode android:integer/config_defaultUiModeType 0x10 0x4 >> steps.txt 2>&1
-  adb shell cmd overlay enable --user 0 com.android.shell:tvmode >> steps.txt 2>&1
+  # The TV features go into a list the system reads as it starts (put over the real file: nothing on the image changes).
+  adb shell 'setenforce 0; f=/system/etc/permissions/platform.xml; t=/data/local/tmp/platform.xml
+    sed "s|</permissions>|<feature name=\"android.hardware.type.television\"/><feature name=\"android.software.leanback\"/></permissions>|" $f > $t
+    chmod 644 $t; mount -o bind $t $f && echo mounted' >> steps.txt 2>&1
   adb shell stop; sleep 3; adb shell setprop sys.boot_completed 0; adb shell start
   for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
   sleep 20; adb shell input keyevent KEYCODE_WAKEUP; adb shell wm dismiss-keyguard
+  echo "tv features: $(adb shell pm list features | grep -cE 'leanback$|type.television$')" >> steps.txt
   echo "television: $(adb shell dumpsys uimode | grep -oE 'mDefaultUiModeType=[0-9]+|mCurUiMode=0x[0-9a-f]+' | tr '\n' ' ')" >> steps.txt
   adb shell wm size 1920x1080   # wider than tall, so the app picks the TV layout
   adb shell wm density 320
