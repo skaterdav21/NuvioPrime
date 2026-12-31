@@ -9,6 +9,8 @@ APK=${1:-NuvioPrime-universal.apk}
 MODE=${2:-phone}   # phone, or tv: a landscape 1920x1080 screen at TV density, driven with the D-pad
 
 key() { adb shell input keyevent "$1"; sleep "${2:-0.9}"; }
+open_app() { adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; }
+in_front() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$PKG"; }
 gfx() { # $1 = label: frame-time stats since the last reset
   echo "== frames $1:" >> steps.txt
   adb shell dumpsys gfxinfo "$PKG" | grep -E "Total frames rendered|Janky frames|50th percentile|90th percentile|95th percentile|99th percentile|Slow UI thread|Slow bitmap|Slow issue draw|Frame deadline missed" >> steps.txt
@@ -86,6 +88,7 @@ if [ "$MODE" != phone ]; then
   adb shell 'setenforce 0; f=/system/etc/permissions/platform.xml; t=/data/local/tmp/platform.xml
     sed "s|</permissions>|<feature name=\"android.hardware.type.television\"/><feature name=\"android.software.leanback\"/></permissions>|" $f > $t
     chmod 644 $t; mount -o bind $t $f && echo mounted' >> steps.txt 2>&1
+  adb shell locksettings set-disabled true >> steps.txt 2>&1
   adb shell stop; sleep 3; adb shell setprop sys.boot_completed 0; adb shell start
   for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
   sleep 20; 
@@ -105,6 +108,9 @@ if [ "$MODE" != phone ]; then
   sleep 25
   echo "tv mode: $(adb shell wm size | tr '\n' ' ') $(adb shell wm density | tr '\n' ' ')" >> steps.txt
   sleep 10
+  # The screen can stay black after that restart until a press is refused and the app is opened again. One press here, so no page is blamed.
+  key KEYCODE_DPAD_UP 14; echo "focus after the restart: $(adb shell dumpsys window | grep -m1 mCurrentFocus)" >> steps.txt
+  in_front || { open_app; sleep 14; }
   dump 3b-tv
   # The launcher setup wizard may show in the TV layout: focus starts on the main button, Skip sits below it.
   for i in 1 2 3 4; do
@@ -115,8 +121,6 @@ if [ "$MODE" != phone ]; then
   adb shell dumpsys gfxinfo "$PKG" reset >/dev/null
   dump 4-home
   # Safe Mode counts a kill in the first 90 seconds as a crash, so its count goes with each one.
-  open_app() { adb shell am start -n "$PKG/com.nuvio.tv.MainActivity" >/dev/null 2>&1; }
-  in_front() { adb shell dumpsys activity activities | grep -m1 -E 'topResumedActivity|mResumedActivity' | grep -q "$PKG"; }
   fresh() { adb shell am force-stop "$PKG"; adb shell rm -f "/data/data/$PKG/shared_prefs/launcher_safe_mode.xml"; sleep 1; open_app; sleep 14; for n in 1 2 3; do in_front && sleep "${1:-0}" && in_front && break; echo "fresh: not in front, opening again" >> steps.txt; open_app; sleep 14; done; }
   case "$MODE" in guide|detail) source "$(dirname "$0")/ui_steps.sh"; source "$(dirname "$0")/${MODE}_drive.sh"; exit 0;; esac
   for i in 1 2 3; do key KEYCODE_DPAD_DOWN 1.2; done

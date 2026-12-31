@@ -25,7 +25,7 @@ fresh 20   # the first start after sign-in is slow, and an early press would lan
 for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; dump 49-menu
 for i in $(seq 1 8); do key KEYCODE_DPAD_DOWN 0.8; done; echo "  menu at: $(focused)" >> steps.txt
 key KEYCODE_DPAD_CENTER 6
-go_to '^Live TV' KEYCODE_DPAD_DOWN 22; key KEYCODE_DPAD_CENTER 3; key KEYCODE_DPAD_RIGHT 1; dump 50-live-settings
+go_to '^Live TV' KEYCODE_DPAD_DOWN 22; key KEYCODE_DPAD_CENTER 3; key KEYCODE_DPAD_RIGHT 1; go_to '^Setup' KEYCODE_DPAD_LEFT 3; key KEYCODE_DPAD_CENTER 2; dump 50-live-settings
 go_to 'Playlists & Guides' KEYCODE_DPAD_DOWN 6; key KEYCODE_DPAD_CENTER 2
 go_to 'Add M3U Playlist' KEYCODE_DPAD_DOWN 10; key KEYCODE_DPAD_CENTER 3; dump 51-form
 key KEYCODE_DPAD_CENTER 1; write Strong8K; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 1; write 10.0.2.2:8000/s.m3u; dump 52-form-filled
