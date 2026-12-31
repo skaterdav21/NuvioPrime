@@ -69,6 +69,7 @@ internal fun settingsSearchCatalogue(
         row(R.string.iptv_settings_add_stalker_ministra_portal, R.string.iptv_settings_use_the_portal_url_and_mac_address_supplied)
         row(R.string.iptv_addon_add_title, R.string.iptv_addon_add_subtitle)
         row(R.string.iptv_settings_add_epg_source, R.string.iptv_settings_extra_tv_listings_from_an_xmltv_link_ending)
+        row(R.string.guide_fill_title, R.string.guide_fill_subtitle)
         row(R.string.iptv_settings_update_everything_now, R.string.iptv_settings_downloads_the_latest_channels_and_listings_instead_of)
         row(R.string.iptv_settings_check_playlists_for_updates_every, R.string.iptv_settings_how_often_channel_lists_are_downloaded_again_from)
         row(R.string.iptv_settings_check_guides_for_updates_every, R.string.iptv_settings_how_often_tv_listings_are_downloaded_again)

@@ -154,7 +154,7 @@ if [ "$MODE" = tv ]; then
   key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 2; dump 41-backups
   key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 2; adb shell input text 482913; sleep 1; dump 42-pin
   key KEYCODE_ENTER 25; dump 43-saved
-  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 3; dump 44-pick
+  key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_DOWN 0.8; key KEYCODE_DPAD_CENTER 3; dump 44-pick
   key KEYCODE_DPAD_CENTER 3; adb shell input text 482913; sleep 1; dump 45-restore-pin
   before=$(adb shell pidof "$PKG"); key KEYCODE_ENTER 6; dump 46-restoring; sleep 35
   echo "restore: process $before became $(adb shell pidof "$PKG")" >> steps.txt

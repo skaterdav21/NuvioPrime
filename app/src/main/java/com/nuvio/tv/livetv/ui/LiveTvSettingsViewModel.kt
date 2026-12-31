@@ -28,6 +28,8 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 import com.nuvio.tv.livetv.data.addAddonList
 import com.nuvio.tv.livetv.data.addEpg
+import com.nuvio.tv.livetv.data.guideCountries
+import com.nuvio.tv.livetv.data.setGuideCountries
 import com.nuvio.tv.livetv.data.addPlaylist
 import com.nuvio.tv.livetv.data.addStalker
 import com.nuvio.tv.livetv.data.addXtream
@@ -286,6 +288,12 @@ class LiveTvSettingsViewModel @Inject constructor(
     fun setEpgShift(id: String, minutes: Int) = viewModelScope.launch { repository.setEpgShift(id, minutes) }
 
     fun addEpg(name: String, url: String, userAgent: String = "") = viewModelScope.launch { repository.addEpg(name, url, userAgent) }
+    /** Fill Missing Guide's countries, with how many channels lack a guide. */
+    internal suspend fun guideCountries(): List<com.nuvio.tv.livetv.data.GuideHelpers.Country> =
+        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+            repository.guideCountries(prefs.currentEpgSources(), prefs.userState.first().epgOverrides.keys)
+        }
+    fun setGuideCountries(on: Set<String>) = viewModelScope.launch { repository.setGuideCountries(on) }
     fun saveEpg(source: EpgSource) = viewModelScope.launch { repository.updateEpg(source) }
     fun removeEpg(id: String) = viewModelScope.launch { repository.removeEpg(id) }
     fun setEpgEnabled(id: String, enabled: Boolean) = viewModelScope.launch { repository.setEpgEnabled(id, enabled) }

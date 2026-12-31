@@ -271,6 +271,16 @@ suspend fun LiveTvRepository.addEpg(name: String, url: String, userAgent: String
     scope.launch { refreshInternal(forcePlaylists = false, forceEpg = false, forceIds = setOf(id)) }
     return id
 }
+/** Fill Missing Guide: exactly the countries [on] keep their public guides, added and removed in one go. */
+internal suspend fun LiveTvRepository.setGuideCountries(on: Set<String>) {
+    val (add, remove) = GuideHelpers.changes(on, prefs.currentEpgSources())
+    if (add.isEmpty() && remove.isEmpty()) return
+    val added = add.map { EpgSource(id = UUID.randomUUID().toString(), name = it.name, url = it.url) }
+    val gone = remove.mapTo(HashSet()) { it.id }
+    prefs.updateEpgSources { list -> list.filterNot { it.id in gone } + added }
+    gone.forEach { File(epgDir, "$it.xml").delete() }
+    scope.launch { refreshInternal(forcePlaylists = false, forceEpg = false, rebuildChannels = true, forceIds = added.mapTo(HashSet()) { it.id }) }
+}
 suspend fun LiveTvRepository.updateEpg(source: EpgSource) {
     prefs.updateEpgSources { list ->
         list.map { old ->

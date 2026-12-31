@@ -1217,7 +1217,7 @@ class LiveTvRepository @Inject constructor(
         /** The most channels of one group whose listings are loaded for every day ahead. */
         internal const val MAX_FULL_RANGE_CHANNELS = 400
         // 3: reparse saved XMLTV files once to recover language-tagged programme titles.
-        internal const val GUIDE_CACHE_VERSION = 4
+        internal const val GUIDE_CACHE_VERSION = 5
         /**
          * A guide file that had more days than were kept is read again after this long even when
          * the file itself hasn't changed, so its later days come in (see buildProgramsInner).

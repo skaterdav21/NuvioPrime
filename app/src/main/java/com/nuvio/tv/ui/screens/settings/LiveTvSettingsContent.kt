@@ -16,6 +16,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.Backup
 import androidx.compose.material.icons.filled.ExpandMore
 import androidx.compose.material.icons.filled.Folder
@@ -103,6 +104,7 @@ private sealed interface LiveDialog {
     data object AddXtream : LiveDialog
     data object AddStalker : LiveDialog
     data object AddEpg : LiveDialog
+    data object FillGuide : LiveDialog
     data object AddFromPhone : LiveDialog
     data object AddFromAddon : LiveDialog
     data class PlaylistActions(val source: PlaylistSource) : LiveDialog
@@ -361,6 +363,12 @@ internal fun LiveTvSettingsContent(
                         subtitle = context.getString(R.string.iptv_settings_extra_tv_listings_from_an_xmltv_link_ending),
                         leadingIcon = Icons.Default.Add,
                         onClick = { dialog = LiveDialog.AddEpg }
+                    )
+                    SettingsActionRow(
+                        title = context.getString(R.string.guide_fill_title),
+                        subtitle = context.getString(R.string.guide_fill_subtitle),
+                        leadingIcon = Icons.Default.AutoFixHigh,
+                        onClick = { dialog = LiveDialog.FillGuide }
                     )
                     SubHeading(context.getString(R.string.iptv_settings_updates))
                     SettingsActionRow(
@@ -1995,6 +2003,7 @@ internal fun LiveTvSettingsContent(
         )
         LiveDialog.AddFromPhone -> AddFromPhoneDialog(viewModel = viewModel, onDismiss = close)
         LiveDialog.AddFromAddon -> AddFromAddonDialog(viewModel = viewModel, playlists = playlists, onDismiss = close)
+        LiveDialog.FillGuide -> GuideFillDialog(viewModel, close)
         LiveDialog.AddEpg -> SourceFormDialog(
             title = context.getString(R.string.iptv_settings_add_epg_source_2),
             fields = listOf(

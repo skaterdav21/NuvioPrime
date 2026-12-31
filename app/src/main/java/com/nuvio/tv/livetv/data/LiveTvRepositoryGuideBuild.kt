@@ -203,6 +203,8 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
             addToIndex(byName, k, c)
         }
     }
+    // Public guides (Fill Missing Guide) are also matched by a looser reading of the names.
+    val loose = if (targets.any { GuideHelpers.codesOf(it.url) != null }) GuideLooseIndex(channels.filter { it.key !in overrides && it.sourceId !in noNameMatch }) else null
     if (com.nuvio.tv.BuildConfig.IS_DEBUG_BUILD) {
         val rt = Runtime.getRuntime()
         LIVE_REPORT.add("Guide matching: indexed ${byTvgId.size} ids and ${byName.size} names; " +
@@ -224,6 +226,8 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         val meta: Map<String, EpgDatabase.StagedMeta>,
         val idHits: Map<String, Collection<LiveChannel>>,
         val nameHits: Map<String, Collection<LiveChannel>>,
+        /** Matches by a looser reading of the name, from public guides only: the last resort. */
+        val looseHits: Map<String, Collection<LiveChannel>>,
         val reused: Boolean,
         /** Logos of the guide channels kept after [slim] (the full channel list is let go). */
         val icons: Map<String, String> = emptyMap()
@@ -238,12 +242,13 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         val needed = HashSet<String>((read.idHits.size + read.nameHits.size) * 2 + 16)
         needed += read.idHits.keys
         needed += read.nameHits.keys
+        needed += read.looseHits.keys
         overrides.values.forEach { if (it.sourceId == read.target.fileId) needed += it.xmltvId }
         val icons = HashMap<String, String>()
         read.entries.forEach { e -> if (e.id in needed) e.icon?.takeIf { it.isNotBlank() }?.let { icons[e.id] = it } }
         val meta = HashMap<String, EpgDatabase.StagedMeta>(needed.size * 2)
         needed.forEach { id -> read.meta[id]?.let { meta[id] = it } }
-        return GuideRead(read.target, read.order, emptyList(), meta, read.idHits, read.nameHits, read.reused, icons)
+        return GuideRead(read.target, read.order, emptyList(), meta, read.idHits, read.nameHits, read.looseHits, read.reused, icons)
     }
     // What a guide's stored listings depend on besides the file itself: the hours kept.
     val windowStamp = "|${settings.epgPastHours}|${settings.epgFutureDays}"
@@ -263,6 +268,9 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         // only a guide channel matched through more than one list gets a merged set.
         val idHits = HashMap<String, Collection<LiveChannel>>()
         val nameHits = HashMap<String, Collection<LiveChannel>>()
+        val looseHits = HashMap<String, Collection<LiveChannel>>()
+        // A public guide is for its own countries' channels only.
+        val publicFor = GuideHelpers.codesOf(target.url)
         val matchedNames = HashSet<String>()
         fun matchEntry(id: String, names: List<String>) {
                 byTvgId[id.lowercase()]?.let { addHit(idHits, id, it) }
@@ -272,12 +280,13 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
             fun matchName(key: String) {
                 val candidates = byName[key] ?: return
                 if (!matchedNames.add(key)) return
-                val ok = sameCountry(candidates, theirs)
+                val ok = sameCountry(candidates, theirs).let { if (publicFor != null && loose != null) loose.only(it, publicFor) else it }
                         if (ok.isNotEmpty()) addHit(nameHits, id, ok)
                     }
             names.forEach { matchName(normalize(it, nameMatchers)) }
             matchName(normalize(id, nameMatchers))
             matchName(idName(id, nameMatchers))
+            if (publicFor != null) loose?.find(names, publicFor)?.takeIf { it.isNotEmpty() }?.let { addHit(looseHits, id, it) }
         }
         // A guide with no channel list: a guide channel is wanted when a playlist channel could
         // use it (the same id / name test the matching uses) or it's picked by hand.
@@ -294,7 +303,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                     }
                 }
             }
-            return GuideRead(target, order, entries, meta, idHits, nameHits, reused)
+            return GuideRead(target, order, entries, meta, idHits, nameHits, looseHits, reused)
         }
         /**
          * The guide channels wanted from a guide whose shows came before any channel list:
@@ -309,13 +318,13 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         fun stored(state: EpgDatabase.SourceState): Pair<List<EpgChannelEntry>, Set<String>>? {
             val list = runCatching { guideDb.sourceChannels(src) }.getOrNull() ?: return null
             val entries = list.map { (id, names, icon) -> EpgChannelEntry(id, names, icon) }
-            idHits.clear(); nameHits.clear()
+            idHits.clear(); nameHits.clear(); looseHits.clear()
             val wanted = if (state.listed > 0) {
                 for (i in 0 until minOf(entries.size, state.listed)) {
                     val entry = entries[i]
                     matchEntry(entry.id, entry.names)
                 }
-                idHits.keys + nameHits.keys + pinnedIds
+                idHits.keys + nameHits.keys + looseHits.keys + pinnedIds
             } else {
                 val extra = runCatching { guideDb.sourceExtraIds(src) }.getOrNull() ?: return null
                 wantedUnlistedFrom(entries.map { it.id } + extra)
@@ -354,7 +363,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                 } else if (old) {
                     LIVE_REPORT.add("Guide \"${target.name}\": file unchanged, read again for its later days")
                 }
-                idHits.clear(); nameHits.clear()
+                idHits.clear(); nameHits.clear(); looseHits.clear()
             }
         }
 
@@ -421,7 +430,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
                     selectChannels = { xmlChannels ->
                         xmlChannels.values.forEach { matchEntry(it.id, it.displayNames) }
                         if (xmlChannels.isEmpty()) null
-                        else (idHits.keys + nameHits.keys + pinnedIds).also { selected = it; listed = xmlChannels.size }
+                        else (idHits.keys + nameHits.keys + looseHits.keys + pinnedIds).also { selected = it; listed = xmlChannels.size }
                     }
                 )
             }
@@ -512,7 +521,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         }
         var count = 0
         read.idHits.keys.forEach { id -> count += meta[id]?.count?.coerceAtLeast(0) ?: 0 }
-        read.nameHits.keys.forEach { id -> count += meta[id]?.count?.coerceAtLeast(0) ?: 0 }
+        (read.nameHits.keys + read.looseHits.keys).forEach { id -> count += meta[id]?.count?.coerceAtLeast(0) ?: 0 }
         // What this guide matched, and when it's nothing, a few ids from each side, so a
         // "0 programs matched" can be told apart: ids that don't line up, a guide with no
         // listings for these days, or no channels left to match.
@@ -523,10 +532,11 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
         val matchedChannels = HashSet<String>().also { keys ->
             read.idHits.values.forEach { l -> l.forEach { keys += it.key } }
             read.nameHits.values.forEach { l -> l.forEach { keys += it.key } }
+            read.looseHits.values.forEach { l -> l.forEach { keys += it.key } }
         }.size
         LIVE_REPORT.add(
             "Guide \"${target.name}\": ${entries.size} guide channels, ${meta.count { it.value.count > 0 }} with listings kept; " +
-                "matched ${read.idHits.size} by id, ${read.nameHits.size} by name → $matchedChannels channels, $count listings"
+                "matched ${read.idHits.size} by id, ${read.nameHits.size} by name, ${read.looseHits.size} by similar name → $matchedChannels channels, $count listings"
         )
         // Most of the guide left unmatched: a few names from each side, so it's clear why.
         if (count > 0 && entries.size >= 20 && read.idHits.size + read.nameHits.size < entries.size / 5) {
@@ -553,18 +563,19 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
     // Every guide is looked at; each channel keeps its best candidate:
     //   1. real listings beat placeholder listings ("Programming", "No information", …)
     //   2. a tvg-id match beats a name match
+    //      (and an exact name beats a similar one from a public guide)
     //   3. then the one that goes further ahead, then the earlier guide in the list
     // so a guide full of placeholders can't hide real listings from another guide.
     data class Candidate(val score: Long, val sourceId: String, val xmltvId: String)
     fun choose(): HashMap<String, Candidate> {
         val best = HashMap<String, Candidate>()
         for (read in reads.values) {
-            fun offer(xmlId: String, chans: Collection<LiveChannel>, idMatch: Boolean) {
+            fun offer(xmlId: String, chans: Collection<LiveChannel>, idMatch: Boolean, loose: Boolean = false) {
                 val m = read.meta[xmlId] ?: return
                 if (m.count <= 0) return
                 val real = m.placeholders * 10 < m.count * 8
                 // Higher is better; then more days ahead, then the guide's position.
-                val score = guideRank(real, idMatch, m.lastStop, read.order)
+                val score = guideRank(real, idMatch, m.lastStop, read.order, loose)
                 chans.forEach { c ->
                     if (!guideFor(read.target.fileId, c.sourceId)) return@forEach // switched off for its playlist
                     val cur = best[c.key]
@@ -573,6 +584,7 @@ internal suspend fun LiveTvRepository.buildProgramsInner(settings: LiveTvSetting
             }
             read.idHits.forEach { (xmlId, chans) -> offer(xmlId, chans, idMatch = true) }
             read.nameHits.forEach { (xmlId, chans) -> offer(xmlId, chans, idMatch = false) }
+            read.looseHits.forEach { (xmlId, chans) -> offer(xmlId, chans, idMatch = false, loose = true) }
         }
         return best
     }
@@ -750,12 +762,15 @@ internal fun LiveTvRepository.clearGuideCollapse() {
  * the list. Before, the guide higher in the list won even with a day of listings against
  * another guide's week, so the same provider showed "until Saturday" on one TV and "until
  * Monday" on another depending on the order of their guides.
+ *
+ * Listings that have all run out count as placeholders: a provider's guide that stopped last
+ * week must not hide one that is up to date. [loose]: matched by a similar name only.
  */
-internal fun LiveTvRepository.guideRank(real: Boolean, idMatch: Boolean, listings: List<EpgProgram>, order: Int): Long =
-    guideRank(real, idMatch, listings.maxOfOrNull { it.stopMs } ?: 0L, order)
-internal fun LiveTvRepository.guideRank(real: Boolean, idMatch: Boolean, lastStop: Long, order: Int): Long {
+internal fun LiveTvRepository.guideRank(real: Boolean, idMatch: Boolean, listings: List<EpgProgram>, order: Int, loose: Boolean = false): Long =
+    guideRank(real, idMatch, listings.maxOfOrNull { it.stopMs } ?: 0L, order, loose)
+internal fun LiveTvRepository.guideRank(real: Boolean, idMatch: Boolean, lastStop: Long, order: Int, loose: Boolean = false): Long {
     val halfDaysAhead = ((lastStop - System.currentTimeMillis()).coerceAtLeast(0L) / (12 * HOUR)).coerceAtMost(999L)
-    return (if (real) 4_000_000L else 0L) + (if (idMatch) 2_000_000L else 0L) + halfDaysAhead * 1_000L - order
+    return (if (real && lastStop > System.currentTimeMillis()) 4_000_000L else 0L) + (if (idMatch) 2_000_000L else 0L) - (if (loose) 1_000_000L else 0L) + halfDaysAhead * 1_000L - order
 }
 /**
  * Some guides add a long placeholder ("Programming", "No information") that overlaps the real

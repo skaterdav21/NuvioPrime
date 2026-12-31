@@ -310,22 +310,30 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
     val assigned = changes.filterValues { it != null && !it.isNone }.mapValues { it.value!! }
 
     // Back to automatic: possible matches, from the guides' channel lists.
-    data class Cand(val order: Int, val sourceId: String, val xmltvId: String, val idMatch: Boolean)
+    data class Cand(val order: Int, val sourceId: String, val xmltvId: String, val idMatch: Boolean, val loose: Boolean = false)
     val autoBack = changes.filterValues { it == null }.keys
     val cands = HashMap<String, MutableList<Cand>>()
     if (autoBack.isNotEmpty()) {
         val lists = sourceListsFromDb(targets)
         if (lists.isEmpty()) return@withContext false
         val chans = _channels.value.filter { it.key in autoBack }
+        val looseIndex by lazy { GuideLooseIndex(chans) }
         targets.forEachIndexed { order, t ->
             val list = lists.firstOrNull { it.sourceId == t.fileId } ?: return@forEachIndexed
+            val publicFor = GuideHelpers.codesOf(t.url)
+            if (publicFor != null) list.channels.forEach { e ->
+                looseIndex.find(e.names, publicFor).forEach { c ->
+                    if (guideFor(t.fileId, c.sourceId)) cands.getOrPut(c.key) { ArrayList() } += Cand(order, t.fileId, e.id, idMatch = false, loose = true)
+                }
+            }
             chans.forEach { c ->
                 if (!guideFor(t.fileId, c.sourceId)) return@forEach // switched off for its playlist
                 val tvg = (c.tvgId?.takeIf { it.isNotBlank() } ?: AddonChannels.channelId(c.url))?.lowercase()
                 val names = listOfNotNull(c.tvgName, c.name).map { normalize(it) }.filter { it.isNotEmpty() }.toSet()
                 list.channels.forEach { e ->
                     val idMatch = tvg != null && e.id.lowercase() == tvg
-                    val nameMatch = !idMatch && names.isNotEmpty() && (e.names + e.id).any { normalize(it) in names }
+                    val nameMatch = !idMatch && names.isNotEmpty() && (e.names + e.id).any { normalize(it) in names } &&
+                        (publicFor == null || looseIndex.only(listOf(c), publicFor).isNotEmpty())
                     if (idMatch || nameMatch) cands.getOrPut(c.key) { ArrayList() } += Cand(order, t.fileId, e.id, idMatch)
                 }
             }
@@ -376,7 +384,7 @@ internal suspend fun LiveTvRepository.applyEpgChangesQuick(changes: Map<String, 
         list.forEach { c ->
             val listings = cleanListings(programsBySource[c.sourceId]?.get(c.xmltvId).orEmpty())
             if (listings.isEmpty()) return@forEach
-            val score = guideRank(!isPlaceholderListing(listings), c.idMatch, listings, c.order)
+            val score = guideRank(!isPlaceholderListing(listings), c.idMatch, listings, c.order, c.loose)
             if (score > bestScore) { bestScore = score; best = c to listings }
         }
         best?.let { (c, listings) ->
