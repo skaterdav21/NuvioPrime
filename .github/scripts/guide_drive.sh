@@ -38,7 +38,7 @@ key KEYCODE_DPAD_CENTER 1; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 1; d
 go_to 'Update Guide' KEYCODE_DPAD_RIGHT 3; key KEYCODE_DPAD_CENTER 5; dump 56-updating
 t0=$(date +%s); for i in $(seq 1 40); do sleep 15; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; [ $i -gt 8 ] && ! adb shell cat /sdcard/ui.xml | grep -qiE 'Downloading|Reading|Matching|Updating' && break; done
 echo "guide update watched for $(( $(date +%s) - t0 )) s" >> steps.txt; dump 57-updated
-go_to 'Fill Missing Guide' KEYCODE_DPAD_UP 6; key KEYCODE_DPAD_CENTER 4; dump 58-countries-after; key KEYCODE_BACK 2
+go_to 'Fill Missing Guide' KEYCODE_DPAD_UP 14; key KEYCODE_DPAD_CENTER 4; dump 58-countries-after; key KEYCODE_BACK 2
 fresh 6
 for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; sleep 2
 for i in 1 2 3 4; do key KEYCODE_DPAD_DOWN 0.6; done
