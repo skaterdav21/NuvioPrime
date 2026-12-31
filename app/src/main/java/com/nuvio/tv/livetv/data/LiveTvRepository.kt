@@ -1226,7 +1226,7 @@ class LiveTvRepository @Inject constructor(
         /** Titles guides use when they have no real listing. */
         internal val PLACEHOLDER_TITLES = Regex(
             """(programming|program|programme|no information|no info|no program information|no programme information|""" +
-                """to be announced|tba|tbd|n/?a|off air|no data|no epg|not available|information not available|""" +
+                """to be announced|tba|tbd|n/?a|off air|sign[ -]?off|no data|no epg|not available|information not available|""" +
                 """regular programming|scheduled programming|paid programming|coming soon|no program guide available)\.?"""
         )
         /** A movie or episode in an M3U (by its link), not a live channel. */

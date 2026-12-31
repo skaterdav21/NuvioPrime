@@ -97,4 +97,9 @@ class GuideLooseNamesTest {
         val got = GuideHelpers.countries(list, { it.name == "US| A" }, emptyList(), home = null)
         assertEquals(listOf(GuideHelpers.Country("uk", 1, 1, false), GuideHelpers.Country("us", 2, 1, false)).toSet(), got.toSet())
     }
+
+    @Test fun `a guide that only says a channel has signed off has no real listing`() {
+        assertTrue(LiveTvRepository.isPlaceholderTitle("SIGN OFF"))
+        assertTrue(!LiveTvRepository.isPlaceholderTitle("Sign Off: A Farewell"))
+    }
 }
