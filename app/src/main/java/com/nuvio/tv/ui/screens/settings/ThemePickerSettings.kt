@@ -104,7 +104,7 @@ internal fun PrimeLookRow(selected: PrimeLook, onSelect: (PrimeLook) -> Unit) {
             .fillMaxWidth()
             .height(IntrinsicSize.Min)
             .padding(NuvioTheme.spacing.xs)
-            .settingsSearchTarget(title)
+            .settingsSearchTarget(title, enabled = true)
             .settingsOptionRow(focusRequesters.getValue(selected)),
         horizontalArrangement = Arrangement.spacedBy(10.dp)
     ) {
