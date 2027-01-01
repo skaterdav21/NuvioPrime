@@ -194,7 +194,7 @@ private fun RetroBoxGuidePage(onFullScreen: () -> Unit) {
 private fun RetroBoxSetup() {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val pair = remember { RetroBoxPhonePair(context) { RetroBoxSession.setLink(it) } }
+    val pair = remember { RetroBoxPhonePair(context) { RetroBoxSession.pair(it) } }
     DisposableEffect(Unit) {
         pair.start(scope)
         onDispose { pair.stop() }
@@ -219,7 +219,7 @@ private fun RetroBoxSetup() {
             NuvioTextField(value = typed, onValueChange = { typed = it }, modifier = Modifier.fillMaxWidth(),
                 placeholder = stringResource(R.string.retrobox_setup_placeholder))
             Spacer(Modifier.height(NuvioTheme.spacing.md))
-            NuvioActionButton(stringResource(R.string.retrobox_setup_connect), { RetroBoxSession.setLink(typed) })
+            NuvioActionButton(stringResource(R.string.retrobox_setup_connect), { RetroBoxSession.pair(typed) })
             RetroBoxSession.linkError?.let {
                 Text(statusText(context, it), style = NuvioTheme.textStyles.body, color = NuvioTheme.colors.ErrorSoft,
                     modifier = Modifier.padding(top = NuvioTheme.spacing.md))

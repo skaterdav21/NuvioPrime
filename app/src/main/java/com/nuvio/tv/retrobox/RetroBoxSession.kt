@@ -107,7 +107,7 @@ object RetroBoxSession {
     }
 
     // ------------------------------------------------------------ link
-    fun setLink(raw: String) {
+    fun pair(raw: String) {
         val l = RetroBoxApi.normalize(raw)
         if (l == null) {
             linkError = RbStatus(R.string.retrobox_link_invalid)
