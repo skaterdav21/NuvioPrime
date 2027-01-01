@@ -18,7 +18,7 @@ on:
         description: Emulator graphics mode
         default: swangle_indirect
       mode:
-        description: tv = every page, guide = Fill Missing Guide, detail = a show and a film
+        description: tv = every page, guide = Fill Missing Guide, detail = a show and a film, player = a clip, its controls, pause screen and X-Ray
         default: tv
 
 permissions:

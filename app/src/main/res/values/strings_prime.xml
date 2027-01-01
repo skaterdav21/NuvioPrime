@@ -108,4 +108,32 @@
     <string name="us_guide_city_auto">Automatic</string>
     <string name="sharing_f_live_us_guide">@string/us_guide_show</string>
     <string name="sharing_f_live_us_guide_city">@string/us_guide_city</string>
+
+    <!-- The film player's big controls -->
+    <string name="player_stage_controls">Netflix-Style Controls</string>
+    <string name="player_stage_controls_sub">The title on top, Play in the middle, and named buttons along the bottom. Off brings back the small icon row.</string>
+    <string name="player_stage_back">Back %1$d Seconds</string>
+    <string name="player_stage_forward">Forward %1$d Seconds</string>
+    <string name="player_stage_remaining">-%1$s</string>
+    <string name="player_stage_audio">Audio</string>
+    <string name="player_stage_subtitles">Subtitles</string>
+    <string name="player_stage_more">More</string>
+
+    <!-- X-Ray, from the pause screen -->
+    <string name="xray_title">X-Ray</string>
+    <string name="xray_hint">Press Up for X-Ray</string>
+    <string name="xray_tab_cast">Cast</string>
+    <string name="xray_tab_scenes">Scenes</string>
+    <string name="xray_tab_reviews">Reviews</string>
+    <string name="xray_tab_about">About</string>
+    <string name="xray_scene_now">Playing Now</string>
+    <string name="xray_back">Back to X-Ray</string>
+    <string name="xray_known_for">Known For</string>
+    <string name="xray_fact_director">Director</string>
+    <string name="xray_fact_writer">Writer</string>
+    <string name="xray_fact_released">Released</string>
+    <string name="xray_fact_genres">Genres</string>
+    <string name="xray_fact_country">Country</string>
+    <string name="xray_fact_network">Network</string>
+    <string name="xray_fact_awards">Awards</string>
 </resources>

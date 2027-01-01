@@ -19,7 +19,10 @@ import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.nuvioLift
 import com.nuvio.tv.ui.screens.player.PauseOverlay
+import com.nuvio.tv.ui.screens.player.PauseScreenExtras
+import com.nuvio.tv.ui.screens.player.PlaybackTimelineState
 import com.nuvio.tv.ui.theme.NuvioTheme
+import kotlinx.coroutines.flow.MutableStateFlow
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
 import org.junit.Assert.assertTrue
@@ -95,7 +98,8 @@ class NothingCutOffTest {
                 PauseOverlay(
                     visible = true, onClose = {}, title = "A Show", logo = null, episodeTitle = "The Episode", season = 1, episode = 2,
                     year = "2020", type = "series", description = "What happens.",
-                    cast = List(8) { MetaCastMember(name = "A Rather Long Actor Name $it") }
+                    cast = List(8) { MetaCastMember(name = "A Rather Long Actor Name $it") },
+                    extras = PauseScreenExtras(), timeline = MutableStateFlow(PlaybackTimelineState(currentPosition = 60_000L, duration = 600_000L))
                 )
             }
         }

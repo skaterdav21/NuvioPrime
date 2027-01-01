@@ -945,7 +945,8 @@ private fun CastDetailError(
 
 // ─── Utility ───
 
-private fun calculateAge(birthday: String, deathday: String?): Int? {
+/** Age today, or at death; null when the birthday can't be read. */
+internal fun calculateAge(birthday: String, deathday: String?): Int? {
     val birth = parseDateFlexible(birthday) ?: return null
     val end = deathday?.let { parseDateFlexible(it) } ?: Date()
 
@@ -978,7 +979,8 @@ private fun parseDateFlexible(date: String?): Date? {
     return null
 }
 
-private fun formatDateForDisplay(date: String?): String? {
+/** A "yyyy-MM-dd" date the way this device writes dates. */
+internal fun formatDateForDisplay(date: String?): String? {
     val parsed = parseDateFlexible(date) ?: return null
     return try {
         val locale = Locale.getDefault()

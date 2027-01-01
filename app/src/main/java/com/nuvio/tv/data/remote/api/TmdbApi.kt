@@ -167,6 +167,16 @@ interface TmdbApi {
         @Query("language") language: String? = null
     ): Response<TmdbSeasonResponse>
 
+    /** Who is in one episode: the regulars, its guests and its crew. */
+    @GET("tv/{tv_id}/season/{season_number}/episode/{episode_number}/credits")
+    suspend fun getTvEpisodeCredits(
+        @Path("tv_id") tvId: Int,
+        @Path("season_number") seasonNumber: Int,
+        @Path("episode_number") episodeNumber: Int,
+        @Query("api_key") apiKey: String,
+        @Query("language") language: String? = null
+    ): Response<TmdbCreditsResponse>
+
     /** The other orders TMDB lists for a show: DVD, absolute, story arcs. */
     @GET("tv/{tv_id}/episode_groups")
     suspend fun getTvEpisodeGroups(
@@ -627,6 +637,8 @@ data class TmdbNetwork(
 @JsonClass(generateAdapter = true)
 data class TmdbCreditsResponse(
     @Json(name = "cast") val cast: List<TmdbCastMember>? = null,
+    /** Only for one episode. */
+    @Json(name = "guest_stars") val guestStars: List<TmdbCastMember>? = null,
     @Json(name = "crew") val crew: List<TmdbCrewMember>? = null
 )
 

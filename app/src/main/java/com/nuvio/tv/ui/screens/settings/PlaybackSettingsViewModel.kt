@@ -92,6 +92,9 @@ import com.nuvio.tv.data.local.setParallelConnectionCount
 import com.nuvio.tv.data.local.setParallelNetworkEnabled
 import com.nuvio.tv.data.local.setParentalGuideEnabled
 import com.nuvio.tv.data.local.setPauseOverlayEnabled
+import com.nuvio.tv.data.local.setPauseScreenPartEnabled
+import com.nuvio.tv.data.local.setStageControls
+import com.nuvio.tv.data.local.PauseScreenPart
 import com.nuvio.tv.data.local.setPlayerPreference
 import com.nuvio.tv.data.local.setPostPlayMovieThresholdPercent
 import com.nuvio.tv.data.local.setPostPlayRecommendationsEnabled
@@ -305,6 +308,14 @@ class PlaybackSettingsViewModel @Inject constructor(
 
     suspend fun setPauseOverlayEnabled(enabled: Boolean) {
         playerSettingsDataStore.setPauseOverlayEnabled(enabled)
+    }
+
+    suspend fun setPauseScreenPartEnabled(part: PauseScreenPart, enabled: Boolean) {
+        playerSettingsDataStore.setPauseScreenPartEnabled(part, enabled)
+    }
+
+    suspend fun setStageControls(enabled: Boolean) {
+        playerSettingsDataStore.setStageControls(enabled)
     }
 
     suspend fun setOsdClockEnabled(enabled: Boolean) {

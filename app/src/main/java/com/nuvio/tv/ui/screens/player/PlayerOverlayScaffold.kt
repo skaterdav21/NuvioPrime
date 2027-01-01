@@ -34,6 +34,8 @@ internal fun PlayerOverlayScaffold(
     dismissOnCenter: Boolean = false,
     dismissOnBackgroundClick: Boolean = false,
     overlayTint: Color = Color.Black.copy(alpha = 0.34f),
+    /** False leaves the picture as bright as it was, but for the fades behind the text. */
+    dimmed: Boolean = true,
     /** A soft dark band along the bottom, behind text that sits there; 0 for none. */
     bottomBandAlpha: Float = 0f,
     contentPadding: PaddingValues = PaddingValues(),
@@ -124,7 +126,7 @@ internal fun PlayerOverlayScaffold(
                         )
                         onDrawBehind {
                             drawRect(brush = horizontalGradient)
-                            if (overlayTint.alpha > 0f) {
+                            if (dimmed && overlayTint.alpha > 0f) {
                                 drawRect(color = overlayTint)
                             }
                             drawRect(brush = verticalGradient)

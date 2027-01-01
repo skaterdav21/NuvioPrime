@@ -42,9 +42,11 @@ import com.nuvio.tv.data.repository.TraktRelatedService
 import com.nuvio.tv.data.trailer.TrailerService
 import dagger.hilt.android.lifecycle.HiltViewModel
 import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import javax.inject.Inject
@@ -99,6 +101,7 @@ class PlayerViewModel @Inject constructor(
     private val cloudPlaybackSessionStore: CloudLibraryPlaybackSessionStore,
     private val streamBadgePresentation: com.nuvio.tv.core.streams.StreamBadgePresentation,
     private val playbackIssueReportRepository: com.nuvio.tv.data.repository.PlaybackIssueReportRepository,
+    private val pauseScreenExtrasLoader: PauseScreenExtrasLoader,
     private val externalPlaybackTracker: com.nuvio.tv.core.player.ExternalPlaybackTracker,
     private val subtitleFileCache: com.nuvio.tv.core.player.SubtitleFileCache,
     private val tvRecommendationManager: com.nuvio.tv.core.recommendations.TvRecommendationManager,
@@ -238,6 +241,15 @@ class PlayerViewModel @Inject constructor(
 
     val exoPlayer: ExoPlayer?
         get() = controller.exoPlayer
+
+    /** What the pause screen and X-Ray show about the title, loaded when the film is paused. */
+    internal val pauseScreenExtras: StateFlow<PauseScreenExtras> = pauseScreenExtrasLoader
+        .extras(controller.uiState, controller.contentId, controller.contentType)
+        .stateIn(viewModelScope, SharingStarted.WhileSubscribed(5_000L), PauseScreenExtras())
+
+    internal suspend fun xRayPerson(tmdbId: Int) = pauseScreenExtrasLoader.person(tmdbId)
+
+    fun openPauseScreenNow() = controller.openPauseScreenNow()
 
     fun getCurrentStreamUrl(): String = controller.getCurrentStreamUrl()
     fun isYouTubePlayback(): Boolean = com.nuvio.tv.youtube.YouTubeProgress.isYouTubeId(controller.contentId)

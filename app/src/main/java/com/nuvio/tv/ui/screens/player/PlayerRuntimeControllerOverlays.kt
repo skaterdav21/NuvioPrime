@@ -3,6 +3,7 @@ package com.nuvio.tv.ui.screens.player
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.yield
 
 fun PlayerRuntimeController.scheduleHideControls() {
     hideControlsJob?.cancel()
@@ -122,7 +123,8 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
 
     _uiState.update { it.copy(showPauseOverlay = false) }
     pauseOverlayJob = scope.launch {
-        delay(pauseOverlayDelayMs)
+        if (pauseOverlayAtOnce) yield() else delay(pauseOverlayDelayMs)
+        pauseOverlayAtOnce = false
         val s = _uiState.value
         val anyPanelOpen = s.showSubtitleOverlay || s.showSubtitleStylePanel ||
             s.showSpeedDialog || s.showZoomDialog || s.showMoreDialog || s.showDiscTitlesDialog || s.showEpisodesPanel ||
@@ -134,7 +136,19 @@ internal fun PlayerRuntimeController.schedulePauseOverlay() {
     }
 }
 
+/** Pauses, and brings the pause screen up without its wait (the X-Ray button). */
+internal fun PlayerRuntimeController.openPauseScreenNow() {
+    pauseOverlayAtOnce = true
+    if (hasActivePlayIntent()) {
+        onEvent(PlayerEvent.OnSetPlaybackPaused(paused = true))
+    } else {
+        userPausedManually = true
+        schedulePauseOverlay()
+    }
+}
+
 internal fun PlayerRuntimeController.cancelPauseOverlay() {
+    pauseOverlayAtOnce = false
     pauseOverlayJob?.cancel()
     pauseOverlayJob = null
     _uiState.update { it.copy(showPauseOverlay = false) }
