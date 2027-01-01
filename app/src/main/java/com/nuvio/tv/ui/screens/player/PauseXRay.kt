@@ -30,7 +30,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.focus.FocusRequester
-import androidx.compose.ui.focus.focusProperties
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.graphics.Color
@@ -164,7 +163,7 @@ internal fun PauseXRayPanel(
             }
         }
         // Up from a card goes to the page's own name: the nearest one would turn the page.
-        Box(modifier = Modifier.fillMaxWidth().height(PAGE_HEIGHT).focusProperties { up = tabFocus }) {
+        Box(modifier = Modifier.fillMaxWidth().height(PAGE_HEIGHT).upDown(up = { runCatching { tabFocus.requestFocus() } }, down = null)) {
             when (tab) {
                 XRayTab.CAST -> XRayRow(people, start = people.indexOf(xRay.lastPerson).coerceAtLeast(0), focus = pageFocus) { _, member, modifier ->
                     XRayPersonCard(member, modifier) {

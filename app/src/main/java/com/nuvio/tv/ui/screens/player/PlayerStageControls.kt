@@ -178,12 +178,13 @@ private val stageShade = Brush.verticalGradient(
     1f to Color.Black.copy(alpha = 0.85f) // theme-check: ok: dark scrim over video
 )
 
-private fun Modifier.upDown(up: () -> Unit, down: () -> Unit): Modifier = onPreviewKeyEvent { event ->
+/** Where Up and Down go from anything inside; null leaves that key alone. */
+internal fun Modifier.upDown(up: () -> Unit, down: (() -> Unit)?): Modifier = onPreviewKeyEvent { event ->
     val key = event.nativeKeyEvent
     if (key.action != KeyEvent.ACTION_DOWN) return@onPreviewKeyEvent false
     when (key.keyCode) {
         KeyEvent.KEYCODE_DPAD_UP -> up()
-        KeyEvent.KEYCODE_DPAD_DOWN -> down()
+        KeyEvent.KEYCODE_DPAD_DOWN -> if (down == null) return@onPreviewKeyEvent false else down()
         else -> return@onPreviewKeyEvent false
     }
     true

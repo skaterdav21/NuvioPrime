@@ -1,10 +1,14 @@
 package com.nuvio.tv.ui.screens.player
 
+import androidx.compose.ui.input.key.Key
 import androidx.compose.ui.test.assertIsFocused
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isFocused
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onNodeWithText
+import androidx.compose.ui.test.onRoot
+import androidx.compose.ui.test.performKeyInput
+import androidx.compose.ui.test.pressKey
 import com.nuvio.tv.R
 import com.nuvio.tv.core.tmdb.xRayPeople
 import com.nuvio.tv.data.remote.api.TmdbCastMember
@@ -76,6 +80,16 @@ class PauseXRayTest {
         assertTrue(xRay.back())
         settle()
         compose.onNode(isFocused() and hasText("A Rather Long Actor Name 2", substring = true)).assertIsFocused()
+    }
+
+    @Test
+    fun `Up from any card goes to the open page's own tab`() {
+        show(PauseXRay().apply { show() })
+        fun press(key: Key) { compose.onRoot().performKeyInput { pressKey(key) }; settle() }
+        press(Key.DirectionRight)
+        press(Key.DirectionRight)
+        press(Key.DirectionUp)
+        compose.onNodeWithText("Cast").assertIsFocused()
     }
 
     @Test

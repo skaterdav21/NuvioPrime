@@ -37,7 +37,8 @@ controls_and_xray() { # $1 = name
   key KEYCODE_DPAD_CENTER 3; dump "$1-scene-picked"                   # the next scene, playing again
 }
 play nuvio://detail/series/tt0903747 81-show; controls_and_xray 82-show
-sleep 8; key KEYCODE_DPAD_UP 1; key KEYCODE_DPAD_DOWN 0.5; key KEYCODE_DPAD_DOWN 0.5; go_to 'X-Ray' KEYCODE_DPAD_RIGHT 7; key KEYCODE_DPAD_CENTER 4; dump 83-xray-button
+# While it plays, the page can't be read (it never rests), so these are counted: pause, down to the buttons, along to X-Ray.
+sleep 8; key KEYCODE_DPAD_CENTER 1; key KEYCODE_DPAD_DOWN 0.5; key KEYCODE_DPAD_DOWN 0.5; for i in 1 2 3 4; do key KEYCODE_DPAD_RIGHT 0.4; done; key KEYCODE_DPAD_CENTER 4; dump 83-xray-button
 key KEYCODE_BACK 2; dump 84-pause-again; key KEYCODE_DPAD_CENTER 3; dump 85-resumed
 for i in 1 2 3; do key KEYCODE_BACK 2; done
 play nuvio://detail/movie/tt0133093 86-film; controls_and_xray 87-film
