@@ -47,7 +47,7 @@ jobs:
           df -h /
 
       # All optional. Without them the app still works with add-ons, debrid, Nuvio sync and
-      # Live TV; TMDB and Trakt keys can also be typed in the app (Settings > Integrations).
+      # Live TV; the TMDB key only comes from here.
       - name: Write app keys
         env:
           TMDB_API_KEY: ${{ secrets.TMDB_API_KEY }}
