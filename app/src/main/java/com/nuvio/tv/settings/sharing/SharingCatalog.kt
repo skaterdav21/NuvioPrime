@@ -130,6 +130,8 @@ internal object SharingCatalog {
         SharingField("live","search_preview","Search preview",SharingCategory.CHANNELS,"Channels, groups & favorites",true,true,null,emptyList(),true,null,"b",false),
         SharingField("live","sequential_numbers","Number channels in order",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","show_all_group","Show All Channels group",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
+        SharingField("live","us_guide","Show USA Channels",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
+        SharingField("live","us_guide_city","Local stations",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"str",false),
         SharingField("live","show_channel_logos","Show channel logos",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","show_channel_names","Show channel names",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),
         SharingField("live","show_channel_numbers","Show channel numbers",SharingCategory.CHANNELS,"Channels, groups & favorites",true,false,null,emptyList(),true,null,"b",false),

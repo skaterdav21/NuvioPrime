@@ -19,8 +19,8 @@ import java.io.File
  * here. A first launch has no snapshot yet, so it reads the normal lineup.
  */
 internal object LiveTvSoftLaunch {
-    private const val INLINE_VERSION = 1
-    private const val INDEXED_VERSION = 2
+    private const val INLINE_VERSION = 3
+    private const val INDEXED_VERSION = 4
     const val MAX_CHANNELS = 300
     private const val MAX_GROUPS = 800
 

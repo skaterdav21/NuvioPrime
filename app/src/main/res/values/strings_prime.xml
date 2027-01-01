@@ -97,4 +97,15 @@
     <string name="detail_fact_country">Country</string>
     <string name="detail_fact_language">Language</string>
     <string name="detail_fact_awards">Awards</string>
+
+    <!-- The guide's USA Channels page -->
+    <string name="us_guide_title">USA Channels</string>
+    <string name="us_guide_short">USA</string>
+    <string name="us_guide_show">Show USA Channels</string>
+    <string name="us_guide_show_desc">A clean lineup like a cable box: one row for each real US channel. Live TV opens on it, and everything else stays in its own group.</string>
+    <string name="us_guide_city">Local Stations</string>
+    <string name="us_guide_city_desc">Which city\'s ABC, CBS, NBC and FOX are at the top of USA Channels</string>
+    <string name="us_guide_city_auto">Automatic</string>
+    <string name="sharing_f_live_us_guide">@string/us_guide_show</string>
+    <string name="sharing_f_live_us_guide_city">@string/us_guide_city</string>
 </resources>

@@ -22,6 +22,10 @@ import com.nuvio.tv.livetv.data.archiveCovers
 import com.nuvio.tv.livetv.model.GuideListings
 import androidx.collection.MutableScatterSet
 import com.nuvio.tv.livetv.data.BackgroundWork
+import com.nuvio.tv.livetv.data.GuideHelpers
+import com.nuvio.tv.livetv.data.UsLineup
+import com.nuvio.tv.livetv.data.setGuideCountries
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.debounce
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.flow.filterNotNull
@@ -82,7 +86,7 @@ internal fun LiveTvViewModel.startPreview(channel: LiveChannel, watchedIn: Strin
         if (origin != null) {
             if (origin.profile == activeProfileId.value) prefs.setLastGroup(origin.group)
         } else if (shown != null) {
-            if (channelInGroup(channel, shown, user)) {
+            if (channelInGroup(channel, shown, user, usFeeds)) {
                 prefs.setLastGroup(shown)
                 // Recently Watched brings you back to this group later (not to Recently
                 // Watched itself, which would replace the group it really lives in).
@@ -148,7 +152,7 @@ fun LiveTvViewModel.rowListChannels(listId: String, currentKey: String?): List<L
             }
             .take(ROW_LIST_MAX)
             .toList()
-        else -> buildUi(displayChannels.value, user, s, listId, "", true, exactGroup = true, context = recorder.appContext)
+        else -> buildUi(displayChannels.value, user, s, listId, "", true, exactGroup = true, context = recorder.appContext, us = usGuide.value)
             .channels.distinctBy { it.key }.take(ROW_LIST_MAX)
     }
 }
@@ -158,13 +162,13 @@ fun LiveTvViewModel.channelsWithHidden(): List<LiveChannel> {
     return buildUi(
         displayChannels.value, user, settings.value,
         session.currentGroupId.value ?: uiState.value.selectedGroupId, "", true,
-        context = recorder.appContext
+        context = recorder.appContext, us = usGuide.value
     ).channels
 }
 /** Every group you can hide (not Favorites, Recently watched or All), hidden ones included. */
 fun LiveTvViewModel.groupsWithHidden(): List<ChannelGroup> {
     val user = userState.value.copy(hiddenGroups = emptySet())
-    return buildUi(displayChannels.value, user, settings.value, uiState.value.selectedGroupId, "", true, context = recorder.appContext)
+    return buildUi(displayChannels.value, user, settings.value, uiState.value.selectedGroupId, "", true, context = recorder.appContext, us = usGuide.value)
         .groups.filter { !it.special && !it.id.startsWith(ChannelGroup.CUSTOM_PREFIX) }
 }
 suspend fun LiveTvViewModel.saveGroupVisibility(inList: List<ChannelGroup>, hidden: Set<String>) {
@@ -213,7 +217,7 @@ internal suspend fun LiveTvViewModel.groupToShow(channel: LiveChannel, fromMenu:
     }
     val user = prefs.userState.first()
     val last = user.lastGroupId
-    if (last != null && ui.groups.any { it.id == last } && channelInGroup(channel, last, user)) return last
+    if (last != null && ui.groups.any { it.id == last } && channelInGroup(channel, last, user, usFeeds)) return last
     if (ui.channels.any { it.key == ui.rowKey(channel.key) }) return null // already showing
     return ui.groupFor(channel)
 }
@@ -231,6 +235,29 @@ fun LiveTvViewModel.openingGroupId(ui: LiveTvUiState): String =
     if (settings.value.openGroup == OpenGroup.FAVORITES &&
         ui.groups.any { it.id == ChannelGroup.FAVORITES && it.count > 0 }
     ) ChannelGroup.FAVORITES else ui.defaultGroupId
+/** Live TV opened: start on that group. The default one is left open (null) until the channels are in, which decide it. */
+internal fun LiveTvViewModel.openOnChosenGroup(ui: LiveTvUiState) {
+    val id = openingGroupId(ui)
+    session.currentGroupId.value = id.takeUnless { it == ui.defaultGroupId }
+}
+/**
+ * The USA Channels page is there to be read, so the free US guides are added for it (the same as Fill Missing Guide, where
+ * they can be taken away again): once, after the provider's own listings are in, if many of its channels have none.
+ */
+internal suspend fun LiveTvViewModel.fillUsGuide() {
+    if (prefs.settings.first().usGuideFilled) return
+    val view = usGuide.combine(repository.status) { view, status -> view?.takeIf { status.loadedOnce && !status.loading && it.index.feeds.isNotEmpty() } }
+        .debounce(US_GUIDE_SETTLE_MS).filterNotNull().first()
+    if (!prefs.currentSettings().usGuide) return
+    val sources = prefs.currentEpgSources()
+    val on = GuideHelpers.CODES.filterTo(HashSet()) { GuideHelpers.isOn(it, sources) }
+    val page = UsLineup.page(displayChannels.value, view, prefs.currentSettings().usCity)
+    if (page.channels.isEmpty()) return
+    if ("us" !in on && page.channels.count { it.key !in view.guided } * 5 > page.channels.size) repository.setGuideCountries(on + "us")
+    prefs.updateSettings { it.copy(usGuideFilled = true) }
+}
+private const val US_GUIDE_SETTLE_MS = 15_000L
+
 /** The group list, once it has loaded (for opening Live TV on the groups). */
 suspend fun LiveTvViewModel.awaitGroups(): LiveTvUiState? =
     withTimeoutOrNull(10_000) { uiState.first { it.groups.size > 1 } }

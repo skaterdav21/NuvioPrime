@@ -12,9 +12,9 @@ import com.nuvio.tv.core.util.withAppLocale
  * once per app language: `buildUi` runs on every guide change. Fork file.
  */
 object SpecialGroupTitles {
-    private class Names(val tag: String, val search: String, val favorites: String, val recent: String, val all: String)
+    private class Names(val tag: String, val search: String, val favorites: String, val recent: String, val all: String, val us: String)
 
-    private val english = Names("", "Search", "Favorites", "Recently watched", "All channels")
+    private val english = Names("", "Search", "Favorites", "Recently watched", "All channels", "USA Channels")
     @Volatile private var app: Context? = null
     @Volatile private var cached: Names? = null
 
@@ -34,7 +34,8 @@ object SpecialGroupTitles {
                 c.getString(R.string.iptv_gx_search),
                 c.getString(R.string.iptv_settings_favorites),
                 c.getString(R.string.iptv_settings_recently_watched),
-                c.getString(R.string.iptv_settings_all_channels)
+                c.getString(R.string.iptv_settings_all_channels),
+                c.getString(R.string.us_guide_title)
             )
         }.getOrDefault(english).also { cached = it }
     }
@@ -43,4 +44,5 @@ object SpecialGroupTitles {
     fun favorites(): String = names().favorites
     fun recent(): String = names().recent
     fun all(): String = names().all
+    fun us(): String = names().us
 }

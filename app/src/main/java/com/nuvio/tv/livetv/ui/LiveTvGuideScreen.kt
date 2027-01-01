@@ -733,9 +733,7 @@ private fun LiveTvGuideScreenBody(
             val loaded = viewModel.awaitGroups()
             // "Open on" Favorites or Default group: opening Live TV starts there every time
             // (not the group from earlier in this session, or the last channel's group).
-            if (!returning && viewModel.settings.value.openGroup != OpenGroup.LAST && loaded != null) {
-                viewModel.selectGroup(viewModel.openingGroupId(loaded))
-            }
+            if (!returning && viewModel.settings.value.openGroup != OpenGroup.LAST && loaded != null) viewModel.openOnChosenGroup(loaded)
             delay(100)
             focusGroupsOnOpen = true
         }
@@ -852,7 +850,7 @@ private fun LiveTvGuideScreenBody(
             if (origin != null) {
                 if (origin.group != ui.selectedGroupId) viewModel.selectGroup(origin.group)
             } else if (watchedIn != null && watchedIn != ui.selectedGroupId && playingCh != null &&
-                ui.groups.any { it.id == watchedIn } && channelInGroup(playingCh, watchedIn, u)
+                ui.groups.any { it.id == watchedIn } && channelInGroup(playingCh, watchedIn, u, viewModel.usFeeds)
             ) {
                 viewModel.selectGroup(watchedIn)
             } else if (channels.none { it.key == ui.rowKey(playing) }) {

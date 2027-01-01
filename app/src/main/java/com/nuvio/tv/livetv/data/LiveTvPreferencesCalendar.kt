@@ -107,6 +107,9 @@ internal fun LiveTvPreferences.writeSettings(p: MutablePreferences, s: LiveTvSet
     p[Keys.vodSearchCatalog] = s.onDemandSearchCatalog
     p[Keys.vodSearchOnDemand] = s.onDemandSearchOnDemand
     p[Keys.showAllGroup] = s.showAllChannelsGroup
+    p[Keys.usGuide] = s.usGuide
+    p[Keys.usCity] = s.usCity
+    p[Keys.usGuideFilled] = s.usGuideFilled
     p[Keys.resumeInPreview] = s.resumeLastInPreview
     p[Keys.showGroupCounts] = s.showGroupCounts
     p[Keys.groupIcons] = s.groupIcons

@@ -118,7 +118,8 @@ internal fun MuiGuideDisplayPanel(
                 Heading(stringResource(R.string.mui_disp_builtin))
                 Two({ m -> SwitchTile(stringResource(R.string.iptv_settings_favorites), null, settings.showFavoritesGroup, m, requester = first) { vm.updateSettings { it.copy(showFavoritesGroup = !it.showFavoritesGroup) } } },
                     { m -> SwitchTile(stringResource(R.string.mui_recents), null, settings.showRecentGroup, m) { vm.updateSettings { it.copy(showRecentGroup = !it.showRecentGroup) } } })
-                Two({ m -> SwitchTile(stringResource(R.string.mui_disp_all_channels), null, settings.showAllChannelsGroup, m) { vm.updateSettings { it.copy(showAllChannelsGroup = !it.showAllChannelsGroup) } } })
+                Two({ m -> SwitchTile(stringResource(R.string.mui_disp_all_channels), null, settings.showAllChannelsGroup, m) { vm.updateSettings { it.copy(showAllChannelsGroup = !it.showAllChannelsGroup) } } },
+                    { m -> SwitchTile(stringResource(R.string.us_guide_title), null, settings.usGuide, m) { vm.updateSettings { it.copy(usGuide = !it.usGuide) } } })
                 return@MuiSidePanel
             }
             "parts" -> {
@@ -167,6 +168,7 @@ internal fun MuiGuideDisplayPanel(
                 Two({ m -> SwitchTile(stringResource(R.string.mui_set_group_icons), stringResource(R.string.mui_disp_group_icons_note), settings.groupIcons, m) { vm.updateSettings { it.copy(groupIcons = !it.groupIcons) } } },
                     { m -> SwitchTile(stringResource(R.string.mui_disp_counts), stringResource(R.string.mui_disp_counts_note), settings.showGroupCounts, m) { vm.updateSettings { it.copy(showGroupCounts = !it.showGroupCounts) } } })
                 val builtIns = listOfNotNull(
+                    stringResource(R.string.us_guide_short).takeIf { settings.usGuide },
                     stringResource(R.string.iptv_settings_favorites).takeIf { settings.showFavoritesGroup },
                     stringResource(R.string.mui_recents).takeIf { settings.showRecentGroup },
                     stringResource(R.string.mui_disp_all_short).takeIf { settings.showAllChannelsGroup },

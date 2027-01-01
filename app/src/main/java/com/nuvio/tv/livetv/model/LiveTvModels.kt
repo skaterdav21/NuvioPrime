@@ -597,6 +597,12 @@ data class LiveTvSettings(
     val onDemandSearchCatalog: Boolean = false,
     val onDemandSearchOnDemand: Boolean = true,
     val showAllChannelsGroup: Boolean = true,
+    /** The USA Channels page at the top of the group list (data/UsLineup): a cable guide's channels, one row each. */
+    val usGuide: Boolean = true,
+    /** Whose ABC, CBS, NBC… the USA Channels page shows ("los angeles"); blank: by the TV's time zone. */
+    val usCity: String = "",
+    /** The public US guides were added for the USA Channels page, or were there already: done once, so taking them away lasts. */
+    val usGuideFilled: Boolean = false,
     /** When Live TV opens, start the last channel in the preview window and highlight it. */
     val resumeLastInPreview: Boolean = true,
     /** Show how many channels each group has in the guide's group list. */
@@ -1011,6 +1017,7 @@ data class ChannelGroup(
 
     companion object {
         const val ALL = "__all__"
+        const val US = "__us__"
         const val FAVORITES = "__fav__"
         const val RECENT = "__recent__"
         const val SEARCH = "__search__"

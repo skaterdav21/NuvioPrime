@@ -18,6 +18,13 @@ small parts of their own, and the hooks Nuvio Remote uses.
 All of these are GPL-3.0, as is this app. New settings live in the `prime_*` preferences files, which Setup Sync carries.
 `scripts/prime/brand_art.py` makes the icons, banners and start-up animation from Nuvio Launcher's.
 
+## USA Channels
+
+Live TV opens on one clean page (`livetv/data/UsLineup.kt`): a city's own stations, then about 150 national channels in a
+cable guide's order, one row each, playing the best feed that has listings. The city follows the TV's time zone until one is
+picked in Settings > Live TV > Groups > Local Stations. The free US guides below are added for it once, by itself. Everything
+else in the playlist stays in its own group, one press of Left away.
+
 ## Fill Missing Guide
 
 Settings > Live TV > Fill Missing Guide lists the countries your channels are from and how many have no guide. Switching a

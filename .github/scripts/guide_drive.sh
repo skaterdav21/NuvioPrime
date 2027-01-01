@@ -1,23 +1,139 @@
-# Fill Missing Guide from end to end: a playlist with Strong 8K's way of naming channels, EPGenius switched on for the US,
-# and what the guide shows then. Sourced by crash_drive.sh (mode "guide").
+# USA Channels from end to end: a playlist with Strong 8K's way of naming channels, mostly fluff and doubles, and what the
+# guide opens on. Sourced by crash_drive.sh (mode "guide").
 mkdir -p www; { echo '#EXTM3U'; i=0; while IFS='|' read -r group name; do i=$((i+1)); echo "#EXTINF:-1 group-title=\"$group\",$name"; echo "http://10.0.2.2:8000/live/a/b/$i.ts"; done; } > www/s.m3u <<'EOF'
-US ❖ SPORTS|US ★ ESPN FHD
-US ❖ SPORTS|US ★ ESPN 2 FHD
-US ❖ SPORTS|US ★ FS1 HD
-US ❖ SPORTS|US ★ NFL NETWORK
-US ❖ SPORTS|US ★ ACC NETWORK
+US ❖ 24/7|US ★ 24/7 SEINFELD
+US ❖ 24/7|US ★ 24/7 FRIENDS
+US ❖ 24/7|US ★ 24/7 THE OFFICE
+US ❖ 24/7|US ★ 24/7 CSI
+US ❖ 24/7|US ★ 24/7 LAW AND ORDER
+US ❖ 24/7|US ★ 24/7 FAMILY GUY
+US ❖ 24/7|US ★ 24/7 SOUTH PARK
+US ❖ 24/7|US ★ 24/7 CHEERS
+US ❖ PPV EVENTS|US ★ PPV EVENT 01
+US ❖ PPV EVENTS|US ★ PPV EVENT 02
+US ❖ PPV EVENTS|US ★ PPV EVENT 03
+US ❖ PPV EVENTS|US ★ PPV EVENT 04
+US ❖ PPV EVENTS|US ★ PPV EVENT 05
+US ❖ PPV EVENTS|US ★ PPV EVENT 06
+US ❖ PPV EVENTS|US ★ PPV EVENT 07
+US ❖ PPV EVENTS|US ★ PPV EVENT 08
+US ❖ PPV EVENTS|US ★ PPV EVENT 09
+US ❖ PPV EVENTS|US ★ PPV EVENT 10
+US ❖ PPV EVENTS|US ★ PPV EVENT 11
+US ❖ PPV EVENTS|US ★ PPV EVENT 12
+US ❖ PPV EVENTS|US ★ PPV EVENT 13
+US ❖ PPV EVENTS|US ★ PPV EVENT 14
+US ❖ PPV EVENTS|US ★ PPV EVENT 15
+US ❖ PPV EVENTS|US ★ PPV EVENT 16
+US ❖ PPV EVENTS|US ★ PPV EVENT 17
+US ❖ PPV EVENTS|US ★ PPV EVENT 18
+US ❖ PPV EVENTS|US ★ PPV EVENT 19
+US ❖ PPV EVENTS|US ★ PPV EVENT 20
+US ❖ PPV EVENTS|US ★ PPV EVENT 21
+US ❖ PPV EVENTS|US ★ PPV EVENT 22
+US ❖ PPV EVENTS|US ★ PPV EVENT 23
+US ❖ PPV EVENTS|US ★ PPV EVENT 24
+US ❖ PPV EVENTS|US ★ PPV EVENT 25
+US ❖ PPV EVENTS|US ★ PPV EVENT 26
+US ❖ PPV EVENTS|US ★ PPV EVENT 27
+US ❖ PPV EVENTS|US ★ PPV EVENT 28
+US ❖ PPV EVENTS|US ★ PPV EVENT 29
+US ❖ PPV EVENTS|US ★ PPV EVENT 30
+US ❖ PPV EVENTS|US ★ ESPN+ 01 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 02 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 03 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 04 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 05 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 06 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 07 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 08 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 09 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 10 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 11 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 12 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 13 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 14 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 15 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 16 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 17 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 18 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 19 : NO EVENT
+US ❖ PPV EVENTS|US ★ ESPN+ 20 : NO EVENT
+US ❖ LOCALS|US ★ ABC 7 NEW YORK (WABC)
+US ❖ LOCALS|US ★ CBS 2 NEW YORK (WCBS)
+US ❖ LOCALS|US ★ NBC 4 NEW YORK
+US ❖ LOCALS|US ★ FOX 5 NEW YORK
+US ❖ LOCALS|US ★ FOX 5 ATLANTA
+US ❖ LOCALS|US ★ ABC 7 LOS ANGELES (KABC)
+US ❖ LOCALS|US ★ CBS 2 LOS ANGELES (KCBS)
+US ❖ LOCALS|US ★ NBC 4 LOS ANGELES (KNBC)
+US ❖ LOCALS|US ★ FOX 11 LOS ANGELES (KTTV)
+US ❖ LOCALS|US ★ CW 5 LOS ANGELES (KTLA)
 US ❖ ENTERTAINMENT|US ★ USA NETWORK HD
+US ❖ ENTERTAINMENT|US ★ USA NETWORK ᴿᴬᵂ
 US ❖ ENTERTAINMENT|US ★ COMEDY CENTRAL ᴿᴬᵂ
+US ❖ ENTERTAINMENT|US ★ COMEDY CENTRAL HD
 US ❖ ENTERTAINMENT|US ★ A&E HD
 US ❖ ENTERTAINMENT|US ★ HGTV 4K
-US ❖ ENTERTAINMENT|US ★ HBO EAST
+US ❖ ENTERTAINMENT|US ★ HGTV HD
+US ❖ ENTERTAINMENT|US ★ HGTV WEST
+US ❖ ENTERTAINMENT|US ★ TNT FHD
+US ❖ ENTERTAINMENT|US ★ TNT WEST
+US ❖ ENTERTAINMENT|US ★ TBS HD
+US ❖ ENTERTAINMENT|US ★ FX HD
+US ❖ ENTERTAINMENT|US ★ AMC HD
+US ❖ ENTERTAINMENT|US ★ BRAVO HD
+US ❖ ENTERTAINMENT|US ★ E! HD
+US ❖ ENTERTAINMENT|US ★ SYFY HD
+US ❖ ENTERTAINMENT|US ★ PARAMOUNT NETWORK HD
+US ❖ ENTERTAINMENT|US ★ TLC HD
+US ❖ ENTERTAINMENT|US ★ DISCOVERY CHANNEL HD
+US ❖ ENTERTAINMENT|US ★ FOOD NETWORK HD
+US ❖ ENTERTAINMENT|US ★ HISTORY HD
+US ❖ ENTERTAINMENT|US ★ LIFETIME HD
+US ❖ ENTERTAINMENT|US ★ HALLMARK CHANNEL HD
+US ❖ ENTERTAINMENT|US ★ ANIMAL PLANET HD
+US ❖ ENTERTAINMENT|US ★ NATIONAL GEOGRAPHIC HD
+US ❖ ENTERTAINMENT|US ★ INVESTIGATION DISCOVERY HD
+US ❖ ENTERTAINMENT|US ★ TRAVEL CHANNEL HD
+US ❖ ENTERTAINMENT|US ★ MTV HD
+US ❖ ENTERTAINMENT|US ★ BET HD
+US ❖ SPORTS|US ★ ESPN HD
+US ❖ SPORTS|US ★ ESPN FHD
+US ❖ SPORTS|US ★ ESPN 4K
+US ❖ SPORTS|US ★ ESPN 2 FHD
+US ❖ SPORTS|US ★ FS1 HD
+US ❖ SPORTS|US ★ FS2 HD
+US ❖ SPORTS|US ★ NFL NETWORK
+US ❖ SPORTS|US ★ NBA TV HD
+US ❖ SPORTS|US ★ MLB NETWORK HD
+US ❖ SPORTS|US ★ NHL NETWORK HD
+US ❖ SPORTS|US ★ GOLF CHANNEL HD
+US ❖ SPORTS|US ★ ACC NETWORK
+US ❖ SPORTS|US ★ SEC NETWORK HD
+US ❖ SPORTS|US ★ BIG TEN NETWORK HD
+US ❖ SPORTS|US ★ YES NETWORK HD
+US ❖ SPORTS|US ★ SPECTRUM SPORTSNET LA HD
 US ❖ NEWS|US ★ CNN HD
 US ❖ NEWS|US ★ FOX NEWS
-US ❖ LOCALS|US ★ NBC 4 NEW YORK
-US ❖ LOCALS|US ★ FOX 5 ATLANTA
-US ❖ LOCALS|US ★ CBS 2 LOS ANGELES (KCBS)
+US ❖ NEWS|US ★ MSNBC HD
+US ❖ NEWS|US ★ CNBC HD
+US ❖ NEWS|US ★ FOX BUSINESS HD
+US ❖ NEWS|US ★ NEWSNATION HD
+US ❖ NEWS|US ★ BLOOMBERG HD
+US ❖ KIDS|US ★ DISNEY CHANNEL HD
+US ❖ KIDS|US ★ DISNEY JUNIOR HD
+US ❖ KIDS|US ★ NICKELODEON HD
+US ❖ KIDS|US ★ CARTOON NETWORK HD
+US ❖ MOVIES|US ★ HBO EAST
+US ❖ MOVIES|US ★ HBO 2 HD
+US ❖ MOVIES|US ★ CINEMAX HD
+US ❖ MOVIES|US ★ SHOWTIME HD
+US ❖ MOVIES|US ★ STARZ HD
+US ❖ MOVIES|US ★ TCM HD
 UK ❖ GENERAL|UK ★ BBC ONE FHD
 UK ❖ GENERAL|UK ★ DISCOVERY CHANNEL
+UK ❖ GENERAL|UK ★ CNN HD
 EOF
 python3 -m http.server 8000 -d www >/dev/null 2>&1 & server=$!; trap 'freezes; kill $server $LOGCAT; pkill -f "adb logcat"' EXIT # left running, it holds the job open
 
@@ -33,16 +149,14 @@ go_to 'Playlists & Guides' KEYCODE_DPAD_DOWN 6; key KEYCODE_DPAD_CENTER 2
 go_to 'Add M3U Playlist' KEYCODE_DPAD_DOWN 10; key KEYCODE_DPAD_CENTER 3; dump 51-form
 key KEYCODE_DPAD_CENTER 1; write Strong8K; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 1; write 10.0.2.2:8000/s.m3u; dump 52-form-filled
 go_to '^(Cancel|Save)' KEYCODE_DPAD_DOWN 12; go_to '^Save' KEYCODE_DPAD_RIGHT 2; key KEYCODE_DPAD_CENTER 25; dump 53-added
-go_to 'Fill Missing Guide' KEYCODE_DPAD_DOWN 16; key KEYCODE_DPAD_CENTER 4; dump 54-countries
-key KEYCODE_DPAD_CENTER 1; key KEYCODE_DPAD_DOWN 1; key KEYCODE_DPAD_CENTER 1; dump 55-picked
-go_to 'Update Guide' KEYCODE_DPAD_RIGHT 3; key KEYCODE_DPAD_CENTER 5; dump 56-updating
-t0=$(date +%s); for i in $(seq 1 40); do sleep 15; adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; [ $i -gt 8 ] && ! adb shell cat /sdcard/ui.xml | grep -qiE 'Downloading|Reading|Matching|Updating' && break; done
-echo "guide update watched for $(( $(date +%s) - t0 )) s" >> steps.txt; dump 57-updated
-key KEYCODE_DPAD_UP 1; go_to 'Fill Missing Guide' KEYCODE_DPAD_DOWN 8; key KEYCODE_DPAD_CENTER 4; dump 58-countries-after; key KEYCODE_BACK 2
-fresh 6
-for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; sleep 2
-for i in 1 2 3 4; do key KEYCODE_DPAD_DOWN 0.6; done
-key KEYCODE_DPAD_CENTER 20; dump 59-guide
-for i in $(seq 1 9); do key KEYCODE_DPAD_DOWN 0.8; done; sleep 3; dump 60-guide-down
+# Nothing is switched on by hand: Live TV opens on USA Channels, and adds the public guides for it by itself.
+open_live() { # the side menu's Live TV row
+  fresh 8; for i in $(seq 1 10); do key KEYCODE_DPAD_LEFT 0.4; done; sleep 2; go_to '^Live TV' KEYCODE_DPAD_DOWN 10; key KEYCODE_DPAD_CENTER 20
+}
+open_live; dump 54-guide-first
+sleep 240; dump 55-guide-filled
+for n in 1 2 3 4 5; do for i in $(seq 1 7); do key KEYCODE_DPAD_DOWN 0.6; done; sleep 2; dump "56-guide-down-$n"; done
+open_live; dump 57-guide-again
+key KEYCODE_DPAD_LEFT 3; dump 58-groups; for i in 1 2 3 4 5 6; do key KEYCODE_DPAD_DOWN 0.8; done; key KEYCODE_DPAD_CENTER 4; dump 59-other-group
 adb shell "cat \$(find /data/data/$PKG/files /data/data/$PKG/databases -iname '*report*' 2>/dev/null) /dev/null" | tail -80 | cut -c1-300 >> steps.txt
 echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt

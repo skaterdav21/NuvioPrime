@@ -508,6 +508,7 @@ internal fun LiveTvSettingsContent(
                     onToggle = { toggle("groups") }
                 ) {
                     SubHeading(context.getString(R.string.iptv_settings_built_in_groups))
+                    UsGuideSettings(s, viewModel) { update(it) }
                     SettingsToggleRow(
                         context.getString(R.string.iptv_settings_show_favorites),
                         context.getString(R.string.iptv_settings_the_group_of_channels_you_ve_marked_as),

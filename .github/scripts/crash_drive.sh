@@ -89,6 +89,7 @@ if [ "$MODE" != phone ]; then
     sed "s|</permissions>|<feature name=\"android.hardware.type.television\"/><feature name=\"android.software.leanback\"/></permissions>|" $f > $t
     chmod 644 $t; mount -o bind $t $f && echo mounted' >> steps.txt 2>&1
   adb shell locksettings set-disabled true >> steps.txt 2>&1
+  adb shell setprop persist.sys.timezone America/Los_Angeles
   adb shell stop; sleep 3; adb shell setprop sys.boot_completed 0; adb shell start
   for i in $(seq 1 60); do [ "$(adb shell getprop sys.boot_completed | tr -d '\r')" = 1 ] && break; sleep 3; done
   sleep 20; 

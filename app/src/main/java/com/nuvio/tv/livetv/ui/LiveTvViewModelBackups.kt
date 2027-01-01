@@ -46,11 +46,13 @@ fun LiveTvViewModel.backupsFor(ch: LiveChannel): List<LiveChannel> {
             .mapNotNull { channelByKey(it.key) }.filter(::canOfferAsBackup)
         return if (others.isEmpty()) emptyList() else listOf(ch) + others
     }
-    val candidates = hooks.backupCandidates(ch.name)
+    // Its own name: the USA Channels page shows a shorter one.
+    val name = channelByKey(baseKey)?.name ?: ch.name
+    val candidates = hooks.backupCandidates(name)
     if (candidates.isEmpty()) return emptyList()
     val s = settings.value
     val locked = userState.value.lockedGroups
-    val note = stationNote(ch.name)
+    val note = stationNote(name)
     val others = candidates.asSequence()
         .filter { it.key != baseKey }
         .filter(::guideBackupLanguage)

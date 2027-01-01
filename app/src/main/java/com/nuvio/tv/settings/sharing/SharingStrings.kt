@@ -212,6 +212,8 @@ internal object SharingStrings {
         "live/search_preview" to R.string.sharing_f_live_search_preview,
         "live/sequential_numbers" to R.string.sharing_f_live_sequential_numbers,
         "live/show_all_group" to R.string.sharing_f_live_show_all_group,
+        "live/us_guide" to R.string.sharing_f_live_us_guide,
+        "live/us_guide_city" to R.string.sharing_f_live_us_guide_city,
         "live/show_channel_logos" to R.string.sharing_f_live_show_channel_logos,
         "live/show_channel_names" to R.string.sharing_f_live_show_channel_names,
         "live/show_channel_numbers" to R.string.sharing_f_live_show_channel_numbers,

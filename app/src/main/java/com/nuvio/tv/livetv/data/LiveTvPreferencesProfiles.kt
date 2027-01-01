@@ -263,7 +263,9 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         autoPlayLastChannel = p[Keys.autoPlayLast] ?: d.autoPlayLastChannel,
         rememberLastGroup = p[Keys.rememberGroup] ?: d.rememberLastGroup,
         // Older settings only have the "Open on last group" switch: on = Last group, off = Default group.
+        // Settings saved before the USA Channels page (no usGuide yet) open on it, unless they say Favorites.
         openGroup = p[Keys.openGroup]?.let { runCatching { OpenGroup.valueOf(it) }.getOrNull() }
+            ?.let { if (it == OpenGroup.LAST && p[Keys.usGuide] == null) OpenGroup.DEFAULT else it }
             ?: if (p[Keys.rememberGroup] ?: d.rememberLastGroup) OpenGroup.LAST else OpenGroup.DEFAULT,
         openFullscreenOnSelect = p[Keys.fullscreenOnSelect] ?: d.openFullscreenOnSelect,
         infoBannerSeconds = p[Keys.bannerSeconds] ?: d.infoBannerSeconds,
@@ -288,6 +290,9 @@ internal fun LiveTvPreferences.buildSettings(p: Preferences): LiveTvSettings {
         onDemandSearchCatalog = p[Keys.vodSearchCatalog] ?: d.onDemandSearchCatalog,
         onDemandSearchOnDemand = p[Keys.vodSearchOnDemand] ?: d.onDemandSearchOnDemand,
         showAllChannelsGroup = p[Keys.showAllGroup] ?: d.showAllChannelsGroup,
+        usGuide = p[Keys.usGuide] ?: d.usGuide,
+        usCity = p[Keys.usCity] ?: d.usCity,
+        usGuideFilled = p[Keys.usGuideFilled] ?: d.usGuideFilled,
         resumeLastInPreview = p[Keys.resumeInPreview] ?: d.resumeLastInPreview,
         showGroupCounts = p[Keys.showGroupCounts] ?: d.showGroupCounts,
         groupIcons = p[Keys.groupIcons] ?: d.groupIcons,

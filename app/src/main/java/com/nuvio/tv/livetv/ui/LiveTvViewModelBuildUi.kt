@@ -10,6 +10,7 @@ import android.content.Context
 import androidx.annotation.StringRes
 import com.nuvio.tv.R
 import com.nuvio.tv.core.util.withAppLocale
+import com.nuvio.tv.livetv.data.UsLineup
 import com.nuvio.tv.livetv.data.archiveCovers
 import com.nuvio.tv.livetv.model.GuideListings
 import androidx.collection.MutableScatterSet
@@ -47,8 +48,9 @@ internal fun buildUi(
     exactGroup: Boolean = false,
     stations: GuideStations? = null,
     /** For the special groups' names in the app's language; null keeps the English names. */
-    context: Context? = null
-): LiveTvUiState = prepareGuideLists(channels, user, s, stations, context).select(groupIdRaw, query, hasSrc, exactGroup, emptySet())
+    context: Context? = null,
+    us: UsLineup.View? = null,
+): LiveTvUiState = prepareGuideLists(channels, user, s, stations, context, us = us).select(groupIdRaw, query, hasSrc, exactGroup, emptySet())
 
 /** How far ahead the guide's search looks for shows with the searched name. */
 internal const val GUIDE_SEARCH_SHOWS_AHEAD_MS = 24L * 60 * 60 * 1000
@@ -68,6 +70,8 @@ internal fun prepareGuideLists(
     context: Context? = null,
     placementSources: List<LiveChannel> = channels,
     placementCoverage: Map<String, Boolean> = emptyMap(),
+    /** For the USA Channels page; null: no such page. */
+    us: UsLineup.View? = null,
 ): GuideLists {
     val visibility = liveTvChannelVisibility(channels, user, s)
     val notHidden = visibility.notHidden
@@ -182,6 +186,8 @@ internal fun prepareGuideLists(
     fun groupTitle(resId: Int, fallback: String): String = localized?.getString(resId) ?: fallback
     val groups = mutableListOf<ChannelGroup>()
     groups += ChannelGroup(ChannelGroup.SEARCH, com.nuvio.tv.livetv.model.SpecialGroupTitles.search(), 0, special = true)
+    val usPage = us?.takeIf { s.usGuide }?.let { UsLineup.page(visible, it, s.usCity, user.channelNames.keys) }?.takeIf { it.channels.isNotEmpty() }
+    if (usPage != null) groups += ChannelGroup(ChannelGroup.US, com.nuvio.tv.livetv.model.SpecialGroupTitles.us(), usPage.channels.size, special = true)
     if (s.showFavoritesGroup) groups += ChannelGroup(ChannelGroup.FAVORITES, com.nuvio.tv.livetv.model.SpecialGroupTitles.favorites(), countRows(favorites), special = true)
     if (s.showRecentGroup) groups += ChannelGroup(ChannelGroup.RECENT, com.nuvio.tv.livetv.model.SpecialGroupTitles.recent(), countRows(recent), special = true)
     if (s.showAllChannelsGroup) groups += ChannelGroup(ChannelGroup.ALL, com.nuvio.tv.livetv.model.SpecialGroupTitles.all(), countRows(visible), special = true)
@@ -257,6 +263,7 @@ internal fun prepareGuideLists(
     groups += pinned
 
     val defaultGroupId = when {
+        usPage != null -> ChannelGroup.US
         s.showAllChannelsGroup -> ChannelGroup.ALL
         pinned.isNotEmpty() -> pinned.first().id
         s.showFavoritesGroup -> ChannelGroup.FAVORITES
@@ -272,6 +279,7 @@ internal fun prepareGuideLists(
             else -> groupIdRaw?.takeIf { id -> groups.any { it.id == id } } ?: defaultGroupId
         }
     val rawList = when {
+        groupId == ChannelGroup.US && usPage != null -> usPage.channels
         groupId == ChannelGroup.ALL && s.showAllChannelsGroup -> ordered(ChannelGroup.ALL, visible)
         // Favorites follow Name / Number sort, until you move a channel in them by hand:
         // from then on they keep your order (picking a sort again in Settings undoes that).
@@ -298,7 +306,7 @@ internal fun prepareGuideLists(
         val selectedRows = if (rawList === sortedVisible) allRows else stations?.rows(rawList)
     val guideList = selectedRows?.channels ?: rawList
     // TiviMate's number override: 1, 2, 3… in the order the group shows them.
-    val list = if (s.sequentialNumbers && groupId != ChannelGroup.SEARCH) {
+    val list = if (s.sequentialNumbers && groupId != ChannelGroup.SEARCH && groupId != ChannelGroup.US) {
             guideList.mapIndexed { i, c -> if (c.number == i + 1) c else c.copy(number = i + 1) }
     } else guideList
         LiveTvUiState(
@@ -312,6 +320,7 @@ internal fun prepareGuideLists(
         searchQuery = query,
             orderableGroupIds = orderableGroupIds,
         customGroups = custom,
+        usRows = if (groupId == ChannelGroup.US) usPage?.rowOf.orEmpty() else emptyMap(),
         defaultGroupId = defaultGroupId
     )
     }
@@ -328,8 +337,9 @@ internal fun LiveTvUiState.resolvePreviousChannel(key: String?, lookup: (String)
     return lookup(key)
 }
 
-internal fun channelInGroup(channel: LiveChannel, groupId: String, user: LiveUserState): Boolean = when {
+internal fun channelInGroup(channel: LiveChannel, groupId: String, user: LiveUserState, usFeeds: Set<String> = emptySet()): Boolean = when {
     groupId == ChannelGroup.ALL -> true
+    groupId == ChannelGroup.US -> ChannelPlacement.baseKeyOf(channel.key) in usFeeds
     groupId == ChannelGroup.FAVORITES -> channel.key in user.favorites
     groupId == ChannelGroup.RECENT -> channel.key in user.recent
     groupId.startsWith(ChannelGroup.CUSTOM_PREFIX) ->

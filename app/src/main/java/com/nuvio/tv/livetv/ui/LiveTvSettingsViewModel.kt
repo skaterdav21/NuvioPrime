@@ -293,6 +293,10 @@ class LiveTvSettingsViewModel @Inject constructor(
         kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
             repository.guideCountries(prefs.currentEpgSources(), prefs.userState.first().epgOverrides.keys)
         }
+    /** The cities whose stations the USA Channels page can show, and the one it shows when none is picked. */
+    internal suspend fun usCities(): Pair<List<String>, String?> = kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.Default) {
+        com.nuvio.tv.livetv.data.UsLineup.index(repository.guideChannels.value).let { it.cities to it.city("") }
+    }
     fun setGuideCountries(on: Set<String>) = viewModelScope.launch { repository.setGuideCountries(on) }
     fun saveEpg(source: EpgSource) = viewModelScope.launch { repository.updateEpg(source) }
     fun removeEpg(id: String) = viewModelScope.launch { repository.removeEpg(id) }

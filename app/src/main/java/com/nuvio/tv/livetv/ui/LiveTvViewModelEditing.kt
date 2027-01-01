@@ -56,7 +56,7 @@ fun LiveTvViewModel.moveFavorite(channel: LiveChannel, delta: Int) = viewModelSc
 }
 /** A group's channels as the guide shows them (for Pick favorites from the group menu). */
 fun LiveTvViewModel.channelsInGroup(groupId: String): List<LiveChannel> =
-    buildUi(displayChannels.value, userState.value, settings.value, groupId, "", true, exactGroup = true, context = recorder.appContext).channels
+    buildUi(displayChannels.value, userState.value, settings.value, groupId, "", true, exactGroup = true, context = recorder.appContext, us = usGuide.value).channels
 /** Saves Pick favorites: of [inList], exactly [chosen] are favorites. */
 fun LiveTvViewModel.saveFavorites(inList: List<LiveChannel>, chosen: Set<String>) = viewModelScope.launch {
     prefs.setFavoritesIn(inList.map { it.key }, chosen)
@@ -69,6 +69,7 @@ fun LiveTvViewModel.hideGroup(groupId: String) = viewModelScope.launch {
         ChannelGroup.FAVORITES -> prefs.updateSettings { it.copy(showFavoritesGroup = false) }
         ChannelGroup.RECENT -> prefs.updateSettings { it.copy(showRecentGroup = false) }
         ChannelGroup.ALL -> prefs.updateSettings { it.copy(showAllChannelsGroup = false) }
+        ChannelGroup.US -> prefs.updateSettings { it.copy(usGuide = false) }
         else -> prefs.setGroupHidden(groupId, true)
     }
     if (session.currentGroupId.value == groupId) selectGroup(uiState.value.defaultGroupId)
@@ -183,11 +184,11 @@ fun LiveTvViewModel.shownChannel(key: String?): LiveChannel? =
 
 // ------------------------------------------------------------ recording
 /**
- * Groups you can reorder: not Search or Recently watched (that one follows what you watch).
+ * Groups you can reorder: not Search, USA Channels (a fixed order) or Recently watched (that one follows what you watch).
  * Playlist groups only with Playlist order (Name and Number sort them, so a moved channel
  * wouldn't stay put); Favorites and your own groups always (they keep your order once moved).
  */
-fun LiveTvViewModel.canReorder(groupId: String) = groupId != ChannelGroup.SEARCH && groupId != ChannelGroup.RECENT &&
+fun LiveTvViewModel.canReorder(groupId: String) = groupId != ChannelGroup.SEARCH && groupId != ChannelGroup.RECENT && groupId != ChannelGroup.US &&
     (settings.value.channelSort == ChannelSort.PLAYLIST || isOwnList(groupId))
 internal fun LiveTvViewModel.isOwnList(groupId: String) =
     groupId == ChannelGroup.FAVORITES || groupId.startsWith(ChannelGroup.CUSTOM_PREFIX)

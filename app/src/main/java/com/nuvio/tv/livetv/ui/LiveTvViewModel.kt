@@ -10,6 +10,7 @@ import com.nuvio.tv.core.performance.unlessPerformanceMode
 import com.nuvio.tv.livetv.data.LiveTvPreferences
 import com.nuvio.tv.livetv.data.LiveTvRepository
 import com.nuvio.tv.livetv.data.LiveTvStatus
+import com.nuvio.tv.livetv.data.UsLineup
 import com.nuvio.tv.livetv.model.ChannelGroup
 import com.nuvio.tv.livetv.model.ChannelPlacement
 import com.nuvio.tv.livetv.model.ChannelSort
@@ -118,10 +119,13 @@ data class LiveTvUiState(
     val orderableGroupIds: List<String> = emptyList(),
     val customGroups: List<ChannelGroup> = emptyList(),
     /** Where "back" and fallbacks go: All channels, or the first group when that's hidden. */
-    val defaultGroupId: String = ChannelGroup.ALL
+    val defaultGroupId: String = ChannelGroup.ALL,
+    /** On the USA Channels page: each feed of its channels, and the one shown for it. */
+    val usRows: Map<String, String> = emptyMap(),
 ) {
     fun rowKey(key: String?, rows: GuideStationRows? = selectedRows): String? =
-        if (key == null || stations == null) key else rows?.representative?.get(stations.station(key)) ?: key
+        if (key != null && rows === selectedRows && key in usRows) usRows[key]
+        else if (key == null || stations == null) key else rows?.representative?.get(stations.station(key)) ?: key
 
     internal fun alternatives(key: String): List<LiveChannel> =
         stations?.let { selectedRows?.alternatives?.get(it.station(ChannelPlacement.baseKeyOf(key))) }.orEmpty()
@@ -403,6 +407,18 @@ class LiveTvViewModel @Inject constructor(
         // the other Guide inputs, without queuing older catalogues while the UI attaches.
         .buffer(0).shareIn(viewModelScope, SharingStarted.Eagerly, replay = 1)
 
+    /** The USA Channels page's channels, found once per playlist load, and which of them have listings. */
+    @OptIn(ExperimentalCoroutinesApi::class)
+    internal val usGuide: StateFlow<UsLineup.View?> = prefs.settings.map { it.usGuide }.distinctUntilChanged().flatMapLatest { on ->
+        if (!on) flowOf(null) else combine(
+            repository.guideChannels.map { UsLineup.index(it) },
+            repository.autoMatches, userState.map { it.epgOverrides.keys }.distinctUntilChanged(),
+        ) { index, matches, own ->
+            UsLineup.View(index, index.feeds.keys.filterTo(HashSet()) { it in matches || it in own })
+        }.distinctUntilChanged { a, b -> a.index === b.index && a.guided == b.guided }
+    }.flowOn(BackgroundWork.channelIndexing).stateIn(viewModelScope, SharingStarted.Eagerly, null)
+    internal val usFeeds: Set<String> get() = usGuide.value?.index?.feeds?.keys.orEmpty()
+
     private val guideLists = combine(
         guideFilteredChannels,
         // Only what the lists use: saving the last channel, its picture quality or audio track
@@ -413,9 +429,11 @@ class LiveTvViewModel @Inject constructor(
         },
         combine(prefs.settings, com.nuvio.tv.livetv.model.PlaylistGroupOrder.changes) { settings, _ -> settings },
         com.nuvio.tv.livetv.parental.ParentalControls.unlocked,
-        stationIndex,
-    ) { channels, user, s, _, index ->
+        combine(stationIndex, usGuide) { index, us -> index to us },
+    ) { channels, user, s, _, (index, us) ->
         val (indexedSize, stations) = index
+        // Live TV opens on this page, so nothing is shown from before it was looked for.
+        if (s.usGuide && channels.all.isNotEmpty() && us?.index?.size != channels.all.size) return@combine null
         // The display and station flows observe the same catalog independently. Do not sort
         // all channels against the previous empty index while the real grouping is in flight.
         if (s.groupDuplicateChannels && channels.all.isNotEmpty() &&
@@ -423,7 +441,7 @@ class LiveTvViewModel @Inject constructor(
         withContext(BackgroundWork.channelIndexing) {
             prepareGuideLists(
                 channels.shown, user, s, stations.takeIf { s.groupDuplicateChannels }, context = recorder.appContext,
-                placementSources = channels.all, placementCoverage = channels.placements,
+                placementSources = channels.all, placementCoverage = channels.placements, us = us,
             ) to channels.all.isNotEmpty()
         }
     }.filterNotNull()
@@ -529,7 +547,18 @@ class LiveTvViewModel @Inject constructor(
     }
 
     // After uiState above: an init block runs in the order it is written, and this one needs uiState.
-    init { startSoftLaunch() }
+    init {
+        startSoftLaunch()
+        viewModelScope.launch { fillUsGuide() }
+        // Opened on the default group: once the real lists are in, it's that group by name.
+        viewModelScope.launch {
+            uiState.collect { ui ->
+                if (session.currentGroupId.value == null && softRetired && ui.channels.isNotEmpty() && prefs.currentSettings().openGroup == OpenGroup.DEFAULT) {
+                    session.currentGroupId.compareAndSet(null, ui.selectedGroupId)
+                }
+            }
+        }
+    }
 
     /** A channel that won't play: another channel by the same name, if there is one. */
     override fun onLiveFailure(channelKey: String, canTry: (LiveChannel) -> Boolean): Boolean = switchToBackup(channelKey, canTry)
