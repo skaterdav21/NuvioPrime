@@ -1,0 +1,160 @@
+run 53202572453 commit 61e10a156a16241e291eebeeea6f4f291f2157a6
+
+e: file:///home/runner/work/NuvioPrime/NuvioPrime/app/src/main/java/com/nuvio/tv/retrobox/RetroBoxSession.kt:51:9 Platform declaration clash: The following declarations have the same JVM signature (setLink(Ljava/lang/String;)V):
+e: file:///home/runner/work/NuvioPrime/NuvioPrime/app/src/main/java/com/nuvio/tv/retrobox/RetroBoxSession.kt:110:5 Platform declaration clash: The following declarations have the same JVM signature (setLink(Ljava/lang/String;)V):
+> Task :app:compileFullReleaseKotlin FAILED
+FAILURE: Build failed with an exception.
+* What went wrong:
+Execution failed for task ':app:compileFullReleaseKotlin'.
+
+----- tail -----
+C/C++: /home/runner/work/NuvioPrime/NuvioPrime/vpn-android/openvpn/../build/openvpn-sources/ovpn-4f3bdef73245d4ee9e8216c5d65baccc9568f6ef/openvpn/crypto/cryptoalgs.hpp:205:39: warning: bitwise operation between different enumeration types ('openvpn::CryptoAlgs::AlgFlags' and 'openvpn::CryptoAlgs::Mode') is deprecated [-Wdeprecated-enum-enum-conversion]
+C/C++:   205 |     Alg{"AES-256-GCM",        F_CIPHER|AEAD,               32, 12, 16, gcm_limit },
+C/C++:       |                               ~~~~~~~~^~~~~
+C/C++: /home/runner/work/NuvioPrime/NuvioPrime/vpn-android/openvpn/../build/openvpn-sources/ovpn-4f3bdef73245d4ee9e8216c5d65baccc9568f6ef/openvpn/crypto/cryptoalgs.hpp:206:39: warning: bitwise operation between different enumeration types ('openvpn::CryptoAlgs::AlgFlags' and 'openvpn::CryptoAlgs::Mode') is deprecated [-Wdeprecated-enum-enum-conversion]
+C/C++:   206 |     Alg{"CHACHA20-POLY1305",  F_CIPHER|AEAD,               32, 12, 16, 0 },
+C/C++:       |                               ~~~~~~~~^~~~~
+C/C++: /home/runner/work/NuvioPrime/NuvioPrime/vpn-android/build/openvpn-sources/ovpn-4f3bdef73245d4ee9e8216c5d65baccc9568f6ef/client/ovpncli.cpp:116:24: warning: arithmetic between different enumeration types ('openvpn::SessionStats::Stats' and 'openvpn::Error::Type') is deprecated [-Wdeprecated-enum-enum-conversion]
+C/C++:   116 |         return N_STATS + Error::N_ERRORS;
+C/C++:       |                ~~~~~~~ ^ ~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/NuvioPrime/NuvioPrime/vpn-android/build/openvpn-sources/ovpn-4f3bdef73245d4ee9e8216c5d65baccc9568f6ef/client/ovpncli.cpp:121:29: warning: arithmetic between different enumeration types ('openvpn::SessionStats::Stats' and 'openvpn::Error::Type') is deprecated [-Wdeprecated-enum-enum-conversion]
+C/C++:   121 |         if (index < N_STATS + Error::N_ERRORS)
+C/C++:       |                     ~~~~~~~ ^ ~~~~~~~~~~~~~~~
+C/C++: /home/runner/work/NuvioPrime/NuvioPrime/vpn-android/build/openvpn-sources/ovpn-4f3bdef73245d4ee9e8216c5d65baccc9568f6ef/client/ovpncli.cpp:134:29: warning: arithmetic between different enumeration types ('openvpn::SessionStats::Stats' and 'openvpn::Error::Type') is deprecated [-Wdeprecated-enum-enum-conversion]
+C/C++:   134 |         if (index < N_STATS + Error::N_ERRORS)
+C/C++:       |                     ~~~~~~~ ^ ~~~~~~~~~~~~~~~
+C/C++: 13 warnings generated.
+
+> Task :vpn-android:mergeReleaseJniLibFolders
+> Task :vpn-android:mergeReleaseNativeLibs
+> Task :vpn-android:stripReleaseDebugSymbols
+> Task :vpn-android:copyReleaseJniLibsProjectAndLocalJars
+> Task :vpn-android:extractDeepLinksForAarRelease FROM-CACHE
+> Task :vpn-android:extractReleaseAnnotations FROM-CACHE
+> Task :vpn-android:mergeReleaseShaders
+> Task :vpn-android:compileReleaseShaders NO-SOURCE
+> Task :vpn-android:generateReleaseAssets UP-TO-DATE
+> Task :vpn-android:mergeReleaseAssets
+> Task :vpn-android:mergeReleaseGeneratedProguardFiles
+> Task :vpn-android:mergeReleaseConsumerProguardFiles
+> Task :vpn-android:prepareReleaseArtProfile
+> Task :vpn-android:mergeReleaseJavaResource
+> Task :vpn-android:syncReleaseLibJars FROM-CACHE
+> Task :vpn-android:bundleReleaseLocalLintAar
+> Task :mediaservicecore:youtubeapi:checkReleaseAarMetadata
+> Task :mediaservicecore:youtubeapi:mergeReleaseJniLibFolders
+> Task :mediaservicecore:youtubeapi:mergeReleaseNativeLibs NO-SOURCE
+> Task :mediaservicecore:youtubeapi:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:youtubeapi:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:youtubeapi:extractDeepLinksForAarRelease FROM-CACHE
+> Task :mediaservicecore:youtubeapi:extractReleaseAnnotations FROM-CACHE
+> Task :mediaservicecore:youtubeapi:mergeReleaseShaders
+> Task :mediaservicecore:youtubeapi:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:youtubeapi:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:youtubeapi:mergeReleaseAssets
+> Task :mediaservicecore:youtubeapi:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:youtubeapi:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:youtubeapi:prepareReleaseArtProfile
+> Task :mediaservicecore:youtubeapi:mergeReleaseJavaResource
+> Task :mediaservicecore:youtubeapi:syncReleaseLibJars FROM-CACHE
+> Task :mediaservicecore:youtubeapi:bundleReleaseLocalLintAar
+> Task :mediaservicecore:mediaserviceinterfaces:checkReleaseAarMetadata
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseJniLibFolders
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseNativeLibs NO-SOURCE
+> Task :mediaservicecore:mediaserviceinterfaces:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:mediaserviceinterfaces:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:mediaserviceinterfaces:extractDeepLinksForAarRelease FROM-CACHE
+> Task :mediaservicecore:mediaserviceinterfaces:extractReleaseAnnotations FROM-CACHE
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseShaders
+> Task :mediaservicecore:mediaserviceinterfaces:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:mediaserviceinterfaces:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseAssets
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:mediaserviceinterfaces:prepareReleaseArtProfile
+> Task :mediaservicecore:mediaserviceinterfaces:mergeReleaseJavaResource
+> Task :mediaservicecore:mediaserviceinterfaces:syncReleaseLibJars FROM-CACHE
+> Task :mediaservicecore:mediaserviceinterfaces:bundleReleaseLocalLintAar
+> Task :mediaservicecore:sharedutils:checkReleaseAarMetadata
+> Task :mediaservicecore:sharedutils:mergeReleaseJniLibFolders
+> Task :mediaservicecore:sharedutils:mergeReleaseNativeLibs NO-SOURCE
+> Task :mediaservicecore:sharedutils:stripReleaseDebugSymbols NO-SOURCE
+> Task :mediaservicecore:sharedutils:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:sharedutils:extractDeepLinksForAarRelease FROM-CACHE
+> Task :mediaservicecore:sharedutils:extractReleaseAnnotations FROM-CACHE
+> Task :mediaservicecore:sharedutils:mergeReleaseShaders
+> Task :mediaservicecore:sharedutils:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:sharedutils:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:sharedutils:mergeReleaseAssets
+> Task :mediaservicecore:sharedutils:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:sharedutils:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:sharedutils:prepareReleaseArtProfile
+> Task :mediaservicecore:sharedutils:mergeReleaseJavaResource
+> Task :mediaservicecore:sharedutils:syncReleaseLibJars FROM-CACHE
+> Task :mediaservicecore:sharedutils:bundleReleaseLocalLintAar
+> Task :mediaservicecore:j2v8:checkReleaseAarMetadata
+> Task :mediaservicecore:j2v8:mergeReleaseJniLibFolders
+> Task :mediaservicecore:j2v8:mergeReleaseNativeLibs
+> Task :mediaservicecore:j2v8:stripReleaseDebugSymbols
+> Task :mediaservicecore:j2v8:copyReleaseJniLibsProjectAndLocalJars
+> Task :mediaservicecore:j2v8:extractDeepLinksForAarRelease FROM-CACHE
+> Task :mediaservicecore:j2v8:extractReleaseAnnotations FROM-CACHE
+> Task :mediaservicecore:j2v8:mergeReleaseShaders
+> Task :mediaservicecore:j2v8:compileReleaseShaders NO-SOURCE
+> Task :mediaservicecore:j2v8:generateReleaseAssets UP-TO-DATE
+> Task :mediaservicecore:j2v8:mergeReleaseAssets
+> Task :mediaservicecore:j2v8:mergeReleaseGeneratedProguardFiles
+> Task :mediaservicecore:j2v8:mergeReleaseConsumerProguardFiles
+> Task :mediaservicecore:j2v8:prepareReleaseArtProfile
+> Task :mediaservicecore:j2v8:mergeReleaseJavaResource
+> Task :mediaservicecore:j2v8:syncReleaseLibJars FROM-CACHE
+> Task :mediaservicecore:j2v8:bundleReleaseLocalLintAar
+> Task :vpn-android:lintVitalAnalyzeRelease FROM-CACHE
+> Task :vpn-android:writeReleaseLintModelMetadata
+> Task :mediaservicecore:j2v8:lintVitalAnalyzeRelease FROM-CACHE
+> Task :mediaservicecore:j2v8:writeReleaseLintModelMetadata
+> Task :mediaservicecore:sharedutils:writeReleaseLintModelMetadata
+> Task :mediaservicecore:mediaserviceinterfaces:lintVitalAnalyzeRelease FROM-CACHE
+> Task :mediaservicecore:mediaserviceinterfaces:writeReleaseLintModelMetadata
+> Task :mediaservicecore:sharedutils:lintVitalAnalyzeRelease FROM-CACHE
+> Task :mediaservicecore:youtubeapi:lintVitalAnalyzeRelease FROM-CACHE
+> Task :mediaservicecore:youtubeapi:writeReleaseLintModelMetadata
+> Task :vpn-android:generateReleaseLintVitalModel
+> Task :mediaservicecore:j2v8:generateReleaseLintVitalModel
+> Task :mediaservicecore:mediaserviceinterfaces:generateReleaseLintVitalModel
+> Task :mediaservicecore:sharedutils:generateReleaseLintVitalModel
+> Task :mediaservicecore:youtubeapi:generateReleaseLintVitalModel
+> Task :app:compileFullReleaseKotlin
+e: file:///home/runner/work/NuvioPrime/NuvioPrime/app/src/main/java/com/nuvio/tv/retrobox/RetroBoxSession.kt:51:9 Platform declaration clash: The following declarations have the same JVM signature (setLink(Ljava/lang/String;)V):
+    fun `<set-link>`(`<set-?>`: String?): Unit defined in com.nuvio.tv.retrobox.RetroBoxSession
+    fun setLink(raw: String): Unit defined in com.nuvio.tv.retrobox.RetroBoxSession
+e: file:///home/runner/work/NuvioPrime/NuvioPrime/app/src/main/java/com/nuvio/tv/retrobox/RetroBoxSession.kt:110:5 Platform declaration clash: The following declarations have the same JVM signature (setLink(Ljava/lang/String;)V):
+    fun `<set-link>`(`<set-?>`: String?): Unit defined in com.nuvio.tv.retrobox.RetroBoxSession
+    fun setLink(raw: String): Unit defined in com.nuvio.tv.retrobox.RetroBoxSession
+
+> Task :app:compileFullReleaseKotlin FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_5-1798839117710.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/NuvioPrime/NuvioPrime/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':app:compileFullReleaseKotlin'.
+> A failure occurred while executing org.jetbrains.kotlin.compilerRunner.GradleCompilerRunnerWithWorkers$GradleKotlinCompilerWorkAction
+   > Compilation error. See log for more details
+
+* Try:
+> Run with --stacktrace option to get the stack trace.
+> Run with --info or --debug option to get more log output.
+> Run with --scan to get full insights.
+> Get more help at https://help.gradle.org.
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 9.0.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/8.13/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 10m 26s
+212 actionable tasks: 134 executed, 78 from cache
