@@ -11,3 +11,4 @@ adb shell input keyevent --longpress KEYCODE_DPAD_CENTER; sleep 3; dump 72-episo
 go_to 'Watched' KEYCODE_DPAD_DOWN 6 && key KEYCODE_DPAD_CENTER 4; dump 73-episode-watched
 key KEYCODE_DPAD_DOWN 2; dump 74-progress
 fresh; open_title nuvio://detail/movie/tt0133093; walk 75-film 6
+echo "== app process: $(adb shell pidof "$PKG")" >> steps.txt
