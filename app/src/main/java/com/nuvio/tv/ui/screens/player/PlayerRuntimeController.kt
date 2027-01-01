@@ -780,6 +780,8 @@ class PlayerRuntimeController(
     internal var mpvDelayStartAfterAfrSwitch: Boolean = false
     internal var pauseOverlayJob: Job? = null
     internal val pauseOverlayDelayMs = 5000L
+    /** X-Ray was asked for: the next pause screen comes up at once. */
+    internal var pauseOverlayAtOnce = false
     internal val seekProgressSyncDebounceMs = 700L
     internal val audioDelayUs = AtomicLong(0L)
     internal val subtitleDelayUs = AtomicLong(0L)

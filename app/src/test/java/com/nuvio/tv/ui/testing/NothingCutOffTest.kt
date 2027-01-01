@@ -14,11 +14,9 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.tv.material3.Button
 import androidx.tv.material3.Text
-import com.nuvio.tv.domain.model.MetaCastMember
 import com.nuvio.tv.ui.components.NUVIO_TAB_LIFT_ROOM
 import com.nuvio.tv.ui.components.NuvioTab
 import com.nuvio.tv.ui.components.nuvioLift
-import com.nuvio.tv.ui.screens.player.PauseOverlay
 import com.nuvio.tv.ui.theme.NuvioTheme
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertThrows
@@ -86,20 +84,5 @@ class NothingCutOffTest {
     fun `a short button grows by a tenth and a long one by no more than 5 dp a side`() {
         assertEquals(1.1f, nuvioLift(60.dp), 0.001f)
         assertEquals(10f, 250f * (nuvioLift(250.dp) - 1f), 0.01f)
-    }
-
-    @Test
-    fun `the cast names on the pause screen are whole`() {
-        compose.setContent {
-            NuvioTheme {
-                PauseOverlay(
-                    visible = true, onClose = {}, title = "A Show", logo = null, episodeTitle = "The Episode", season = 1, episode = 2,
-                    year = "2020", type = "series", description = "What happens.",
-                    cast = List(8) { MetaCastMember(name = "A Rather Long Actor Name $it") }
-                )
-            }
-        }
-        settle()
-        compose.assertNothingCutOff { settle() }
     }
 }

@@ -228,6 +228,7 @@ fun PlayerScreen(
     val streamsFocusRequester = remember { FocusRequester() }
     val sourceStreamsFocusRequester = remember { FocusRequester() }
     val skipIntroFocusRequester = remember { FocusRequester() }
+    val xRay = remember { PauseXRay() }
     val streamInfoFocusRequester = remember { FocusRequester() }
     val postPlayRecommendationFocusRequester = remember { FocusRequester() }
     val postPlayRecommendationPlayerWindowFocusRequester = remember { FocusRequester() }
@@ -380,7 +381,7 @@ fun PlayerScreen(
             }
             hideControlsAfterStreamInfo = false
         } else if (uiState.showPauseOverlay) {
-            viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
+            if (!xRay.back()) viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
         } else if (uiState.showMoreDialog) {
             closeMoreFromBack()
         } else if (NuTubeMoreActions.close()) {
@@ -913,7 +914,7 @@ fun PlayerScreen(
                         shouldConfirmNextEpisodeOnEnd ||
                         uiState.postPlayMode is PostPlayMode.StillWatching ||
                         postPlayRecommendationState.isVisible ||
-                        uiState.error != null
+                        uiState.error != null || (uiState.showPauseOverlay && xRay.open)
                 if (viewModel.handleRemoteMediaKey(keyEvent.nativeKeyEvent, uiState.showPauseOverlay)) return@onKeyEvent true // Play/Pause stays with the video always, or Android hands it to Music (PlayerMediaKeys.kt).
                 if (panelOrDialogOpen) return@onKeyEvent false
 
@@ -946,9 +947,8 @@ fun PlayerScreen(
                             KeyEvent.KEYCODE_MEDIA_PLAY -> viewModel.setRemotePaused(false)
                             KeyEvent.KEYCODE_MEDIA_PAUSE -> viewModel.setRemotePaused(true)
                             KeyEvent.KEYCODE_MEDIA_STOP -> exitPlayer()
-                            else -> {
-                                viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
-                            }
+                            KeyEvent.KEYCODE_DPAD_UP -> if (!xRay.openIfAny()) viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
+                            else -> viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay)
                         }
                         return@onKeyEvent true
                     }
@@ -1371,24 +1371,13 @@ fun PlayerScreen(
             )
         }
 
-        PauseOverlay(
+        PauseScreenHost(
+            viewModel, uiState,
             visible = uiState.showPauseOverlay && !uprightNow && uiState.error == null &&
                 !uiState.showLoadingOverlay && !postPlayRecommendationState.isVisible,
-            onClose = { viewModel.onEvent(PlayerEvent.OnDismissPauseOverlay) },
-            title = uiState.title,
-            logo = uiState.logo,
-            episodeTitle = uiState.currentEpisodeTitle,
-            season = uiState.shownEpisode.first,
-            episode = uiState.shownEpisode.second,
-            year = uiState.releaseYear,
-            type = uiState.contentType,
-            description = uiState.description,
-            cast = uiState.castMembers,
-            showClock = !uiState.isLive,
-            modifier = Modifier
-                .fillMaxSize()
-                .zIndex(2.5f)
-                .then(playerControlsDim)
+            xRay = xRay,
+            playerFocus = containerFocusRequester,
+            modifier = Modifier.fillMaxSize().zIndex(2.5f).then(playerControlsDim)
         )
 
         StreamInfoOverlay(
@@ -1540,7 +1529,7 @@ fun PlayerScreen(
             },
             modifier = Modifier
                 .align(Alignment.BottomStart)
-                .padding(start = NuvioTheme.spacing.xxl)
+                .padding(start = if (uiState.stageControls && !phoneDevice) NuvioTheme.spacing.huge else NuvioTheme.spacing.xxl)
                 .offset { IntOffset(0, -skipButtonBottomPaddingState.value.roundToPx()) }
                 .zIndex(2.1f)
                 .then(playerControlsDim)
@@ -1786,7 +1775,11 @@ fun PlayerScreen(
                 },
                 onHideControls = { viewModel.hideControls() },
                 onBack = { exitPlayer() },
-                skipButtonVisible = skipButtonActuallyVisible
+                skipButtonVisible = skipButtonActuallyVisible,
+                onShowXRay = {
+                    xRay.show()
+                    viewModel.openPauseScreenNow()
+                }.takeIf { uiState.pauseOverlayEnabled && !uiState.isLive }
             )
         }
 

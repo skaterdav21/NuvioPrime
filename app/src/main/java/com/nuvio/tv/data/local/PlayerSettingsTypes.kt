@@ -334,6 +334,9 @@ data class PlayerSettings(
     val showPlayerLoadingStatus: Boolean = true,
     val playbackIssueReportsEnabled: Boolean = false,
     val pauseOverlayEnabled: Boolean = true,
+    val pauseScreenParts: Set<PauseScreenPart> = PauseScreenPart.entries.toSet(),
+    /** The film player's big controls: title on top, Play in the middle, named buttons along the bottom. */
+    val stageControls: Boolean = true,
     val osdClockEnabled: Boolean = true,
     val skipIntroEnabled: Boolean = true,
     val parentalGuideEnabled: Boolean = true,
@@ -353,7 +356,7 @@ data class PlayerSettings(
      * Chapters on the progress bar and in the chapters panel, for both engines. ExoPlayer reads
      * Matroska chapters itself over HTTP; mpv lists them. Chapters still feed skip intro when off.
      */
-    val exoChaptersEnabled: Boolean = false,
+    val exoChaptersEnabled: Boolean = true,
     /** The current chapter's title above the progress bar, when chapters are shown. */
     val chapterTitleEnabled: Boolean = true,
     val mpvHi10pGnextSoftwareFallbackEnabled: Boolean = false,

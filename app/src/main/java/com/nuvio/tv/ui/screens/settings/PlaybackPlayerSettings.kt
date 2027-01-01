@@ -6,6 +6,7 @@ import androidx.compose.ui.unit.dp
 import com.nuvio.tv.R
 import com.nuvio.tv.data.local.AutoSkipSegmentType
 import com.nuvio.tv.data.local.InternalPlayerEngine
+import com.nuvio.tv.data.local.PauseScreenPart
 import com.nuvio.tv.data.local.PlayerPreference
 import com.nuvio.tv.data.local.PlayerSettings
 
@@ -146,6 +147,25 @@ private fun AutoSkipToggle(
     )
 }
 
+/** One part of the pause screen: on only while the pause screen itself is. */
+@Composable
+private fun PauseScreenToggle(
+    part: PauseScreenPart,
+    title: Int,
+    subtitle: Int,
+    settings: PlayerSettings,
+    onUpdate: PlaybackSettingsUpdate
+) {
+    val checked = part in settings.pauseScreenParts
+    SettingsToggleRow(
+        title = stringResource(title),
+        subtitle = stringResource(subtitle),
+        checked = checked,
+        onToggle = { onUpdate { setPauseScreenPartEnabled(part, !checked) } },
+        enabled = settings.pauseOverlayEnabled && settings.playerPreference != PlayerPreference.EXTERNAL
+    )
+}
+
 @Composable
 internal fun PlaybackPlayerInterfaceSection(
     settings: PlayerSettings,
@@ -153,6 +173,13 @@ internal fun PlaybackPlayerInterfaceSection(
 ) {
     val internalPlayer = settings.playerPreference != PlayerPreference.EXTERNAL
 
+    SettingsToggleRow(
+        title = stringResource(R.string.player_stage_controls),
+        subtitle = stringResource(R.string.player_stage_controls_sub),
+        checked = settings.stageControls,
+        onToggle = { onUpdate { setStageControls(!settings.stageControls) } },
+        enabled = internalPlayer
+    )
     SettingsToggleRow(
         title = stringResource(R.string.playback_loading_overlay),
         subtitle = stringResource(R.string.playback_loading_overlay_sub),
@@ -173,6 +200,10 @@ internal fun PlaybackPlayerInterfaceSection(
         onToggle = { onUpdate { setPauseOverlayEnabled(!settings.pauseOverlayEnabled) } },
         enabled = internalPlayer
     )
+    PauseScreenToggle(PauseScreenPart.DIM, R.string.pause_screen_dim, R.string.pause_screen_dim_sub, settings, onUpdate)
+    PauseScreenToggle(PauseScreenPart.CAST, R.string.pause_screen_cast, R.string.pause_screen_cast_sub, settings, onUpdate)
+    PauseScreenToggle(PauseScreenPart.RATINGS, R.string.pause_screen_ratings, R.string.pause_screen_ratings_sub, settings, onUpdate)
+    PauseScreenToggle(PauseScreenPart.REVIEWS, R.string.pause_screen_reviews, R.string.pause_screen_reviews_sub, settings, onUpdate)
     SettingsToggleRow(
         title = stringResource(R.string.playback_osd_clock),
         subtitle = stringResource(R.string.playback_show_clock_sub),

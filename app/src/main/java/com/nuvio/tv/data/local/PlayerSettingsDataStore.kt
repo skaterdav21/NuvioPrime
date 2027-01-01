@@ -91,6 +91,7 @@ class PlayerSettingsDataStore @Inject constructor(
     internal val showPlayerLoadingStatusKey = booleanPreferencesKey("show_player_loading_status")
     internal val playbackIssueReportsEnabledKey = booleanPreferencesKey("playback_issue_reports_enabled")
     internal val pauseOverlayEnabledKey = booleanPreferencesKey("pause_overlay_enabled")
+    internal val stageControlsKey = booleanPreferencesKey("netflix_style_controls")
     internal val osdClockEnabledKey = booleanPreferencesKey("osd_clock_enabled")
     internal val skipIntroEnabledKey = booleanPreferencesKey("skip_intro_enabled")
     internal val parentalGuideEnabledKey = booleanPreferencesKey("parental_guide_enabled")
@@ -530,6 +531,8 @@ class PlayerSettingsDataStore @Inject constructor(
                 showPlayerLoadingStatus = prefs[showPlayerLoadingStatusKey] ?: true,
                 playbackIssueReportsEnabled = prefs[playbackIssueReportsEnabledKey] ?: false,
                 pauseOverlayEnabled = prefs[pauseOverlayEnabledKey] ?: true,
+                pauseScreenParts = PauseScreenPart.enabledIn(prefs),
+                stageControls = prefs[stageControlsKey] ?: true,
                 osdClockEnabled = prefs[osdClockEnabledKey] ?: true,
                 skipIntroEnabled = prefs[skipIntroEnabledKey] ?: true,
                 parentalGuideEnabled = prefs[parentalGuideEnabledKey] ?: true,
@@ -547,7 +550,7 @@ class PlayerSettingsDataStore @Inject constructor(
                 },
                 dv7LibdoviModeOverride = (prefs[dv7LibdoviModeOverrideKey] ?: -1).coerceIn(-1, 4),
                 stripHdr10PlusSei = prefs[stripHdr10PlusSeiKey] ?: false,
-                exoChaptersEnabled = prefs[exoChaptersEnabledKey] ?: false,
+                exoChaptersEnabled = prefs[exoChaptersEnabledKey] ?: true,
                 chapterTitleEnabled = prefs[chapterTitleEnabledKey] ?: true,
                 mpvHi10pGnextSoftwareFallbackEnabled =
                     prefs[mpvHi10pGnextSoftwareFallbackEnabledKey] ?: false,

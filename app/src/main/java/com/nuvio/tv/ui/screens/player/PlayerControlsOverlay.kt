@@ -40,6 +40,7 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.ClosedCaption
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PersonSearch
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.SkipNext
 import androidx.compose.material.icons.filled.Speed
@@ -163,7 +164,9 @@ internal fun PlayerControlsOverlay(
     skipButtonVisible: Boolean = false,
     subtitleReportingActive: Boolean = true,
     onSubtitleClearanceChanged: (Float) -> Unit = {},
-    onSubtitleTitleBoundsChanged: (Float, Float) -> Unit = { _, _ -> }
+    onSubtitleTitleBoundsChanged: (Float, Float) -> Unit = { _, _ -> },
+    /** Opens X-Ray over the paused film; null where there is none. */
+    onShowXRay: (() -> Unit)? = null
 ) {
     var showMarkDeadLinkConfirm by remember { mutableStateOf(false) }
     val density = LocalDensity.current
@@ -243,7 +246,60 @@ internal fun PlayerControlsOverlay(
     val moreVideosFocus = remember { FocusRequester() }
     val onButtonsDown: () -> Unit = if (moreVideos?.videos.isNullOrEmpty()) onHideControls else ({ runCatching { moreVideosFocus.requestFocus() }; Unit })
 
-    Box(modifier = Modifier.fillMaxSize()) {
+    val inSeries = uiState.currentSeason != null && uiState.currentEpisode != null
+    val hasSubtitleControl = uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty()
+    val hasAudioControl = uiState.audioTracks.isNotEmpty()
+    val showNextEpisodeButton = uiState.nextEpisode?.hasAired == true &&
+        (uiState.postPlayMode as? PostPlayMode.AutoPlay)?.let { !it.searching && it.countdownSec == null } != false
+    if (uiState.stageControls && !showYouTubeButton && !rememberIsPhoneDevice()) {
+        val discTitles = uiState.discTitles.size > 1 && uiState.internalPlayerEngine != InternalPlayerEngine.MVP_PLAYER
+        PlayerStageControls(
+            uiState = uiState,
+            viewModel = viewModel,
+            badges = playerBadges,
+            live = isLivePlayback,
+            actions = listOfNotNull(
+                StageAction(stringResource(R.string.next_episode_label), Icons.Default.SkipNext, onClick = onPlayNextEpisode).takeIf { showNextEpisodeButton },
+                StageAction(stringResource(R.string.cd_episodes), Icons.AutoMirrored.Filled.List, customEpisodesPainter, onClick = onShowEpisodesPanel).takeIf { inSeries },
+                StageAction(stringResource(R.string.player_stage_subtitles), Icons.Default.ClosedCaption, customSubtitlePainter, onLongClick = onToggleSubtitles, onClick = onShowSubtitleDialog).takeIf { hasSubtitleControl },
+                StageAction(stringResource(R.string.player_stage_audio), Icons.AutoMirrored.Filled.VolumeUp, customAudioPainter, onClick = onShowAudioDialog).takeIf { hasAudioControl },
+                onShowXRay?.let { StageAction(stringResource(R.string.xray_title), Icons.Default.PersonSearch, onClick = it) },
+                StageAction(stringResource(R.string.cd_sources), Icons.Default.SwapHoriz, customSourcePainter, onClick = onShowSourcesPanel)
+            ),
+            more = listOfNotNull(
+                StageAction(stringResource(R.string.player_chapters), Icons.AutoMirrored.Filled.Toc, onClick = onShowChaptersPanel).takeIf { uiState.chapters.isNotEmpty() && !isLivePlayback },
+                StageAction(stringResource(R.string.cd_playback_speed), Icons.Default.Speed, onClick = onShowSpeedDialog),
+                onShowPartyPanel?.let { StageAction(stringResource(R.string.party_title), Icons.Rounded.Groups, onClick = it) },
+                StageAction(stringResource(R.string.player_disc_titles), Icons.Default.Album, onClick = onShowDiscTitles).takeIf { discTitles },
+                StageAction(stringResource(R.string.cd_aspect_ratio), Icons.Default.AspectRatio, onClick = onToggleAspectRatio),
+                StageAction(stringResource(R.string.player_zoom_title), Icons.Default.ZoomIn, onClick = onShowZoomDialog),
+                StageAction(stringResource(R.string.cd_switch_player_engine), Icons.Default.SwapHoriz, onClick = { showEngineSwitchConfirm = true }),
+                onOpenInExternalPlayer?.let { StageAction(stringResource(R.string.cd_open_external_player), Icons.AutoMirrored.Filled.OpenInNew, onClick = it) },
+                StageAction(stringResource(R.string.cd_stream_info), Icons.Default.Info, onClick = onShowStreamInfo),
+                StageAction(stringResource(R.string.player_mark_link_not_working), Icons.Default.Close, onClick = { showMarkDeadLinkConfirm = true })
+                    .takeIf { !uiState.isServerStream && uiState.currentStreamUrl != null },
+                StageAction(
+                    stringResource(R.string.player_report_issue), Icons.Default.Info,
+                    enabled = uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sending &&
+                        uiState.playbackIssueReportStatus != PlaybackIssueReportStatus.Sent,
+                    onClick = onReportPlaybackIssue
+                ).takeIf { uiState.playbackIssueReportsEnabled }
+            ),
+            playPauseFocusRequester = playPauseFocusRequester,
+            progressBarFocusRequester = progressBarFocusRequester,
+            upTarget = progressBarUpFocusRequester,
+            onPlayPause = onPlayPause,
+            onSeekBackward = onSeekBackward,
+            onSeekForward = onSeekForward,
+            onToggleMore = onToggleMoreActions,
+            onResetHideTimer = onResetHideTimer,
+            onHideControls = onHideControls,
+            onClearance = {
+                controlsClearancePx = it + subtitleGapPx
+                progressBarClearancePx = it + subtitleGapPx
+            }
+        )
+    } else Box(modifier = Modifier.fillMaxSize()) {
         // Top gradient
         Box(
             modifier = Modifier
@@ -476,14 +532,6 @@ internal fun PlayerControlsOverlay(
                     horizontalArrangement = Arrangement.spacedBy(NuvioTheme.spacing.xs),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    val hasEpisodeContext = uiState.currentSeason != null && uiState.currentEpisode != null
-                    val hasSubtitleControl = uiState.subtitleTracks.isNotEmpty() || uiState.addonSubtitles.isNotEmpty()
-                    val hasAudioControl = uiState.audioTracks.isNotEmpty()
-                    val showNextEpisodeButton = uiState.nextEpisode?.hasAired == true &&
-                        (uiState.postPlayMode as? PostPlayMode.AutoPlay)?.let {
-                            !it.searching && it.countdownSec == null
-                        } != false
-
                     val canPause = uiState.isPlaying || uiState.isExoBufferingWithPlayIntent
                     ControlButton(
                         icon = if (canPause) Icons.Default.Pause else Icons.Default.PlayArrow,
@@ -566,7 +614,7 @@ internal fun PlayerControlsOverlay(
                         )
                     }
 
-                    if (hasEpisodeContext) {
+                    if (inSeries) {
                         ControlButton(
                             icon = Icons.AutoMirrored.Filled.List,
                             iconPainter = customEpisodesPainter,

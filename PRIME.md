@@ -37,3 +37,15 @@ country on adds public guides as ordinary EPG sources (`livetv/data/GuideHelpers
 They are matched by id, exact name, then a looser reading of the name (`GuideLooseNames.kt`), only within their own country.
 The rules for `US ★ FOX 6 BIRMINGHAM HD` style names follow [strong8k-epgenius-bridge](https://github.com/aburt1/strong8k-epgenius-bridge) (MIT).
 A provider's own listings win whenever they are real and not run out.
+
+## The Player: Controls, Pause Screen and X-Ray
+
+- The film player has big controls laid out like Netflix's (`PlayerStageControls.kt`): title on top, Play between the two
+  skips, and the seek bar over named buttons, with the rest under More. Settings › Playback › Player Interface ›
+  **Netflix-Style Controls** brings the small icon row back. Phones and nuTube keep their own.
+- Five seconds after a pause the pause screen comes up (from Notflix Launcher): dimmed picture, ratings, Trakt reviews
+  without spoilers, the cast, and where the video stopped. Each part has its own switch.
+- **X-Ray** (`PauseXRay.kt`): Up from the pause screen, or the X-Ray button. Cast (for an episode, that episode's own people
+  and guests, from TMDB), Scenes (the file's chapters; OK plays from there, so Show Chapters is on by default), Reviews (they need the `TRAKT_CLIENT_ID` build key) and About. OK on an actor shows their
+  life and what else they are known for. TMDB doesn't say who is on screen at a given second, so it lists the whole episode or film.
+- `crash-check.yml` mode `player` plays a made-up clip and photographs all of this (its addon is the `test-addon` branch).

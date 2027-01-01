@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 311 in 187 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 188 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -212,6 +212,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `PartyDetails.kt` ×2
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt`
+  - `PlayerStageControls.kt`
 - `ui/screens/plugin/`
   - `PluginScreen.kt`
 - `ui/screens/profile/`
@@ -315,7 +316,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 209 in 56 files.
+`NuvioMenuRow`. 210 in 57 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -367,6 +368,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `HomeTvInputs.kt`
 - `ui/screens/player/`
   - `PlayerNuTubeQuality.kt` ×2
+  - `PlayerStageControls.kt`
 - `ui/screens/profile/`
   - `ProfileSelectionScreen.kt` ×7
 - `ui/screens/settings/`
@@ -399,7 +401,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Tabs
 
-`NuvioTab`, `NuvioTabSurface`. 29 in 19 files.
+`NuvioTab`, `NuvioTabSurface`. 31 in 20 files.
 
 - `./`
   - `TopMenuBar.kt`
@@ -422,6 +424,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LibraryScreen.kt`
   - `LibrarySelectors.kt` ×2
 - `ui/screens/player/`
+  - `PauseXRay.kt` ×2
   - `SubtitleSlots.kt` ×2
 - `ui/screens/settings/`
   - `LiveTvSettingsParts.kt`
@@ -521,7 +524,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 117 in 61 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -581,6 +584,7 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `PartyUi.kt`
 - `ui/screens/player/`
   - `EpisodesSidePanel.kt`
+  - `PauseScreenParts.kt`
   - `SubtitleSyncSidePanel.kt`
   - `VideoZoomDialog.kt`
 - `ui/screens/plugin/`
@@ -619,7 +623,7 @@ Light edge of a small control at rest (`skinControlBorder`). 4 in 4 files.
 
 ## Side menu
 
-Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
+Highlighted entry (`skinNavFill`, `skinNavContent`). 37 in 14 files.
 
 - `./`
   - `MainSidebarLegacy.kt` ×3
@@ -634,6 +638,7 @@ Highlighted entry (`skinNavFill`, `skinNavContent`). 35 in 13 files.
   - `PartyCode.kt` ×2
 - `ui/screens/player/`
   - `PlayerProgressControls.kt` ×2
+  - `PlayerStageControls.kt` ×2
   - `StreamInfoOverlay.kt` ×2
   - `SubtitleTimingDialog.kt`
 - `ui/screens/settings/`
