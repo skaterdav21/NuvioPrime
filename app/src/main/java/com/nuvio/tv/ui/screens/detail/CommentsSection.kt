@@ -586,13 +586,15 @@ private fun CommentCard(
                         maxLines = 1
                     )
                 }
-                Text(
-                    text = stringResource(R.string.detail_comments_likes, review.likes),
-                    style = MaterialTheme.typography.labelMedium,
-                    color = NuvioTheme.colors.TextTertiary,
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-                )
+                if (review.likes > 0) {
+                    Text(
+                        text = stringResource(R.string.detail_comments_likes, review.likes),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = NuvioTheme.colors.TextTertiary,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                    )
+                }
             }
         }
     }
@@ -989,11 +991,13 @@ private fun CommentOverlayContent(
             Column(
                 verticalArrangement = Arrangement.spacedBy(6.dp)
             ) {
-                Text(
-                    text = stringResource(R.string.detail_comments_likes, review.likes),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = Color.White.copy(alpha = 0.56f)
-                )
+                if (review.likes > 0) {
+                    Text(
+                        text = stringResource(R.string.detail_comments_likes, review.likes),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = Color.White.copy(alpha = 0.56f)
+                    )
+                }
                 if (review.hasSpoilerContent && !isSpoilerRevealed) {
                     Text(
                         text = stringResource(com.nuvio.tv.mobile.touchHint(R.string.detail_comments_reveal_spoiler_hint, R.string.touch_spoiler)),

@@ -46,9 +46,9 @@ import androidx.compose.ui.input.key.key
 import androidx.compose.ui.input.key.onPreviewKeyEvent
 import androidx.compose.ui.input.key.type
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.layout.boundsInWindow
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.onPlaced
+import androidx.compose.ui.layout.positionInWindow
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
@@ -153,8 +153,9 @@ fun CompanyLogosSection(
             .fillMaxWidth()
             .padding(top = 20.dp, bottom = NuvioTheme.spacing.sm)
             .onGloballyPositioned { coords ->
-                val bounds = coords.boundsInWindow()
-                revealOverflowPx = (bounds.bottom - view.height + revealPaddingPx).coerceAtLeast(0f)
+                // Not boundsInWindow: that stops at the screen's edge, so a cut-off row seemed to fit.
+                val bottom = coords.positionInWindow().y + coords.size.height
+                revealOverflowPx = (bottom - view.height + revealPaddingPx).coerceAtLeast(0f)
             }
     ) {
         Text(
