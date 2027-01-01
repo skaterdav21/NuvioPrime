@@ -6,6 +6,7 @@ One plain line per change, added in the commit that makes it. This is the source
 
 Everything since 1.3.0-beta.2.
 
+- RetroBox: PlayBox's retro TV channels get their own page in the side menu, beside Live TV and Sports. A cable-style guide with the channel playing at the top; OK watches full screen, where Up and Down change channel like real TV. Pair it once by scanning a code with your phone.
 - Discover: the moods stand right above the posters they change, and so do the rows of choices on Regional and Channels. The top of the page is one line of buttons.
 - Your Taste: Your Thumbs stands beside Titles, Directors & Creators and Actors. Start Fresh is inside Your Thumbs, so it isn't pressed by accident.
 - Create Your Own Channel on a tablet or a phone held sideways: the title stands beside the Back arrow. On a tablet the choices have more space and the posters are larger.

@@ -90,7 +90,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Dialogs and menus
 
-`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 312 in 188 files.
+`NuvioDialog`, `NuvioMenuDialog`, `LiveDialog`, `SportsDialog` and the redesign's `MuiMenu` family. 313 in 189 files.
 
 - `cameras/`
   - `CamerasPanel.kt` ×3
@@ -160,6 +160,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LoadReportDialog.kt`
 - `mobile/`
   - `MobileNuTubeControls.kt`
+- `retrobox/`
+  - `RetroBoxPage.kt`
 - `ui/components/`
   - `AppBackgroundDialog.kt`
   - `AppIconChoiceDialog.kt`
@@ -316,7 +318,7 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
 
 ## Menu rows
 
-`NuvioMenuRow`. 210 in 57 files.
+`NuvioMenuRow`. 212 in 58 files.
 
 - `cameras/`
   - `CameraView.kt` ×4
@@ -339,6 +341,8 @@ The body of a dialog, menu, drawer or side panel (`skinPanel`, and the Live TV p
   - `LiveTvGuideDialogs.kt`
 - `mobile/`
   - `MobileNuTubeControls.kt`
+- `retrobox/`
+  - `RetroBoxPage.kt` ×2
 - `ui/components/`
   - `AppIconChoiceDialog.kt` ×5
   - `ContinueWatchingOptionsDialog.kt` ×7
@@ -524,7 +528,7 @@ Fill and edge of a highlighted button, row or tile (`skinFocusFill`, `skinContro
 
 ## Cards
 
-A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 118 in 62 files.
+A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 123 in 65 files.
 
 - `launcher/`
   - `LauncherMenuNames.kt`
@@ -563,6 +567,10 @@ A card or tile in a page, with the theme's light edge (`skinCard`, `muiCard`). 1
   - `MobileNuTubeCards.kt` ×3
   - `MobileNuTubeChannel.kt` ×2
   - `MobileSettingsList.kt` ×2
+- `retrobox/`
+  - `RetroBoxGuide.kt` ×2
+  - `RetroBoxOverlays.kt` ×2
+  - `RetroBoxPage.kt`
 - `ui/components/`
   - `ContinueWatchingSection.kt`
   - `InstalledAppActionsDialog.kt`

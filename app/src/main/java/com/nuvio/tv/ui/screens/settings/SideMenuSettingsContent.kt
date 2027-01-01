@@ -150,6 +150,7 @@ fun SideMenuSettingsContent(initialFocusRequester: FocusRequester? = null, essen
             else stringResource(R.string.iptv_settings_recordings_subtitle_off),
             s.recordingsInSidebar
         ) { update { it.copy(recordingsInSidebar = !it.recordingsInSidebar) } }
+        SideMenuPages.RETROBOX -> PageRow(stringResource(R.string.retrobox_title), stringResource(R.string.retrobox_setup_subtitle), id !in hidden) { setHidden(id, id !in hidden) }
         SideMenuPages.DOWNLOADS -> PageRow(
             stringResource(R.string.iptv_od_downloads),
             if (id !in hidden) stringResource(R.string.iptv_settings_downloads_subtitle)

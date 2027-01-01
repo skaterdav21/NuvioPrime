@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="retrobox_title">RetroBox</string>
+    <string name="retrobox_tagline">Retro TV channels from your TorBox, with PlayBox</string>
+    <string name="retrobox_setup_step_1">On your phone, open your PlayBox page and copy your RetroBox link.</string>
+    <string name="retrobox_setup_step_2">Scan this code with your phone (same Wi-Fi) and paste the link there.</string>
+    <string name="retrobox_setup_or_type">Or type the link with the remote:</string>
+    <string name="retrobox_setup_placeholder">https://playbox.your-tailnet.ts.net/u/…</string>
+    <string name="retrobox_setup_connect">Connect</string>
+    <string name="retrobox_setup_no_network">Connect the TV to your network to pair with a phone.</string>
+    <string name="retrobox_link_invalid">That doesn\'t look like a RetroBox link.</string>
+    <string name="retrobox_link_unreachable">Couldn\'t reach that link: %1$s</string>
+    <string name="retrobox_error_http">PlayBox answered %1$d</string>
+    <string name="retrobox_status_starting">Warming up the tubes…</string>
+    <string name="retrobox_status_finding">Finding channels…</string>
+    <string name="retrobox_status_tuning">Tuning…</string>
+    <string name="retrobox_status_empty">No channels yet. In PlayBox, open Channels and press Build Guide Now.</string>
+    <string name="retrobox_status_unreachable">Can\'t reach PlayBox. Trying again…</string>
+    <string name="retrobox_status_signal_lost">Signal lost</string>
+    <string name="retrobox_status_trouble">Technical difficulties</string>
+    <string name="retrobox_stand_by">Please Stand By</string>
+    <string name="retrobox_up_next">Up Next</string>
+    <string name="retrobox_starts_at">Starts at %1$s · in %2$s</string>
+    <string name="retrobox_next_at">Next at %1$s: %2$s</string>
+    <string name="retrobox_starts_later">%1$s starts at %2$s</string>
+    <string name="retrobox_off_air">Off air</string>
+    <string name="retrobox_guide_loading">Loading the guide…</string>
+    <string name="retrobox_hint_page">OK to watch full screen</string>
+    <string name="retrobox_hint_player">▲▼ Channel · OK Info · Menu Guide</string>
+    <string name="retrobox_minutes">%1$d min</string>
+    <string name="retrobox_hours_minutes">%1$d h %2$d min</string>
+    <string name="retrobox_options">RetroBox Options</string>
+    <string name="retrobox_refresh">Refresh Channels</string>
+    <string name="retrobox_change_link">Pair a Different PlayBox</string>
+    <string name="retrobox_pair_code">Pairing code</string>
+    <string name="retrobox_setup_subtitle">Themed retro TV channels from PlayBox</string>
+</resources>

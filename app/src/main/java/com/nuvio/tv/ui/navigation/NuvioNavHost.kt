@@ -947,6 +947,16 @@ private fun PlaybackNavHost(
             }
         }
 
+        // PlayBox's retro channels: a menu page (guide and preview) and its full screen.
+        forkPageComposable(Screen.RetroBox.route) {
+            com.nuvio.tv.retrobox.RetroBoxPage(
+                onFullScreen = { navController.navigate(Screen.RetroBoxPlayer.route) { launchSingleTop = true } }
+            )
+        }
+        composable(Screen.RetroBoxPlayer.route) {
+            com.nuvio.tv.retrobox.RetroBoxPlayerScreen(onBack = { navController.popBackStack() })
+        }
+
         forkPageComposable(Screen.Calendar.route) {
             // When your shows' new episodes and your movies come out.
             com.nuvio.tv.livetv.calendar.CalendarScreen(

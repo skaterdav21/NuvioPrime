@@ -195,6 +195,9 @@ sealed class Screen(val route: String) {
     data object RecordingSettings : Screen("recording_settings")
     /** Release dates of your shows and movies. */
     data object Calendar : Screen("calendar")
+    /** PlayBox's retro channels: guide with a preview, and full screen. */
+    data object RetroBox : Screen("retrobox")
+    data object RetroBoxPlayer : Screen("retrobox_player")
     /** Scores, schedules and where to watch. */
     data object Sports : Screen("sports")
     data object Tracking : Screen("trakt")

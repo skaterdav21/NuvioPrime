@@ -121,6 +121,7 @@ object SidebarPageMenuRequest {
         Screen.LiveTv.route to SideMenuPages.LIVE_TV,
         Screen.Recordings.route to SideMenuPages.RECORDINGS,
         Screen.Sports.route to SideMenuPages.SPORTS,
+        Screen.RetroBox.route to SideMenuPages.RETROBOX,
         Screen.OnDemand.route to SideMenuPages.ON_DEMAND,
         Screen.DownloadsPage.route to SideMenuPages.DOWNLOADS,
         Screen.YouTube.route to SideMenuPages.YOUTUBE,

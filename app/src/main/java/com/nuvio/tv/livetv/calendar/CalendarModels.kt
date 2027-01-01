@@ -317,6 +317,8 @@ object SideMenuPages {
     const val LIVE_TV = "livetv"
     const val RECORDINGS = "recordings"
     const val SPORTS = "sports"
+    /** PlayBox's RetroBox channels (com.nuvio.tv.retrobox). */
+    const val RETROBOX = "retrobox"
     const val ON_DEMAND = "ondemand"
     const val DISCOVER = "discover"
     const val DOWNLOADS = "downloads"
@@ -331,12 +333,12 @@ object SideMenuPages {
     const val SETTINGS = "settings"
 
     val DEFAULT_ORDER = listOf(
-        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
+        HOME, DISCOVER, SEARCH, LIBRARY, APPS, CALENDAR, LIVE_TV, SPORTS, RETROBOX, ON_DEMAND, RECORDINGS, DOWNLOADS, YOUTUBE, MUSIC, RADIO
     )
 
     val NAMES = mapOf(
         HOME to "Home", SEARCH to "Search", LIBRARY to "Library", CALENDAR to "Calendar", LIVE_TV to "Live TV",
-        SPORTS to "Sports", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
+        SPORTS to "Sports", RETROBOX to "RetroBox", ON_DEMAND to "On Demand", DISCOVER to "Discover", RECORDINGS to "Recordings",
         DOWNLOADS to "Downloads", YOUTUBE to "nuTube", MUSIC to "Music", RADIO to "Radio", APPS to "Apps"
     )
 
@@ -372,7 +374,7 @@ object SideMenuPages {
     }
 
     /** Live TV's own pages (a thin line goes above the first of them). */
-    val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, ON_DEMAND, RECORDINGS)
+    val LIVE_FAMILY = setOf(LIVE_TV, SPORTS, RETROBOX, ON_DEMAND, RECORDINGS)
 }
 
 /** The time TVmaze gives for [this] (its first airing), used to find it in the guide. */
