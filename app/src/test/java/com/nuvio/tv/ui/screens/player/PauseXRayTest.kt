@@ -14,7 +14,11 @@ import com.nuvio.tv.R
 import com.nuvio.tv.core.tmdb.xRayPeople
 import com.nuvio.tv.data.remote.api.TmdbCastMember
 import com.nuvio.tv.data.remote.api.TmdbCreditsResponse
+import com.nuvio.tv.domain.model.ContentType
 import com.nuvio.tv.domain.model.MetaCastMember
+import com.nuvio.tv.domain.model.MetaPreview
+import com.nuvio.tv.domain.model.PersonDetail
+import com.nuvio.tv.domain.model.PosterShape
 import com.nuvio.tv.domain.model.TraktCommentReview
 import com.nuvio.tv.ui.testing.assertNothingCutOff
 import com.nuvio.tv.ui.theme.NuvioTheme
@@ -119,5 +123,15 @@ class PauseXRayTest {
     fun `a page with nothing on it is left out`() {
         assertEquals(emptyList<XRayTab>(), xRayTabs(emptyList(), chapters.take(1), PauseScreenExtras(), " "))
         assertEquals(listOf(XRayTab.SCENES, XRayTab.ABOUT), xRayTabs(emptyList(), chapters, PauseScreenExtras(), "What happens."))
+    }
+
+    @Test
+    fun `known for starts with what most people have seen`() {
+        fun title(name: String, votes: Int?) = MetaPreview(
+            id = name, type = ContentType.MOVIE, name = name, poster = null, posterShape = PosterShape.POSTER, background = null, logo = null,
+            description = null, releaseInfo = null, imdbRating = 9f, genres = emptyList(), voteCount = votes
+        )
+        val person = PersonDetail(1, "A", null, null, null, null, null, null, listOf(title("Rare", 3), title("Hit", 900), title("Unrated", null)), listOf(title("Show", 50)))
+        assertEquals(listOf("Hit", "Show", "Rare", "Unrated"), knownFor(person).map { it.name })
     }
 }

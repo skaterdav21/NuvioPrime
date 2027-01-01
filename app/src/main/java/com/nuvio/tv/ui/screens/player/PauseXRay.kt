@@ -381,9 +381,6 @@ private fun XRayKnownFor(person: PersonDetail) {
 
 private const val KNOWN_FOR = 8
 
-/** The best of their films and shows, a film and a show in turn. */
-internal fun knownFor(person: PersonDetail): List<MetaPreview> {
-    val films = person.movieCredits
-    val shows = person.tvCredits
-    return (0 until maxOf(films.size, shows.size)).flatMap { listOfNotNull(films.getOrNull(it), shows.getOrNull(it)) }.take(KNOWN_FOR)
-}
+/** The films and shows of theirs most people have seen, going by how many rated them. */
+internal fun knownFor(person: PersonDetail): List<MetaPreview> =
+    (person.movieCredits + person.tvCredits).sortedByDescending { it.voteCount ?: 0 }.take(KNOWN_FOR)

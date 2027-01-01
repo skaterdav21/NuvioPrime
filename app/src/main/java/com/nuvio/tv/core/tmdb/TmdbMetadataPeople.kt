@@ -177,6 +177,7 @@ internal fun TmdbMetadataService.mapMovieCreditsFromCast(
                 description = credit.overview?.takeIf { it.isNotBlank() },
                 releaseInfo = year,
                 imdbRating = credit.voteAverage?.toFloat(),
+                voteCount = credit.voteCount,
                 genres = emptyList()
             )
         }
@@ -243,6 +244,7 @@ internal fun TmdbMetadataService.mapTvCreditsFromCast(
                 description = credit.overview?.takeIf { it.isNotBlank() },
                 releaseInfo = year,
                 imdbRating = credit.voteAverage?.toFloat(),
+                voteCount = credit.voteCount,
                 genres = emptyList()
             )
         }
