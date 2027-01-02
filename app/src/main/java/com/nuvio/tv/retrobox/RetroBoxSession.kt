@@ -13,6 +13,8 @@ import androidx.media3.common.Player
 import androidx.media3.exoplayer.DefaultRenderersFactory
 import androidx.media3.exoplayer.ExoPlayer
 import com.nuvio.tv.R
+import androidx.media3.exoplayer.DefaultLoadControl
+import kotlinx.coroutines.CoroutineExceptionHandler
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -33,13 +35,21 @@ data class RbStatus(@StringRes val text: Int, val detail: String = "", val stand
 @SuppressLint("StaticFieldLeak") // holds the application context only
 object RetroBoxSession {
     private lateinit var app: Context
-    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
+    /** A surprise in RetroBox shows "Please Stand By" and tries again; it never takes the app down. */
+    private val guard = CoroutineExceptionHandler { _, e ->
+        android.util.Log.w("RetroBox", "recovered", e)
+        status = RbStatus(R.string.retrobox_status_trouble, e.message.orEmpty(), standBy = true)
+        scopeRetry()
+    }
+    private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate + guard)
     private val prefs by lazy { app.getSharedPreferences("retrobox", Context.MODE_PRIVATE) }
 
     private var _player: ExoPlayer? = null
     val player: ExoPlayer
         get() = _player ?: ExoPlayer.Builder(app)
             .setRenderersFactory(DefaultRenderersFactory(app).setEnableDecoderFallback(true))
+            // start as soon as 1.5 s is buffered: channel surfing should feel like TV, not a download
+            .setLoadControl(DefaultLoadControl.Builder().setBufferDurationsMs(12_000, 40_000, 1_500, 3_000).build())
             .build().also { p ->
                 p.setAudioAttributes(androidx.media3.common.AudioAttributes.Builder()
                     .setUsage(C.USAGE_MEDIA).setContentType(C.AUDIO_CONTENT_TYPE_MOVIE).build(), true)
@@ -313,6 +323,14 @@ object RetroBoxSession {
         intermission(tune!!)
     }
 
+    private fun scopeRetry() {
+        watchJob?.cancel()
+        watchJob = scope.launch {
+            delay(10_000)
+            retune(0)
+        }
+    }
+
     fun secondsUntil(epoch: Double): Int = ((epoch * 1000 - System.currentTimeMillis()) / 1000).toInt().coerceAtLeast(0)
 
     // ------------------------------------------------------------ guide
@@ -328,6 +346,9 @@ object RetroBoxSession {
                 val order = channels.map { it.slug }
                 guide = list.filter { it.slug in order }.sortedBy { order.indexOf(it.slug) }
                 guideRow = guideRow.coerceIn(0, (guide.size - 1).coerceAtLeast(0))
+            }.onFailure {
+                delay(8_000)
+                if (guide.isEmpty()) loadGuide()
             }
         }
     }
