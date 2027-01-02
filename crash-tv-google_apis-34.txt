@@ -1,4 +1,4 @@
-Crash check google_apis API 34 x86_64 run 53204101098
+Crash check google_apis API 34 x86_64 run 53234208948
 Performing Streamed Install
 Success
 x86_64,arm64-v8a
@@ -7,8 +7,8 @@ Starting: Intent { cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity }
 Status: ok
 LaunchState: COLD
 Activity: com.nuvio.tv.prime/com.nuvio.tv.MainActivity
-TotalTime: 3609
-WaitTime: 3618
+TotalTime: 1839
+WaitTime: 1858
 Complete
 == screen 1-start:
 content-desc="Nuvio Prime"
@@ -79,15 +79,15 @@ television: mCurUiMode=0x14
 Success
 Package com.google.android.apps.nexuslauncher new state: disabled-user
 tv mode: Physical size: 320x640 Override size: 1920x1080  Physical density: 160 Override density: 320 
-focus after the restart:   mCurrentFocus=Window{ca5205d u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+focus after the restart:   mCurrentFocus=Window{c424e51 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
 == screen 3b-tv:
-content-desc="Home Alone"
-text="Movie  •  1990  •  ★ 7.8  •  Comedy  •  Family"
+content-desc="Ray Gunn"
+text="Movie  •  2026  •  ★ 7.5  •  Animation  •  Science Fiction"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
-content-desc="3 of 10"
+content-desc="2 of 10"
 text="Apps"
 content-desc="Calendar"
 content-desc="Camera"
@@ -96,8 +96,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:15 PM"
+text="2:52 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -109,13 +110,13 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == screen 4-home:
-content-desc="National Lampoon's Christmas Vacation"
-text="Movie  •  1989  •  ★ 7.5  •  Comedy"
+content-desc="Ray Gunn"
+text="Movie  •  2026  •  ★ 7.5  •  Animation  •  Science Fiction"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
-content-desc="4 of 10"
+content-desc="2 of 10"
 text="Apps"
 content-desc="Calendar"
 content-desc="Camera"
@@ -124,8 +125,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:15 PM"
+text="2:52 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -163,8 +165,9 @@ content-desc="Emily in Paris"
 content-desc="Black Clover"
 content-desc="Frisco King"
 content-desc="Only Murders in the Building"
+text="41°"
 content-desc="Settings"
-text="10:15 PM"
+text="2:52 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -176,18 +179,18 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == frames browse-single-presses:
-Total frames rendered: 162
-Janky frames: 162 (100.00%)
-Janky frames (legacy): 116 (71.60%)
-50th percentile: 113ms
-90th percentile: 150ms
-95th percentile: 200ms
-99th percentile: 300ms
-Number Slow UI thread: 21
-Number Slow bitmap uploads: 12
-Number Slow issue draw commands: 162
-Number Frame deadline missed: 162
-Number Frame deadline missed (legacy): 116
+Total frames rendered: 110
+Janky frames: 110 (100.00%)
+Janky frames (legacy): 76 (69.09%)
+50th percentile: 73ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 31
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 110
+Number Frame deadline missed: 110
+Number Frame deadline missed (legacy): 76
 == screen 5b-card-open:
 content-desc="Love Actually"
 text="Movie • Comedy"
@@ -214,8 +217,9 @@ content-desc="Emily in Paris"
 content-desc="Black Clover"
 content-desc="Frisco King"
 content-desc="Only Murders in the Building"
+text="41°"
 content-desc="Settings"
-text="10:16 PM"
+text="2:52 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -252,8 +256,9 @@ content-desc="Emily in Paris"
 content-desc="Black Clover"
 content-desc="Frisco King"
 content-desc="Only Murders in the Building"
+text="41°"
 content-desc="Settings"
-text="10:16 PM"
+text="2:53 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -290,8 +295,9 @@ content-desc="Emily in Paris"
 content-desc="Black Clover"
 content-desc="Frisco King"
 content-desc="Only Murders in the Building"
+text="41°"
 content-desc="Settings"
-text="10:16 PM"
+text="2:53 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -303,26 +309,26 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == frames held-key:
-Total frames rendered: 66
-Janky frames: 65 (98.48%)
-Janky frames (legacy): 51 (77.27%)
-50th percentile: 133ms
-90th percentile: 200ms
-95th percentile: 200ms
-99th percentile: 250ms
-Number Slow UI thread: 25
-Number Slow bitmap uploads: 13
-Number Slow issue draw commands: 65
-Number Frame deadline missed: 65
-Number Frame deadline missed (legacy): 51
+Total frames rendered: 78
+Janky frames: 77 (98.72%)
+Janky frames (legacy): 53 (67.95%)
+50th percentile: 73ms
+90th percentile: 150ms
+95th percentile: 150ms
+99th percentile: 150ms
+Number Slow UI thread: 22
+Number Slow bitmap uploads: 7
+Number Slow issue draw commands: 77
+Number Frame deadline missed: 77
+Number Frame deadline missed (legacy): 53
 == screen 6b-held-down-up:
-content-desc="National Lampoon's Christmas Vacation"
-text="Movie  •  1989  •  ★ 7.5  •  Comedy"
+content-desc="Home Alone"
+text="Movie  •  1990  •  ★ 7.8  •  Comedy  •  Family"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
-content-desc="4 of 10"
+content-desc="3 of 10"
 text="Apps"
 content-desc="Calendar"
 content-desc="Camera"
@@ -331,8 +337,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:16 PM"
+text="2:53 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -344,18 +351,18 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == frames held-down-up:
-Total frames rendered: 143
-Janky frames: 142 (99.30%)
-Janky frames (legacy): 84 (58.74%)
-50th percentile: 105ms
+Total frames rendered: 58
+Janky frames: 58 (100.00%)
+Janky frames (legacy): 36 (62.07%)
+50th percentile: 65ms
 90th percentile: 150ms
-95th percentile: 200ms
-99th percentile: 300ms
-Number Slow UI thread: 25
-Number Slow bitmap uploads: 6
-Number Slow issue draw commands: 142
-Number Frame deadline missed: 142
-Number Frame deadline missed (legacy): 84
+95th percentile: 150ms
+99th percentile: 250ms
+Number Slow UI thread: 16
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 58
+Number Frame deadline missed: 58
+Number Frame deadline missed (legacy): 36
 == screen 7-detail:
 content-desc="Project Hail Mary"
 content-desc="Download Movie"
@@ -381,18 +388,18 @@ text="United States"
 text="•"
 text="EN"
 == frames detail:
-Total frames rendered: 174
-Janky frames: 174 (100.00%)
-Janky frames (legacy): 118 (67.82%)
-50th percentile: 113ms
+Total frames rendered: 144
+Janky frames: 144 (100.00%)
+Janky frames (legacy): 98 (68.06%)
+50th percentile: 85ms
 90th percentile: 150ms
-95th percentile: 250ms
-99th percentile: 350ms
-Number Slow UI thread: 44
-Number Slow bitmap uploads: 8
-Number Slow issue draw commands: 174
-Number Frame deadline missed: 174
-Number Frame deadline missed (legacy): 118
+95th percentile: 150ms
+99th percentile: 250ms
+Number Slow UI thread: 31
+Number Slow bitmap uploads: 4
+Number Slow issue draw commands: 144
+Number Frame deadline missed: 144
+Number Frame deadline missed (legacy): 98
 == screen 8-back-home:
 text="Project Hail Mary"
 text="Movie"
@@ -404,8 +411,8 @@ text="Picked for You - Discover"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
 content-desc="FROM"
+content-desc="The Mentalist"
 content-desc="Project Hail Mary"
 text="Project Hail Mary"
 text="Hidden Gems - Discover"
@@ -417,9 +424,9 @@ content-desc="Demon Slayer: Kimetsu no Yaiba Infinity Castle"
 content-desc="Divaldo Franco"
 content-desc="Facing El Chapo"
 content-desc="Macario"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:17 PM"
+text="2:53 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -431,8 +438,8 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == screen 11-search-menu:
-content-desc="National Lampoon's Christmas Vacation"
-text="Movie  •  1989  •  ★ 7.5  •  Comedy"
+content-desc="Harry Potter and the Philosopher's Stone"
+text="Movie  •  2001  •  ★ 7.7  •  Adventure  •  Fantasy"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -444,9 +451,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:17 PM"
+text="2:54 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -513,10 +520,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{b4928c6 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t306}
+front:       topResumedActivity=ActivityRecord{9458641 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t380}
 == screen 12-library-menu:
-content-desc="Dune: Part Two"
-text="Movie  •  2024  •  ★ 8.4  •  Science Fiction  •  Adventure"
+content-desc="Ray Gunn"
+text="Movie  •  2026  •  ★ 7.5  •  Animation  •  Science Fiction"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -528,8 +535,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:18 PM"
+text="2:54 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -606,10 +614,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{4136eb4 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t307}
+front:       topResumedActivity=ActivityRecord{8d07a4b u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t381}
 == screen 13-apps-menu:
-content-desc="Home Alone"
-text="Movie  •  1990  •  ★ 7.8  •  Comedy  •  Family"
+content-desc="Proxies"
+text="Movie  •  2026  •  Mystery  •  Thriller"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -621,8 +629,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:19 PM"
+text="2:55 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -701,10 +710,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{fb4e8aa u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t308}
+front:       topResumedActivity=ActivityRecord{bd90486 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t382}
 == screen 14-livetv-menu:
-content-desc="The Odyssey"
-text="Movie  •  2026  •  ★ 8.4  •  Adventure  •  Action"
+content-desc="Love Actually"
+text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -716,9 +725,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:19 PM"
+text="2:56 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -743,7 +752,7 @@ text="Settings"
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Fri, Jan 1 · 10:19 PM"
+text="Sat, Jan 2 · 2:56 AM"
 text="Guide"
 text="Search…"
 text="Favorites"
@@ -753,12 +762,12 @@ text="0"
 text="All channels"
 text="0"
 text="Today"
-text="8:00 PM"
-text="8:30 PM"
-text="9:00 PM"
-text="9:30 PM"
-text="10:00 PM"
-text="10:19 PM"
+text="12:30 AM"
+text="1:00 AM"
+text="1:30 AM"
+text="2:00 AM"
+text="2:30 AM"
+text="2:56 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -774,7 +783,7 @@ text="Guide"
 text="Channels"
 content-desc="Search"
 content-desc="Guide tools"
-text="Fri, Jan 1 · 10:19 PM"
+text="Sat, Jan 2 · 2:56 AM"
 text="Search…"
 text="Recents"
 text="0"
@@ -783,12 +792,12 @@ text="0"
 text="Favorites"
 text="0"
 text="Today"
-text="8:00 PM"
-text="8:30 PM"
-text="9:00 PM"
-text="9:30 PM"
-text="10:00 PM"
-text="10:19 PM"
+text="12:30 AM"
+text="1:00 AM"
+text="1:30 AM"
+text="2:00 AM"
+text="2:30 AM"
+text="2:56 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -799,10 +808,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{21265ca u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t309}
+front:       topResumedActivity=ActivityRecord{5a6fc32 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t383}
 == screen 15-sports-menu:
-content-desc="Proxies"
-text="Movie  •  2026  •  Mystery  •  Thriller"
+content-desc="Love Actually"
+text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -814,9 +823,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:20 PM"
+text="2:56 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -842,18 +851,18 @@ text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="10:20 PM"
+text="2:57 AM"
 text="American Football"
 text="Racing"
-content-desc="Georgia"
+content-desc="Pistons"
 text="LIVE"
-text="WUU"
-content-desc="Utah State"
+content-desc="76ers"
+content-desc="Bucks"
 text="Brisbane International presented by ANZ"
 text="Brisbane International presented by ANZ"
-content-desc="BYU"
-text="0 – 14"
-content-desc="Georgia"
+content-desc="Magic"
+text="100 – 112"
+content-desc="Pistons"
 text="OK: game info · Hold OK: watch it in the window · ◀ ▶ through a row"
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
@@ -883,18 +892,18 @@ text="My Sports"
 text="All Events"
 text="League Networks"
 text="Tables"
-text="10:20 PM"
+text="2:57 AM"
 text="American Football"
 text="Racing"
-content-desc="Georgia"
+content-desc="Pistons"
 text="LIVE"
-text="WUU"
-content-desc="Utah State"
+content-desc="76ers"
+content-desc="Bucks"
 text="Brisbane International presented by ANZ"
 text="Brisbane International presented by ANZ"
-content-desc="BYU"
-text="0 – 14"
-content-desc="Georgia"
+content-desc="Magic"
+text="100 – 112"
+content-desc="Pistons"
 text="OK: game info · Hold OK: watch it in the window · ◀ ▶ through a row"
 text="Pick Your Teams"
 text="Followed teams and leagues fill My Sports and the Calendar."
@@ -919,10 +928,10 @@ text="Women's College Basketball"
 text="NBA G League"
 text="NBA"
 text="Follow every game"
-front:       topResumedActivity=ActivityRecord{7ba40d4 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t310}
+front:       topResumedActivity=ActivityRecord{2d9e639 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t384}
 == screen 16-onetube-menu:
-content-desc="Dune"
-text="Movie  •  2021  •  ★ 8.0  •  Science Fiction  •  Adventure"
+content-desc="National Lampoon's Christmas Vacation"
+text="Movie  •  1989  •  ★ 7.5  •  Comedy"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -934,8 +943,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:21 PM"
+text="2:57 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -996,10 +1006,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{7650ab8 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t311}
+front:       topResumedActivity=ActivityRecord{16d99ef u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t385}
 == screen 17-music-menu:
-content-desc="National Lampoon's Christmas Vacation"
-text="Movie  •  1989  •  ★ 7.5  •  Comedy"
+content-desc="THE FURTHER MIS-ADVENTURES OF CLIFF BOOTH"
+text="Movie  •  2026  •  ★ 7.7  •  Comedy  •  Crime"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -1011,8 +1021,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:21 PM"
+text="2:58 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -1047,7 +1058,7 @@ content-desc="Search"
 content-desc="QR code to sign in"
 text="Link Your YouTube Account"
 text="Scan with your phone, or visit youtube.com/activate and type this code:"
-text="BHD DHF YQS"
+text="GRZ CSV QWCH"
 text="Waiting for approval…"
 text="Cancel"
 text="Open youtube.com/activate"
@@ -1075,7 +1086,7 @@ content-desc="nuTube Settings"
 content-desc="QR code to sign in"
 text="Link Your YouTube Account"
 text="Scan with your phone, or visit youtube.com/activate and type this code:"
-text="BHD DHF YQS"
+text="GRZ CSV QWCH"
 text="Waiting for approval…"
 text="Cancel"
 text="Open youtube.com/activate"
@@ -1089,10 +1100,10 @@ content-desc="RetroBox"
 content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
-front:       topResumedActivity=ActivityRecord{a8f6f15 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t312}
+front:       topResumedActivity=ActivityRecord{5182ffc u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t386}
 == screen 18-settings-menu:
-content-desc="Proxies"
-text="Movie  •  2026  •  Mystery  •  Thriller"
+content-desc="Love Actually"
+text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -1104,9 +1115,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:22 PM"
+text="2:59 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -1145,11 +1156,11 @@ text="Connect Spotify"
 text="Your Spotify playlists and Liked Songs, right in Music."
 text="Skip For Now"
 text="You can do both later with the account and settings buttons"
-front:       topResumedActivity=ActivityRecord{368fd59 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t313}
+front:       topResumedActivity=ActivityRecord{37a701e u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t387}
 == look: Result: Bundle[{look=NOTFLIX}]
 == screen 30-NOTFLIX-home:
-content-desc="Ray Gunn"
-text="Movie  •  2026  •  ★ 7.5  •  Animation  •  Science Fiction"
+content-desc="Love Actually"
+text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
@@ -1163,9 +1174,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:23 PM"
+text="2:59 AM"
 text="Home"
 text="Search"
 text="Library"
@@ -1199,9 +1210,9 @@ content-desc="The Further Mis-Adventures of Cliff Booth"
 content-desc="Ray Gunn"
 content-desc="Dune"
 content-desc="En nombre de otro"
-text="42°"
+text="41°"
 content-desc="Settings"
-text="10:23 PM"
+text="2:59 AM"
 text="Home"
 text="Search"
 text="Library"
@@ -1213,8 +1224,8 @@ text="nuTube"
 text="Music"
 text="Settings"
 == screen 30-NOTFLIX-menu:
-content-desc="Harry Potter and the Philosopher's Stone"
-text="Movie  •  2001  •  ★ 7.7  •  Adventure  •  Fantasy"
+content-desc="Dune: Part Two"
+text="Movie  •  2024  •  ★ 8.4  •  Science Fiction  •  Adventure"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
@@ -1228,8 +1239,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="41°"
 content-desc="Settings"
-text="10:23 PM"
+text="3:00 AM"
 text="Home"
 text="Search"
 text="Apps"
@@ -1273,8 +1285,8 @@ content-desc="The Rookie"
 text="The Rookie"
 content-desc="Dune: Part Two"
 text="Dune: Part Two"
-content-desc="Only Murders in the Building"
-text="Only Murders in the Building"
+content-desc="FROM"
+text="FROM"
 content-desc="Project Hail Mary"
 text="Project Hail Mary"
 text="Hidden Gems - Discover"
@@ -1283,8 +1295,9 @@ content-desc="The Three Deaths of Marisela Escobedo"
 content-desc="Big World"
 content-desc="Accidental Partners"
 content-desc="Demon Slayer: Kimetsu no Yaiba Infinity Castle"
+text="42°"
 content-desc="Settings"
-text="10:24 PM"
+text="3:00 AM"
 text="Home"
 text="Search"
 text="Library"
@@ -1321,8 +1334,9 @@ content-desc="Dexter: Resurrection"
 content-desc="Nocturne"
 content-desc="From"
 content-desc="Emily in Paris"
+text="42°"
 content-desc="Settings"
-text="10:24 PM"
+text="3:00 AM"
 text="Home"
 text="Search"
 text="Library"
@@ -1348,10 +1362,10 @@ content-desc="Project Hail Mary"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
+content-desc="FROM"
 text="42°"
 content-desc="Settings"
-text="10:24 PM"
+text="3:01 AM"
 text="Home"
 text="Search"
 text="Library"
@@ -1369,13 +1383,13 @@ text="Use without an account"
 text="By continuing, you agree to the Terms of Service. To help improve the app, Chrome sends usage and crash data to Google. Manage"
 == look: Result: Bundle[{look=CINEMA}]
 == screen 30-CINEMA-home:
-content-desc="Ray Gunn"
-text="Movie  •  2026  •  ★ 7.5  •  Animation  •  Science Fiction"
+content-desc="Dune"
+text="Movie  •  2021  •  ★ 8.0  •  Science Fiction  •  Adventure"
 text="Play"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
-content-desc="3 of 10"
+content-desc="2 of 10"
 text="Apps"
 content-desc="Calendar"
 content-desc="Camera"
@@ -1386,7 +1400,7 @@ content-desc="Drive"
 content-desc="Files"
 text="42°"
 content-desc="Settings"
-text="10:25 PM"
+text="3:01 AM"
 content-desc="Home"
 == screen 30-CINEMA-row:
 text="The Three Deaths of Marisela Escobedo"
@@ -1408,11 +1422,11 @@ content-desc="The Three Deaths of Marisela Escobedo"
 text="Popular"
 text="42°"
 content-desc="Settings"
-text="10:25 PM"
+text="3:01 AM"
 content-desc="Home"
 == screen 30-CINEMA-menu:
-content-desc="Proxies"
-text="Movie  •  2026  •  Mystery  •  Thriller"
+content-desc="Harry Potter and the Philosopher's Stone"
+text="Movie  •  2001  •  ★ 7.7  •  Adventure  •  Fantasy"
 content-desc="Rate"
 text="POPULAR"
 content-desc="2 of 10"
@@ -1422,8 +1436,9 @@ content-desc="Clock"
 content-desc="Contacts"
 content-desc="Drive"
 content-desc="Files"
+text="42°"
 content-desc="Settings"
-text="10:25 PM"
+text="3:02 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -1469,8 +1484,8 @@ text="Picked for You - Discover"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
 content-desc="FROM"
+content-desc="The Mentalist"
 content-desc="Project Hail Mary"
 text="Project Hail Mary"
 text="Hidden Gems - Discover"
@@ -1482,8 +1497,9 @@ content-desc="Demon Slayer: Kimetsu no Yaiba Infinity Castle"
 content-desc="Divaldo Franco"
 content-desc="Facing El Chapo"
 content-desc="Macario"
+text="42°"
 content-desc="Settings"
-text="10:26 PM"
+text="3:02 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1520,8 +1536,9 @@ content-desc="Emily in Paris"
 content-desc="Black Clover"
 content-desc="Frisco King"
 content-desc="Only Murders in the Building"
+text="42°"
 content-desc="Settings"
-text="10:26 PM"
+text="3:02 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1543,9 +1560,9 @@ text="Picked for You - Discover"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
 content-desc="FROM"
 content-desc="The Mentalist"
+content-desc="Only Murders in the Building"
 content-desc="The Odyssey"
 content-desc="Project Hail Mary"
 text="Hidden Gems - Discover"
@@ -1559,7 +1576,7 @@ content-desc="Facing El Chapo"
 content-desc="Macario"
 text="42°"
 content-desc="Settings"
-text="10:26 PM"
+text="3:03 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1606,8 +1623,8 @@ text="Picked for You - Discover"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
 content-desc="FROM"
+content-desc="The Mentalist"
 content-desc="Project Hail Mary"
 text="Project Hail Mary"
 text="Hidden Gems - Discover"
@@ -1621,7 +1638,7 @@ content-desc="Facing El Chapo"
 content-desc="Macario"
 text="42°"
 content-desc="Settings"
-text="10:27 PM"
+text="3:03 AM"
 content-desc="Home"
 == screen 30-LEGACY-row:
 content-desc="Ray Gunn"
@@ -1651,7 +1668,7 @@ content-desc="Frisco King"
 content-desc="Only Murders in the Building"
 text="42°"
 content-desc="Settings"
-text="10:27 PM"
+text="3:03 AM"
 content-desc="Home"
 == screen 30-LEGACY-menu:
 text="Project Hail Mary"
@@ -1664,12 +1681,11 @@ text="Picked for You - Discover"
 content-desc="Spider-Man: Brand New Day"
 content-desc="The Rookie"
 content-desc="Dune: Part Two"
-content-desc="Only Murders in the Building"
 content-desc="FROM"
 content-desc="The Mentalist"
+content-desc="Only Murders in the Building"
 content-desc="The Odyssey"
 content-desc="Project Hail Mary"
-text="Project Hail Mary"
 text="Hidden Gems - Discover"
 content-desc="Batman: Knightfall Part 1: Knightfall"
 content-desc="The Three Deaths of Marisela Escobedo"
@@ -1679,8 +1695,9 @@ content-desc="Demon Slayer: Kimetsu no Yaiba Infinity Castle"
 content-desc="Divaldo Franco"
 content-desc="Facing El Chapo"
 content-desc="Macario"
+text="42°"
 content-desc="Settings"
-text="10:27 PM"
+text="3:04 AM"
 content-desc="Home"
 == screen 30-LEGACY-page:
 content-desc="Project Hail Mary"
@@ -1708,29 +1725,34 @@ text="•"
 text="EN"
 == look: Result: Bundle[{look=PRIME}]
 == screen 30-PRIME-home:
-content-desc="Project Hail Mary"
-content-desc="Download Movie"
+content-desc="Love Actually"
+text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
+text="Play"
 content-desc="Add to Library"
-content-desc="Mark as Watched"
 content-desc="Rate"
-text="Playback unavailable"
-text="Director: Phil Lord, Christopher Miller"
-text="Science teacher Ryland Grace wakes up on a spaceship light years from home with no recollection of who he is or how he got there. As his memory returns, he begins to uncover his mission: solve the riddle of the mysterious substance causing the sun to die out. He must call on his scientific knowledge and unorthodox ideas to save everything on Earth from extinction."
-text="Science Fiction • Adventure • Comedy"
-text="•"
-text="March 20, 2026"
-text="•"
-content-desc="IMDb"
-text="8.2"
-text="85"
-text="PG-13"
-text="RELEASED"
-text="•"
-text="2h 37m"
-text="•"
-text="United States"
-text="•"
-text="EN"
+text="POPULAR"
+content-desc="2 of 10"
+text="Apps"
+content-desc="Calendar"
+content-desc="Camera"
+content-desc="Chrome"
+content-desc="Clock"
+content-desc="Contacts"
+content-desc="Drive"
+content-desc="Files"
+text="42°"
+content-desc="Settings"
+text="3:04 AM"
+content-desc="Home"
+content-desc="Search"
+content-desc="Library"
+content-desc="Apps"
+content-desc="Live TV"
+content-desc="Sports"
+content-desc="RetroBox"
+content-desc="nuTube"
+content-desc="Music"
+content-desc="Settings"
 == screen 30-PRIME-row:
 text="The Three Deaths of Marisela Escobedo"
 text="Movie"
@@ -1757,8 +1779,9 @@ content-desc="Home Alone"
 content-desc="The Odyssey"
 content-desc="Love Actually"
 content-desc="Harry Potter and the Sorcerer's Stone"
+text="42°"
 content-desc="Settings"
-text="10:28 PM"
+text="3:04 AM"
 content-desc="Home"
 content-desc="Search"
 content-desc="Library"
@@ -1770,8 +1793,8 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == screen 30-PRIME-menu:
-content-desc="Love Actually"
-text="Movie  •  2003  •  ★ 7.5  •  Comedy  •  Romance"
+content-desc="Proxies"
+text="Movie  •  2026  •  Mystery  •  Thriller"
 content-desc="Add to Library"
 content-desc="Rate"
 text="POPULAR"
@@ -1785,7 +1808,7 @@ content-desc="Drive"
 content-desc="Files"
 text="42°"
 content-desc="Settings"
-text="10:29 PM"
+text="3:05 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -1845,7 +1868,7 @@ content-desc="Drive"
 content-desc="Files"
 text="42°"
 content-desc="Settings"
-text="10:29 PM"
+text="3:05 AM"
 content-desc="Home"
 text="Home"
 content-desc="Search"
@@ -1884,7 +1907,7 @@ text="Connect Spotify"
 text="Your Spotify playlists and Liked Songs, right in Music."
 text="Skip For Now"
 text="You can do both later with the account and settings buttons"
-front:     topResumedActivity=ActivityRecord{57e7e54 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t327}
+front:     topResumedActivity=ActivityRecord{f6536d6 u0 com.nuvio.tv.prime/com.nuvio.tv.MainActivity t401}
 == screen 41-backups:
 content-desc="Search"
 text="Discover"
@@ -1895,11 +1918,11 @@ text="Home"
 content-desc="Party"
 content-desc="Sign in to YouTube Music"
 content-desc="Music settings"
-text="10:30 PM"
-text="Choosin' Texas"
-text="Ella Langley"
-text="Play"
-text="SONG MIXES"
+text="3:06 AM"
+text="Country Hotlist"
+text="Ella Langley, Morgan Wallen, Vincent Mason, Kacey Musgraves"
+text="Open"
+text="TODAY'S BIGGEST HITS"
 text="Find Your Mood"
 text="Chill"
 text="Christmas"
@@ -1917,32 +1940,46 @@ content-desc="nuTube"
 content-desc="Music"
 content-desc="Settings"
 == screen 42-pin:
-content-desc="Close"
-text="PLAYING FROM YOUTUBE"
-content-desc="Download This Track"
-content-desc="Canvas Lyrics"
-content-desc="Music Settings"
-text="Lyrics"
-text="Up Next"
-text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
-text="Ella Langley"
-content-desc="Like"
-content-desc="Playlist"
-content-desc="Pin"
-content-desc="Radio"
-content-desc="Music Video"
-content-desc="Seek bar"
-text="0:00"
-text="0:00"
-content-desc="Play"
-content-desc="Previous"
-content-desc="Next"
+content-desc="Search"
+text="Home"
+text="Discover"
+text="Library"
+text="Local"
+text="Radio"
+content-desc="Party"
+content-desc="Sign in to YouTube Music"
+content-desc="Music settings"
+text="3:06 AM"
+content-desc="Back"
+text="PLAYLIST"
+text="Country Hotlist"
+text="Playlist • 2027 · 51 tracks"
 content-desc="Shuffle"
-content-desc="Repeat"
+content-desc="Download All"
+content-desc="Pin"
+text="Play"
+text="Song"
+text="Artist"
+text="Album"
+text="Time"
+text="1"
+text="Be Her"
+text="Ella Langley"
+text="3:38"
+text="2"
+text="Phone, Keys, Wallet"
+text="Lainey Wilson, John Mayer"
+text="2:55"
+text="3"
+text="Be By You"
+text="Luke Combs"
+text="3:19"
+content-desc="Home"
+content-desc="Search"
+content-desc="Library"
+content-desc="Apps"
+content-desc="Live TV"
+content-desc="Sports"
 == screen 43-saved:
 content-desc="Close"
 text="PLAYING FROM YOUTUBE"
@@ -1952,23 +1989,25 @@ content-desc="Music Settings"
 text="Lyrics"
 text="Up Next"
 text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
+text="She drinks wine by the glass, not by the bottle"
+text="She ain't stuck on the past, ain't worried about tomorrow"
+text="She's a lover, a mother, a sister, and wife"
+text="Be Her"
 text="Ella Langley"
 content-desc="Like"
 content-desc="Playlist"
 content-desc="Pin"
 content-desc="Radio"
+content-desc="Music Video"
 content-desc="Seek bar"
 text="0:00"
-text="0:00"
+text="3:38"
 content-desc="Play"
 content-desc="Previous"
 content-desc="Next"
 content-desc="Shuffle"
 content-desc="Repeat"
+text="Sign in to play this track."
 == screen 44-pick:
 content-desc="Close"
 text="PLAYING FROM YOUTUBE"
@@ -1978,10 +2017,10 @@ content-desc="Music Settings"
 text="Lyrics"
 text="Up Next"
 text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
+text="She drinks wine by the glass, not by the bottle"
+text="She ain't stuck on the past, ain't worried about tomorrow"
+text="She's a lover, a mother, a sister, and wife"
+text="Be Her"
 text="Ella Langley"
 content-desc="Like"
 content-desc="Playlist"
@@ -1989,7 +2028,7 @@ content-desc="Pin"
 content-desc="Radio"
 content-desc="Seek bar"
 text="0:00"
-text="0:00"
+text="3:38"
 content-desc="Play"
 content-desc="Previous"
 content-desc="Next"
@@ -2004,10 +2043,10 @@ content-desc="Music Settings"
 text="Lyrics"
 text="Up Next"
 text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
+text="She drinks wine by the glass, not by the bottle"
+text="She ain't stuck on the past, ain't worried about tomorrow"
+text="She's a lover, a mother, a sister, and wife"
+text="Be Her"
 text="Ella Langley"
 content-desc="Like"
 content-desc="Playlist"
@@ -2015,7 +2054,7 @@ content-desc="Pin"
 content-desc="Radio"
 content-desc="Seek bar"
 text="0:00"
-text="0:00"
+text="3:38"
 content-desc="Play"
 content-desc="Previous"
 content-desc="Next"
@@ -2030,10 +2069,10 @@ content-desc="Music Settings"
 text="Lyrics"
 text="Up Next"
 text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
+text="She drinks wine by the glass, not by the bottle"
+text="She ain't stuck on the past, ain't worried about tomorrow"
+text="She's a lover, a mother, a sister, and wife"
+text="Be Her"
 text="Ella Langley"
 content-desc="Like"
 content-desc="Playlist"
@@ -2041,13 +2080,13 @@ content-desc="Pin"
 content-desc="Radio"
 content-desc="Seek bar"
 text="0:00"
-text="0:00"
+text="3:38"
 content-desc="Play"
 content-desc="Previous"
 content-desc="Next"
 content-desc="Shuffle"
 content-desc="Repeat"
-restore: process 28124 became 28124
+restore: process 29870 became 29870
 == screen 47-restored:
 content-desc="Close"
 text="PLAYING FROM YOUTUBE"
@@ -2057,10 +2096,10 @@ content-desc="Music Settings"
 text="Lyrics"
 text="Up Next"
 text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
+text="She drinks wine by the glass, not by the bottle"
+text="She ain't stuck on the past, ain't worried about tomorrow"
+text="She's a lover, a mother, a sister, and wife"
+text="Be Her"
 text="Ella Langley"
 content-desc="Like"
 content-desc="Playlist"
@@ -2068,7 +2107,7 @@ content-desc="Pin"
 content-desc="Radio"
 content-desc="Seek bar"
 text="0:00"
-text="0:00"
+text="3:38"
 content-desc="Play"
 content-desc="Previous"
 content-desc="Next"
@@ -2078,37 +2117,39 @@ text="Sign in to play this track."
 == launch times
 warm: LaunchState: UNKNOWN (0)
 warm: TotalTime: 0
-warm: WaitTime: 7
+warm: WaitTime: 4
 cold: LaunchState: COLD
-cold: TotalTime: 601
-cold: WaitTime: 638
+cold: TotalTime: 510
+cold: WaitTime: 517
 == screen 13-cold-start:
-content-desc="Close"
-text="PLAYING FROM YOUTUBE"
-content-desc="Download This Track"
-content-desc="Canvas Lyrics"
-content-desc="Music Settings"
-text="Lyrics"
-text="Up Next"
-text="Info"
-text="Just when I thought I got him to fall in love with Tennessee"
-text="I shoulda known better than to take him back to Abilene"
-text="I put him right back into her arms"
-text="Choosin' Texas"
-text="Ella Langley"
-content-desc="Like"
-content-desc="Playlist"
-content-desc="Pin"
-content-desc="Radio"
-content-desc="Seek bar"
-text="0:00"
-text="0:00"
-content-desc="Play"
-content-desc="Previous"
-content-desc="Next"
-content-desc="Shuffle"
-content-desc="Repeat"
-text="Sign in to play this track."
+content-desc="National Lampoon's Christmas Vacation"
+text="Movie  •  1989  •  ★ 7.5  •  Comedy"
+text="Play"
+content-desc="Add to Library"
+content-desc="Rate"
+text="POPULAR"
+content-desc="2 of 10"
+text="Apps"
+content-desc="Calendar"
+content-desc="Camera"
+content-desc="Chrome"
+content-desc="Clock"
+content-desc="Contacts"
+content-desc="Drive"
+content-desc="Files"
+text="42°"
+content-desc="Settings"
+text="3:08 AM"
+content-desc="Home"
+content-desc="Search"
+content-desc="Library"
+content-desc="Apps"
+content-desc="Live TV"
+content-desc="Sports"
+content-desc="RetroBox"
+content-desc="nuTube"
+content-desc="Music"
+content-desc="Settings"
 == phone settings: Result: Bundle[{b64=eyJ0dl9zZXR0aW5nX3YxX2xhdW5jaGVyL3dhdGNo
 == screen 20-remote-search:
 text="Everything"
@@ -2151,45 +2192,31 @@ content-desc="Live TV"
 content-desc="Sports"
 content-desc="RetroBox"
 content-desc="nuTube"
-== app process: 28971
+== app process: 30747
 == App crashes
 == Freezes
-01-01 22:15:06.700  6561 17948 E ActivityManager: ANR in com.nuvio.tv.prime (com.nuvio.tv.prime/com.nuvio.tv.MainActivity)
-01-01 22:15:06.700  6561 17948 E ActivityManager: PID: 17180
-01-01 22:15:06.700  6561 17948 E ActivityManager: Reason: Input dispatching timed out (Application does not have a focused window)
-01-01 22:15:06.700  6561 17948 E ActivityManager: Parent: com.nuvio.tv.prime/com.nuvio.tv.MainActivity
-01-01 22:15:06.700  6561 17948 E ActivityManager: ErrorId: 38a8ea5b-88ed-4e9e-9e1b-56af3f4c05ff
-01-01 22:15:06.700  6561 17948 E ActivityManager: Frozen: false
-01-01 22:15:06.700  6561 17948 E ActivityManager: Load: 15.97 / 8.78 / 3.86
-== /data/anr/anr_2027-01-01-22-15-04-475
+01-02 02:52:13.448  6470 19914 E ActivityManager: ANR in com.nuvio.tv.prime (com.nuvio.tv.prime/com.nuvio.tv.MainActivity)
+01-02 02:52:13.448  6470 19914 E ActivityManager: PID: 19383
+01-02 02:52:13.448  6470 19914 E ActivityManager: Reason: Input dispatching timed out (Application does not have a focused window)
+01-02 02:52:13.448  6470 19914 E ActivityManager: Parent: com.nuvio.tv.prime/com.nuvio.tv.MainActivity
+01-02 02:52:13.448  6470 19914 E ActivityManager: ErrorId: 9c27046c-da2a-4c22-a9c3-3f3e3152403b
+01-02 02:52:13.448  6470 19914 E ActivityManager: Frozen: false
+01-02 02:52:13.448  6470 19914 E ActivityManager: Load: 8.47 / 5.57 / 2.49
+== /data/anr/anr_2027-01-02-02-52-13-162
 Subject: Input dispatching timed out (Application does not have a focused window)
 Cmd line: com.nuvio.tv.prime
 "main" prio=5 tid=1 Native
-  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x72e2dd78 self=0x7a48b4a77f50
-  | sysTid=17180 nice=-10 cgrp=top-app sched=0/0 handle=0x7a4ab90ce4f8
-  | state=S schedstat=( 959297814 2634432705 4361 ) utm=67 stm=28 core=0 HZ=100
-  | stack=0x7fffc8a78000-0x7fffc8a7a000 stackSize=8188KB
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73554dc8 self=0x70e13c457b20
+  | sysTid=19383 nice=-10 cgrp=top-app sched=0/0 handle=0x70e31566f4f8
+  | state=S schedstat=( 609481830 1462178061 3196 ) utm=43 stm=17 core=0 HZ=100
+  | stack=0x7ffde7fa3000-0x7ffde7fa5000 stackSize=8188KB
   | held mutexes=
-  native: #00 pc 0005db96  /apex/com.android.runtime/lib64/bionic/libc.so (syscall+22) (BuildId: fa337969c798946280caa45e2d71a2e7)
-  native: #01 pc 000624a0  /apex/com.android.runtime/lib64/bionic/libc.so (__futex_wait_ex+144) (BuildId: fa337969c798946280caa45e2d71a2e7)
-  native: #02 pc 000cc3a2  /apex/com.android.runtime/lib64/bionic/libc.so (pthread_cond_wait+50) (BuildId: fa337969c798946280caa45e2d71a2e7)
-  native: #03 pc 007cf8cd  /system/lib64/libhwui.so (android::android_view_ThreadedRenderer_syncAndDrawFrame +733) (BuildId: 428825c8c10bbbc19334086c16db5553)
-  at android.graphics.HardwareRenderer.nSyncAndDrawFrame(Native method)
-  at android.graphics.HardwareRenderer.syncAndDrawFrame(HardwareRenderer.java:484)
-  at android.view.ThreadedRenderer.draw(ThreadedRenderer.java:816)
-  at android.view.ViewRootImpl.draw(ViewRootImpl.java:4939)
-  at android.view.ViewRootImpl.performDraw(ViewRootImpl.java:4643)
-  at android.view.ViewRootImpl.performTraversals(ViewRootImpl.java:3822)
-  at android.view.ViewRootImpl.doTraversal(ViewRootImpl.java:2465)
-  at android.view.ViewRootImpl$TraversalRunnable.run(ViewRootImpl.java:9305)
-  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1339)
-  at android.view.Choreographer$CallbackRecord.run(Choreographer.java:1348)
-  at android.view.Choreographer.doCallbacks(Choreographer.java:952)
-  at android.view.Choreographer.doFrame(Choreographer.java:882)
-  at android.view.Choreographer$FrameDisplayEventReceiver.run(Choreographer.java:1322)
-  at android.os.Handler.handleCallback(Handler.java:958)
-  at android.os.Handler.dispatchMessage(Handler.java:99)
-  at android.os.Looper.loopOnce(Looper.java:205)
+  native: #00 pc 000b94da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fa337969c798946280caa45e2d71a2e7)
+  native: #01 pc 0000fa9f  /system/lib64/libutils.so (android::Looper::pollOnce+303) (BuildId: c777bd164e6d4a5c070cb5e2d9bb92e0)
+  native: #02 pc 00179ea3  /system/lib64/libandroid_runtime.so (android::android_os_MessageQueue_nativePollOnce+35) (BuildId: 58f47cb2665b829aa74415f458f1922a)
+  at android.os.MessageQueue.nativePollOnce(Native method)
+  at android.os.MessageQueue.next(MessageQueue.java:335)
+  at android.os.Looper.loopOnce(Looper.java:162)
   at android.os.Looper.loop(Looper.java:294)
   at android.app.ActivityThread.main(ActivityThread.java:8177)
   at java.lang.reflect.Method.invoke(Native method)
@@ -2199,10 +2226,10 @@ Cmd line: com.nuvio.tv.prime
 Cmd line: com.nuvio.tv.prime
 Cmd line: system_server
 "main" prio=5 tid=1 Native
-  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x72e2dd78 self=0x7a48b4a77f50
-  | sysTid=6561 nice=-2 cgrp=foreground sched=0/0 handle=0x7a4ab90ce4f8
-  | state=S schedstat=( 1677797279 5088470977 17781 ) utm=104 stm=63 core=0 HZ=100
-  | stack=0x7fffc8a78000-0x7fffc8a7a000 stackSize=8188KB
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73554dc8 self=0x70e13c457b20
+  | sysTid=6470 nice=-2 cgrp=foreground sched=0/0 handle=0x70e31566f4f8
+  | state=S schedstat=( 1329925907 4734160030 18752 ) utm=87 stm=45 core=1 HZ=100
+  | stack=0x7ffde7fa3000-0x7ffde7fa5000 stackSize=8188KB
   | held mutexes=
   native: #00 pc 000b94da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fa337969c798946280caa45e2d71a2e7)
   native: #01 pc 0000fa9f  /system/lib64/libutils.so (android::Looper::pollOnce+303) (BuildId: c777bd164e6d4a5c070cb5e2d9bb92e0)
@@ -2218,12 +2245,12 @@ Cmd line: system_server
   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:949)
 
 Cmd line: system_server
-Cmd line: com.android.systemui
+Cmd line: com.android.emulator.multidisplay
 "main" prio=5 tid=1 Native
-  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x72e2dd78 self=0x7a48b4a77f50
-  | sysTid=17048 nice=0 cgrp=foreground sched=0/0 handle=0x7a4ab90ce4f8
-  | state=S schedstat=( 749220754 4289380506 4133 ) utm=54 stm=19 core=0 HZ=100
-  | stack=0x7fffc8a78000-0x7fffc8a7a000 stackSize=8188KB
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73554dc8 self=0x70e13c457b20
+  | sysTid=14793 nice=0 cgrp=foreground sched=0/0 handle=0x70e31566f4f8
+  | state=S schedstat=( 13432089 232960489 91 ) utm=0 stm=1 core=0 HZ=100
+  | stack=0x7ffde7fa3000-0x7ffde7fa5000 stackSize=8188KB
   | held mutexes=
   native: #00 pc 000b94da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fa337969c798946280caa45e2d71a2e7)
   native: #01 pc 0000fa9f  /system/lib64/libutils.so (android::Looper::pollOnce+303) (BuildId: c777bd164e6d4a5c070cb5e2d9bb92e0)
@@ -2237,13 +2264,13 @@ Cmd line: com.android.systemui
   at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
   at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
 
-Cmd line: com.android.systemui
 Cmd line: com.android.emulator.multidisplay
+Cmd line: com.android.phone
 "main" prio=5 tid=1 Native
-  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x72e2dd78 self=0x7a48b4a77f50
-  | sysTid=13877 nice=0 cgrp=foreground sched=0/0 handle=0x7a4ab90ce4f8
-  | state=S schedstat=( 16816416 266108508 92 ) utm=0 stm=0 core=0 HZ=100
-  | stack=0x7fffc8a78000-0x7fffc8a7a000 stackSize=8188KB
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73554dc8 self=0x70e13c457b20
+  | sysTid=6813 nice=0 cgrp=foreground sched=0/0 handle=0x70e31566f4f8
+  | state=S schedstat=( 528830946 2856012759 6182 ) utm=40 stm=11 core=1 HZ=100
+  | stack=0x7ffde7fa3000-0x7ffde7fa5000 stackSize=8188KB
   | held mutexes=
   native: #00 pc 000b94da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fa337969c798946280caa45e2d71a2e7)
   native: #01 pc 0000fa9f  /system/lib64/libutils.so (android::Looper::pollOnce+303) (BuildId: c777bd164e6d4a5c070cb5e2d9bb92e0)
@@ -2252,125 +2279,139 @@ Cmd line: com.android.emulator.multidisplay
   at android.os.MessageQueue.next(MessageQueue.java:335)
   at android.os.Looper.loopOnce(Looper.java:162)
   at android.os.Looper.loop(Looper.java:294)
+  at android.app.ActivityThread.main(ActivityThread.java:8177)
+  at java.lang.reflect.Method.invoke(Native method)
+  at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:552)
+  at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:971)
+
+Cmd line: com.android.phone
+Cmd line: com.android.se
+"main" prio=5 tid=1 Native
+  | group="main" sCount=1 ucsCount=0 flags=1 obj=0x73554dc8 self=0x70e13c457b20
+  | sysTid=6792 nice=0 cgrp=foreground sched=0/0 handle=0x70e31566f4f8
+  | state=S schedstat=( 15623159 145065617 223 ) utm=1 stm=0 core=0 HZ=100
+  | stack=0x7ffde7fa3000-0x7ffde7fa5000 stackSize=8188KB
+  | held mutexes=
+  native: #00 pc 000b94da  /apex/com.android.runtime/lib64/bionic/libc.so (__epoll_pwait+10) (BuildId: fa337969c798946280caa45e2d71a2e7)
 == What was opened and closed
-01-01 22:26:38.056  6561  6593 I ActivityManager: Start proc 25877:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:26:38.638  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +602ms
-01-01 22:26:40.953  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:27:01.915  6561  6593 I ActivityManager: Start proc 26192:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i2 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
-01-01 22:27:02.858  6561  7020 I ActivityManager: Killing 26192:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i2 (adj 0): isolated not needed
-01-01 22:27:08.573  6561  7690 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 26286
-01-01 22:27:08.574  6561  7690 I ActivityManager: Killing 25877:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 26286
-01-01 22:27:09.721  6561  6743 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:27:09.732  6561  6593 I ActivityManager: Start proc 26297:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:27:10.403  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +690ms
-01-01 22:27:12.607  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:27:37.359  6561  7020 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 26571
-01-01 22:27:37.361  6561  7020 I ActivityManager: Killing 26297:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 26571
-01-01 22:27:38.556  6561  7020 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:27:38.568  6561  6593 I ActivityManager: Start proc 26583:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:27:39.138  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +568ms
-01-01 22:27:41.401  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:28:03.555  6561  6593 I ActivityManager: Start proc 26882:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i3 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
-01-01 22:28:04.501  6561  7392 I ActivityManager: Killing 26882:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i3 (adj 0): isolated not needed
-01-01 22:28:09.584  6561  6743 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 26974
-01-01 22:28:09.585  6561  6743 I ActivityManager: Killing 26583:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 26974
-01-01 22:28:10.697  6561  7841 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:28:10.712  6561  6593 I ActivityManager: Start proc 26986:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:28:11.273  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +588ms
-01-01 22:28:13.616  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:28:49.792  6561  7020 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 27308
-01-01 22:28:49.793  6561  7020 I ActivityManager: Killing 26986:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 27308
-01-01 22:28:50.921  6561  6865 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:28:50.934  6561  6593 I ActivityManager: Start proc 27319:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:28:51.483  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +546ms
-01-01 22:28:53.830  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:29:23.463  6561  7841 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 27625
-01-01 22:29:23.464  6561  7841 I ActivityManager: Killing 27319:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 27625
-01-01 22:29:24.585  6561  7096 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:29:24.592  6561  6593 I ActivityManager: Start proc 27636:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:29:25.095  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +515ms
-01-01 22:29:27.486  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:30:09.786  6561  7020 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 28113
-01-01 22:30:09.788  6561  7020 I ActivityManager: Killing 27636:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 28113
-01-01 22:30:10.926  6561  7018 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:30:10.936  6561  6593 I ActivityManager: Start proc 28124:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:30:11.462  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +527ms
-01-01 22:30:13.870  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:30:54.425  6561  6593 I ActivityManager: Start proc 28624:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
-01-01 22:30:55.417  6561  6743 I ActivityManager: Killing 28624:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
-01-01 22:31:05.339  6561  6593 I ActivityManager: Start proc 28696:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i5 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:1}
-01-01 22:31:06.598  6561  7251 I ActivityManager: Killing 28696:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a192i5 (adj 0): isolated not needed
-01-01 22:31:40.443  6561  6593 I ActivityManager: Start proc 28822:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i6 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:2}
-01-01 22:31:40.742  6561  7392 I ActivityManager: Killing 28822:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a192i6 (adj 0): isolated not needed
-01-01 22:31:41.131  6561  6593 I ActivityManager: Start proc 28846:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0i7 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:3}
-01-01 22:31:42.275  6561  7392 I ActivityManager: Killing 28846:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a192i7 (adj 0): isolated not needed
-01-01 22:32:30.146  6561  7251 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
-01-01 22:32:35.175  6561  7251 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 28926
-01-01 22:32:35.177  6561  7251 I ActivityManager: Killing 28124:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 28926
-01-01 22:32:38.329  6561  7098 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
-01-01 22:32:38.342  6561  6593 I ActivityManager: Start proc 28971:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
-01-01 22:32:38.953  6561  6578 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +601ms
-01-01 22:32:39.700  6561 13893 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
-01-01 22:33:09.489  6561  7251 I ActivityTaskManager: START u0 {act=android.intent.action.SEARCH flg=0x14000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
-01-01 22:33:20.295  6561  7251 I ActivityManager: Killing 13903:com.google.android.apps.youtube.music/u0a156 (adj 975): empty #17
+01-02 03:03:20.474  6470  6505 I ActivityManager: Start proc 27919:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i4 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 03:03:21.305  6470  6758 I ActivityManager: Killing 27919:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i4 (adj 0): isolated not needed
+01-02 03:03:22.360  6470  6505 I ActivityManager: Start proc 27976:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i5 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:1}
+01-02 03:03:23.531  6470  6484 I ActivityManager: Killing 27976:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a192i5 (adj 0): isolated not needed
+01-02 03:03:27.125  6470  7289 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 28049
+01-02 03:03:27.126  6470  7289 I ActivityManager: Killing 27629:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 28049
+01-02 03:03:28.215  6470  7289 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:03:28.228  6470  6505 I ActivityManager: Start proc 28060:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:03:28.738  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +510ms
+01-02 03:03:31.154  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:03:55.374  6470  7289 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 28366
+01-02 03:03:55.376  6470  7289 I ActivityManager: Killing 28060:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 28366
+01-02 03:03:56.468  6470  6484 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:03:56.481  6470  6505 I ActivityManager: Start proc 28377:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:03:56.977  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +492ms
+01-02 03:03:59.401  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:04:20.776  6470  6505 I ActivityManager: Start proc 28677:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i6 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 03:04:21.650  6470  6744 I ActivityManager: Killing 28677:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i6 (adj 0): isolated not needed
+01-02 03:04:22.553  6470  6505 I ActivityManager: Start proc 28738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i7 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:1}
+01-02 03:04:23.966  6470  6485 I ActivityManager: Killing 28738:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a192i7 (adj 0): isolated not needed
+01-02 03:04:26.565  6470  7740 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 28794
+01-02 03:04:26.567  6470  7740 I ActivityManager: Killing 28377:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 28794
+01-02 03:04:27.729  6470  7740 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:04:27.736  6470  6505 I ActivityManager: Start proc 28805:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:04:28.215  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +498ms
+01-02 03:04:30.584  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:04:54.525  6470  7965 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 29093
+01-02 03:04:54.528  6470  7965 I ActivityManager: Killing 28805:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 29093
+01-02 03:04:55.643  6470  8349 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:04:55.651  6470  6505 I ActivityManager: Start proc 29104:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:04:56.101  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +465ms
+01-02 03:04:58.550  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:05:23.808  6470  7667 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 29396
+01-02 03:05:23.809  6470  7667 I ActivityManager: Killing 29104:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 29396
+01-02 03:05:24.923  6470  8349 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:05:24.932  6470  6505 I ActivityManager: Start proc 29408:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:05:25.398  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +481ms
+01-02 03:05:27.890  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:06:06.403  6470  6484 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 29858
+01-02 03:06:06.406  6470  6484 I ActivityManager: Killing 29408:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 29858
+01-02 03:06:07.496  6470  6744 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:06:07.509  6470  6505 I ActivityManager: Start proc 29870:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:06:07.980  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +465ms
+01-02 03:06:10.430  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:06:53.312  6470  6505 I ActivityManager: Start proc 30373:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0i8 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:0}
+01-02 03:06:54.185  6470  7289 I ActivityManager: Killing 30373:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:0/u0a192i8 (adj 0): isolated not needed
+01-02 03:06:55.076  6470  6505 I ActivityManager: Start proc 30428:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0i9 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:1}
+01-02 03:06:56.258  6470  7194 I ActivityManager: Killing 30428:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:1/u0a192i9 (adj 0): isolated not needed
+01-02 03:07:33.752  6470  6505 I ActivityManager: Start proc 30561:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0i10 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:2}
+01-02 03:07:34.000  6470  8272 I ActivityManager: Killing 30561:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:2/u0a192i10 (adj 0): isolated not needed
+01-02 03:07:34.428  6470  6505 I ActivityManager: Start proc 30587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0i11 for  {com.nuvio.tv.prime/org.chromium.content.app.SandboxedProcessService0:3}
+01-02 03:07:35.479  6470  8349 I ActivityManager: Killing 30587:com.google.android.webview:sandboxed_process0:org.chromium.content.app.SandboxedProcessService0:3/u0a192i11 (adj 0): isolated not needed
+01-02 03:08:22.795  6470  7195 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
+01-02 03:08:27.820  6470  8349 I ActivityManager: Force stopping com.nuvio.tv.prime appid=10192 user=0: from pid 30673
+01-02 03:08:27.823  6470  8349 I ActivityManager: Killing 29870:com.nuvio.tv.prime/u0a192 (adj 0): stop com.nuvio.tv.prime due to from pid 30673
+01-02 03:08:30.952  6470  7473 I ActivityTaskManager: START u0 {flg=0x10000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 03:08:30.964  6470  6505 I ActivityManager: Start proc 30747:com.nuvio.tv.prime/u0a192 for next-top-activity {com.nuvio.tv.prime/com.nuvio.tv.MainActivity}
+01-02 03:08:31.463  6470  6488 I ActivityTaskManager: Displayed com.nuvio.tv.prime/com.nuvio.tv.MainActivity for user 0: +510ms
+01-02 03:08:32.350  6470 14785 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+01-02 03:08:50.692  6470  8193 I ActivityTaskManager: START u0 {act=android.intent.action.SEARCH flg=0x14000000 cmp=com.nuvio.tv.prime/com.nuvio.tv.MainActivity (has extras)} with LAUNCH_SINGLE_TASK from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=3
 == App errors
-01-01 22:13:52.209  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:52.551  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:52.551  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:52.892  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:52.892  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:53.232  6498  6748 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:53.232  6498  6748 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:53.556  6498  6748 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:53.556  6498  6748 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:53.876  6498  6612 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:53.877  6498  6612 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:54.197  6498  6612 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:54.197  6498  6612 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:54.515  6498  6748 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:54.516  6498  6748 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:54.898  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:54.898  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:55.219  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:55.220  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:55.543  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:55.543  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:55.856  6498  6506 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:55.857  6498  6506 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:56.186  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:56.186  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:56.500  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:56.500  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:57.072  6498  6748 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:13:57.072  6498  6748 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:13:57.840  6561  6633 E JobScheduler.Quota: <0>com.nuvio.tv.prime has 0 EJ quota without running anything
-01-01 22:13:57.841  6561  6633 E JobScheduler.Quota: <0>com.nuvio.tv.prime has 0 EJ quota without running anything
-01-01 22:14:04.093  6498  6506 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:04.093  6498  6506 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:13.043  6498  6748 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:13.043  6498  6748 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:14.354  6498  6506 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:14.354  6498  6506 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:15.281  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:15.282  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:16.211  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:16.211  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:17.053  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:17.053  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:17.635  6498  7015 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:17.635  6498  7015 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:18.329  6498  6506 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:18.329  6498  6506 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:19.105  6498  6507 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:19.106  6498  6507 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:20.629  6498  6506 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:20.629  6498  6506 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:14:22.307  6498  6612 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
-01-01 22:14:22.308  6498  6612 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
-01-01 22:15:06.700  6561 17948 E ActivityManager: ANR in com.nuvio.tv.prime (com.nuvio.tv.prime/com.nuvio.tv.MainActivity)
-01-01 22:15:06.700  6561 17948 E ActivityManager: Parent: com.nuvio.tv.prime/com.nuvio.tv.MainActivity
-01-01 22:15:06.700  6561 17948 E ActivityManager:   35% 17180/com.nuvio.tv.prime: 1.9% user + 33% kernel / faults: 331 minor 27 major
-01-01 22:15:06.700  6561 17948 E ActivityManager:     1.9% 17180/.nuvio.tv.prime: 1.9% user + 0% kernel
-01-01 22:15:06.700  6561 17948 E ActivityManager:   1.7% 388/android.hardware.graphics.composer3-service.ranchu: 0% user + 1.7% kernel
-01-01 22:15:07.200 17984 18010 E LiveTvCrashCatcher: Nuvio Prime 1.0.25 (526904) · kit 2026-12-21 20:39
-01-01 22:28:03.588 26583 26897 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.nuvio.tv.prime/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 02:51:04.220  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:04.487  6407  6415 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:04.487  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:04.784  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:04.784  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:05.051  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:05.051  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:05.414  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:05.414  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:06.224  6470  6543 E JobScheduler.Quota: <0>com.nuvio.tv.prime has 0 EJ quota without running anything
+01-02 02:51:06.224  6470  6543 E JobScheduler.Quota: <0>com.nuvio.tv.prime has 0 EJ quota without running anything
+01-02 02:51:07.715  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:07.715  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:15.435  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:15.435  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:18.257  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:18.257  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:18.939  6407  6560 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:18.939  6407  6560 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:19.431  6407  6415 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:19.431  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:19.931  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:19.931  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:20.352  6407  6415 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:20.353  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:20.775  6407  6415 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:20.775  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:21.327  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:21.327  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:21.826  6407  6415 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:21.826  6407  6415 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:22.297  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:22.297  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:22.994  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:22.994  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:23.573  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:23.573  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:24.061  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:24.061  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:24.697  6407  6560 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:24.698  6407  6560 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:25.877  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:25.878  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:26.905  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:26.905  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:27.395  6407  6559 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:27.395  6407  6559 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:27.933  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:27.934  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:28.488  6407  6416 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:28.488  6407  6416 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:30.073  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:30.073  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:51:31.189  6407  6816 E HwcComposer: getDisplayDecorationSupport failed Status(-8, EX_SERVICE_SPECIFIC): '8: '
+01-02 02:51:31.189  6407  6816 E HWComposer: getDisplayDecorationSupport: getDisplayDecorationSupport failed for display 4619827259835644672: Unsupported (8)
+01-02 02:52:13.448  6470 19914 E ActivityManager: ANR in com.nuvio.tv.prime (com.nuvio.tv.prime/com.nuvio.tv.MainActivity)
+01-02 02:52:13.448  6470 19914 E ActivityManager: Parent: com.nuvio.tv.prime/com.nuvio.tv.MainActivity
+01-02 02:52:13.733 19918 19935 E LiveTvCrashCatcher: Nuvio Prime 1.0.26 (527173) · kit 2026-12-21 20:39
+01-02 03:03:20.497 27629 27932 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.nuvio.tv.prime/cache/WebView/Default/HTTP Cache/Code Cache/js: No such file or directory (2)
+01-02 03:03:20.498 27629 27932 E chromium: [ERROR:simple_file_enumerator.cc(21)] opendir /data/user/0/com.nuvio.tv.prime/cache/WebView/Default/HTTP Cache/Code Cache/wasm: No such file or directory (2)
